@@ -82,8 +82,8 @@
 .code-liens li { margin: 0.7rem 0; }
 
 /* Clôture : carte de fin alignée, boutons */
-.page-projects.article #demo.demo-fin { border-top: 1px solid var(--line); margin-top: 3.5rem; padding-top: 2.5rem; }
-.page-projects.article #demo .cta-row { margin-top: 1.25rem; display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.page-projects.article .demo-fin { border-top: 1px solid var(--line); margin-top: 3.5rem; padding-top: 2.5rem; }
+.page-projects.article .demo-fin .cta-row { margin-top: 1.25rem; display: flex; flex-wrap: wrap; gap: 0.75rem; }
 
 /* Voile du hero renforcé pour la lisibilité */
 .page-projects.article .article-hero::after {
@@ -108,9 +108,9 @@
 
 /* ===== Revue 2 ===== */
 /* Clôture alignée sur la colonne, titre au même style */
-.page-projects.article #demo.demo-fin { padding: 2.5rem 0 1rem; }
-.page-projects.article #demo h2 { font-size: clamp(1.45rem, 1.1rem + 1.2vw, 1.85rem); line-height: 1.2; margin: 0 0 1.1rem; }
-.page-projects.article #demo h2::before { content: ""; display: block; width: 2.5rem; height: 3px; border-radius: 2px; background: var(--accent); margin-bottom: 0.9rem; }
+.page-projects.article .demo-fin { padding: 2.5rem 0 1rem; }
+.page-projects.article .demo-fin h2 { font-size: clamp(1.45rem, 1.1rem + 1.2vw, 1.85rem); line-height: 1.2; margin: 0 0 1.1rem; }
+.page-projects.article .demo-fin h2::before { content: ""; display: block; width: 2.5rem; height: 3px; border-radius: 2px; background: var(--accent); margin-bottom: 0.9rem; }
 /* Pile technique : 4 colonnes sur bureau, pastilles sur téléphone */
 @media (min-width: 900px) { .page-projects.article .stack-liste { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .page-projects.article .stack-liste li { align-items: start; align-content: start; }
@@ -160,9 +160,18 @@ table.epics caption { caption-side: bottom; font-size: 0.92rem; margin: 0.75rem 
 .page-projects.article .prose .role .role-qui { font-size: 0.78rem; }
 .page-projects.article .prose .role .role-quoi { font-size: 1rem; }
 .page-projects.article .prose .role .role-val { font-size: 0.9rem; }
-.page-projects.article #demo.demo-fin { max-width: none; }
+.page-projects.article .demo-fin { max-width: none; }
 /* Revue CycleGen : pile qui remplit les rangées, pastilles alignées, compteurs 2 colonnes, démo plus compacte */
 @media (min-width: 900px) { .page-projects.article .stack-liste { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); } }
 @media (max-width: 640px) { .page-projects.article .stack-liste .stack-ico { grid-row: 1; } }
 @media (max-width: 520px) { .compteurs { grid-template-columns: repeat(2, minmax(0, 1fr)); } .compteurs li:last-child:nth-child(odd) { grid-column: 1 / -1; } }
-.page-projects.article #demo .demo-embed__stage { height: min(78vh, 640px); }
+.page-projects.article .demo-fin .demo-embed__stage { height: min(78vh, 640px); }
+
+/* Omni-Escrow : source des compteurs, trois boucles, vidéo YouTube */
+.compteurs-source { margin: -1.4rem 0 2rem; font-size: 0.8rem; color: var(--muted); text-align: center; }
+.trois-boucles { padding-left: 1.3rem; }
+.trois-boucles li { margin-bottom: 0.7rem; }
+.video-embed { margin: 1.2rem 0 2rem; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: #070b14; }
+.video-embed__stage { position: relative; width: 100%; aspect-ratio: 16 / 9; }
+.video-embed__stage iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.video-embed > figcaption { margin: 0; padding: 0.55rem 0.75rem 0.7rem; border-top: 1px solid var(--line); font-size: 0.85rem; line-height: 1.45; color: var(--muted); }
