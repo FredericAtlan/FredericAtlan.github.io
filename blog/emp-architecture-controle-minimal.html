@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Evidence Mining Platform — coordonner une application locale à plusieurs, sans la déployer | Blog Frédéric Atlan</title>
+  <meta name="description" content="Une application que personne ne déploie : chacun la fait tourner en local, la modifie et la partage. Le code passe par git (branches, staging, main), l’état de l’équipe par une base Postgres minimale, les gros documents par un dépôt privé, et un compteur de révision évite de relire pour rien." />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Frédéric Atlan" />
+  <link rel="canonical" href="https://fredericatlan.github.io/blog/emp-architecture-controle-minimal.html" />
+  <link rel="alternate" hreflang="fr" href="https://fredericatlan.github.io/blog/emp-architecture-controle-minimal.html" />
+  <link rel="alternate" hreflang="en" href="https://fredericatlan.github.io/en/blog/emp-architecture-controle-minimal.html" />
+  <link rel="alternate" hreflang="x-default" href="https://fredericatlan.github.io/blog/emp-architecture-controle-minimal.html" />
+  <meta name="theme-color" content="#070b14" />
+
+  <meta property="og:site_name" content="FredericAtlan Lab" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:title" content="Evidence Mining Platform — coordonner une application locale à plusieurs, sans la déployer" />
+  <meta property="og:description" content="Git pour le code, une base Postgres minimale pour l’état, un dépôt privé pour les gros échanges : trois types de données, trois canaux." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://fredericatlan.github.io/blog/emp-architecture-controle-minimal.html" />
+  <meta property="article:published_time" content="2026-12-06" />
+  <meta property="article:modified_time" content="2026-12-06" />
+  <meta property="article:author" content="Frédéric Atlan" />
+  <meta property="article:tag" content="projet" />
+  <meta name="keywords" content="architecture, git, staging, Supabase, Postgres, SQLite, coordination multi-postes, egress, change feed, projet" />
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Evidence Mining Platform — coordonner une application locale à plusieurs, sans la déployer" />
+  <meta name="twitter:description" content="Git pour le code, une base Postgres minimale pour l’état, un dépôt privé pour les gros échanges : trois types de données, trois canaux." />
+
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../styles.css?v=20261115a" />
+  <link rel="stylesheet" href="/blog/assets/article.css" />
+  <link rel="stylesheet" href="/blog/assets/emp/emp.css?v=6c478b69" />
+  <link rel="stylesheet" href="/assets/gemini.css?v=6fd29095" />
+  <link rel="stylesheet" href="/assets/article-gemini.css?v=4626598b" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Evidence Mining Platform — coordonner une application locale à plusieurs, sans la déployer",
+    "datePublished": "2026-12-06",
+    "dateModified": "2026-12-06",
+    "author": {
+      "@type": "Person",
+      "name": "Frédéric Atlan",
+      "url": "https://fredericatlan.github.io/"
+    },
+    "publisher": {
+      "@type": "Person",
+      "name": "Frédéric Atlan"
+    },
+    "mainEntityOfPage": "https://fredericatlan.github.io/blog/emp-architecture-controle-minimal.html",
+    "description": "Git pour le code, une base Postgres minimale pour l’état, un dépôt privé pour les gros échanges : trois types de données, trois canaux.",
+    "keywords": ["projet", "architecture", "git", "Supabase", "SQLite", "coordination multi-postes"],
+    "articleSection": "projet"
+  }
+  </script>
+</head>
+<body class="art">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <marker id="emp-tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="emp-tip" /></marker>
+      <marker id="emp-tip-gh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="emp-tip-gh" /></marker>
+      <marker id="emp-tip-sb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="emp-tip-sb" /></marker>
+      <marker id="emp-tip-git" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="emp-tip-git" /></marker>
+    </defs>
+  </svg>
+  <div class="read-progress" id="readProgress" aria-hidden="true"></div>
+  <div class="atmosphere" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="FredericAtlan Lab, accueil"><span class="brand-tilde">~/</span>FredericAtlan<span class="brand-dot">.</span><span class="brand-lab">lab</span><span class="brand-cursor" aria-hidden="true"></span></a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a href="/#projets">Projets</a>
+      <a class="nav-page" href="https://github.com/FredericAtlan" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a class="nav-page" href="https://www.linkedin.com/in/frederic-atlan-97200/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <button class="cmd-trigger" id="openCmdBtn" type="button" aria-label="Palette de commandes"><span>Rechercher</span><kbd class="gx-kbd">⌘K</kbd></button>
+      <span class="nav-sep" aria-hidden="true"></span>
+      <span class="nav-cluster nav-lang" role="group" aria-label="Langue">
+        <a href="/blog/emp-architecture-controle-minimal.html" hreflang="fr" lang="fr" aria-current="true">FR</a>
+        <a href="/en/blog/emp-architecture-controle-minimal.html" hreflang="en" lang="en">EN</a>
+      </span>
+    </nav>
+  </header>
+
+  <section class="hero-wrap" id="top">
+    <div class="meta-row">
+      <span class="meta-kicker">architecture</span>
+      <span class="meta-date">6 décembre 2026</span>
+    </div>
+
+    <h1>Evidence Mining Platform — coordonner une application locale à plusieurs, sans la déployer</h1>
+
+    <div class="hero-leads">
+      <p>Personne ne déploie Evidence Mining Platform&nbsp;: chacun la fait tourner sur sa machine, la modifie et
+        partage ses améliorations. Le code circule par git, selon un circuit simple (des branches, une file
+        <code class="emp-inline">staging</code>, une branche <code class="emp-inline">main</code> que tout le monde
+        exécute). L’état de l’équipe passe par une base Postgres réduite au strict minimum, et les gros documents par
+        un dépôt privé. Cet article décrit ce découpage, la stratégie git qui le tient, et ce qu’il a fallu
+        changer quand la base partagée s’est mise à saturer.</p>
+    </div>
+
+    <ul class="tags" aria-label="Technologies"><li>git</li><li>Python</li><li>SQLite</li><li>PostgreSQL</li><li>Supabase</li><li>GitHub</li><li>Next.js</li></ul>
+
+    <div class="actions">
+      <a class="btn btn-primary" href="#git">Voir la stratégie git ↓</a>
+      <a class="btn" href="#scenarios">Voir les scénarios animés ↓</a>
+    </div>
+
+    <div class="bento-brief" aria-label="En bref">
+      <div class="spot-card brief-card span-4">
+        <span class="brief-label">01 · Le contexte</span>
+        <p>Des agents qui cherchent des preuves, trois personnes, trois machines, aucun serveur à héberger.</p>
+      </div>
+      <div class="spot-card brief-card span-4">
+        <span class="brief-label">02 · La stratégie git</span>
+        <p>Branche, puis <code class="emp-inline">staging</code>, puis <code class="emp-inline">main</code>&nbsp;: chacun exécute <code class="emp-inline">main</code> et teste sa propre modification sur une copie de <code class="emp-inline">staging</code> avant de la partager.</p>
+      </div>
+      <div class="spot-card brief-card span-4">
+        <span class="brief-label">03 · Les données</span>
+        <p>Trois types de données, trois canaux&nbsp;: git, une base Postgres minimale, un dépôt privé. Pas de démo ni de dépôt public.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="page-shell">
+    <main class="article-main page-projects article">
+      <details class="toc-mobile">
+        <summary>Sommaire (13)</summary>
+        <ol>
+          <li><a href="#contexte">Le contexte</a></li>
+          <li><a href="#probleme">Le problème</a></li>
+          <li><a href="#types">Trois types de données</a></li>
+          <li><a href="#local">Pas de déploiement</a></li>
+          <li><a href="#git">La stratégie git</a></li>
+          <li><a href="#etages">Trois étages de stockage</a></li>
+          <li><a href="#scenarios">Le système en action</a></li>
+          <li><a href="#controle">Le plan de contrôle</a></li>
+          <li><a href="#detail">Le détail reste chez soi</a></li>
+          <li><a href="#revision">Ne relire que ce qui a changé</a></li>
+          <li><a href="#garde-fous">Garde-fous</a></li>
+          <li><a href="#limites">Limites actuelles</a></li>
+          <li><a href="#reprendre">Reprendre le principe</a></li>
+        </ol>
+      </details>
+
+      <section id="contexte" data-spy="true" class="visible">
+        <div class="sec-kicker">Section 01</div>
+        <h2>Le contexte&nbsp;: des agents qui cherchent des preuves, sur trois machines</h2>
+
+        <p>
+          Evidence Mining Platform (EMP) est une application où des agents d’IA cherchent des preuves pour des
+          marchés de prédiction, rédigent des brouillons et les soumettent à un concours. Elle a deux parties&nbsp;:
+          un <strong>moteur Python</strong> (sélection des marchés, recherche, vérification, brouillon, envoi) qui
+          expose une API locale, et une <strong>console web</strong> (Next.js) qui ne parle qu’à ce moteur.
+        </p>
+        <p>
+          Une équipe de trois personnes l’utilise, chacune sur sa machine, avec ses propres quotas d’IA et son
+          propre fuseau horaire. Un principe structure l’ensemble&nbsp;: <strong>l’IA propose, le code décide</strong>.
+          Un gardien déterministe applique les règles, chaque extrait cité doit être retrouvé mot pour mot sur la
+          page lue, et rien ne part tant qu’un réglage explicite n’ouvre le mode réel. Par défaut, c’est un essai à
+          blanc.
+        </p>
+        <p>
+          Ce contexte impose deux contraintes. Il faut <strong>coordonner</strong> trois machines (qui travaille
+          sur quel marché, qui a posé un verrou, ce qui est déjà parti). Et il faut <strong>modifier le code
+          vite</strong>, en équipe, pendant que l’application tourne, sans casser ce que les autres exécutent.
+        </p>
+      </section>
+
+      <section id="probleme" data-spy="true">
+        <div class="sec-kicker">Section 02</div>
+        <h2>Le problème&nbsp;: une base qui porte deux choses de nature différente</h2>
+
+        <p>
+          Le premier réflexe pour coordonner a été de tout mettre dans une base commune, une instance Supabase
+          (Postgres) en offre gratuite. Cela fonctionne tant que les données sont petites. Or cette base portait
+          deux choses de nature très différente&nbsp;: de la <strong>coordination</strong> (petite, vivante, lue
+          souvent) et des <strong>documents de travail</strong> (gros, produits en continu, rarement relus en
+          entier). Chaque machine relisait régulièrement les mêmes tables, y compris quand personne n’avait rien
+          écrit.
+        </p>
+        <p>
+          L’inventaire que nous avons fait le 2&nbsp;décembre, en lecture seule, montre l’écart&nbsp;:
+        </p>
+        <div class="table-defile">
+          <table class="emp-table">
+            <caption>Taille de quelques tables de la base partagée, mesurée le 2&nbsp;décembre 2026</caption>
+            <thead><tr><th scope="col">Table</th><th scope="col">Rôle</th><th scope="col" class="num">Lignes</th><th scope="col" class="num">Taille</th></tr></thead>
+            <tbody>
+              <tr class="is-gros"><th scope="row"><code>run_dossiers</code></th><td>dossiers de recherche</td><td class="num">1&nbsp;614</td><td class="num">54&nbsp;Mo</td></tr>
+              <tr class="is-gros"><th scope="row"><code>journal</code></th><td>faits et événements</td><td class="num">10&nbsp;433</td><td class="num">5,7&nbsp;Mo</td></tr>
+              <tr class="is-petit"><th scope="row"><code>claims</code></th><td>verrous de travail</td><td class="num">2</td><td class="num">64&nbsp;ko</td></tr>
+              <tr class="is-petit"><th scope="row"><code>members</code></th><td>membres de l’équipe</td><td class="num">4</td><td class="num">64&nbsp;ko</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          La table la plus lourde pèse plus de huit cents fois les tables de coordination. Elle n’a aucune
+          raison d’être dans la base que tout le monde interroge pour savoir <em>qui fait quoi</em>.
+        </p>
+        <p>
+          Il y a un second piège&nbsp;: <strong>la taille ne dit pas le trafic</strong>. La table des envois
+          (71&nbsp;lignes, 328&nbsp;ko) est petite, mais ses lectures fréquentes ont longtemps dominé le volume
+          sortant de la base (l’<em>egress</em>). Une petite table lue toutes les secondes coûte plus qu’une
+          grosse table lue une fois par jour. Il fallait donc une règle sur ce qu’on stocke <em>et</em> une règle
+          sur ce qu’on relit. Le 2&nbsp;décembre, le tableau de bord de l’offre gratuite indiquait 2,5&nbsp;Go
+          d’egress sur 5&nbsp;Go, et la base à 121&nbsp;Mo sur 500&nbsp;Mo.
+        </p>
+      </section>
+
+      <section id="types" data-spy="true">
+        <div class="sec-kicker">Section 03</div>
+        <h2>Trois types de données, trois canaux</h2>
+
+        <p>
+          Avant de décider où stocker quoi, il faut savoir de quel type de donnée on parle. Dans EMP, tout se
+          range dans l’une de ces familles, et chacune a son canal.
+        </p>
+        <div class="table-defile">
+          <table class="emp-table">
+            <caption>Quatre familles de données et le canal de chacune</caption>
+            <thead><tr><th scope="col">Type de donnée</th><th scope="col">Exemples</th><th scope="col">Canal</th><th scope="col">Qui décide</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Le code et la méthode</th><td>prompts, déclaration des workflows, seuils du gardien, catalogue de sources</td><td>git</td><td>le circuit d’intégration&nbsp;; le responsable pour les zones protégées</td></tr>
+              <tr><th scope="row">L’état de l’équipe</th><td>réservations de marchés, répartition des catégories, présence, créneaux d’envoi</td><td>base Postgres (Supabase)</td><td>la page Équipe, le chef</td></tr>
+              <tr><th scope="row">Les gros documents de travail</th><td>brouillons complets, sondes, dossiers de recherche</td><td>SQLite local, puis dépôt privé</td><td>chaque membre, sur sa part</td></tr>
+              <tr><th scope="row">Les envois</th><td>preuves soumises, quotas, verdicts</td><td>API du concours</td><td>le responsable, qui autorise chaque membre</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Ce qui est propre à une machine ne passe par aucun de ces canaux&nbsp;: les fichiers d’environnement
+          (<code class="emp-inline">.env</code>), les registres locaux, le modèle d’IA choisi pour un agent. Ils
+          sont exclus de git.
+        </p>
+        <div class="callout">
+          <strong>Comment choisir un canal.</strong> Par <em>qui</em> doit lire la donnée, à quelle <em>vitesse</em>,
+          et si son <em>historique</em> compte. Git garde l’historique et permet la relecture&nbsp;: il convient
+          au code. Une base Postgres donne du temps réel et des verrous atomiques&nbsp;: elle convient à l’état
+          courant. Un dépôt privé accepte le gros volume, avec du retard&nbsp;: il convient aux documents que les
+          autres liront à la demande.
+        </div>
+      </section>
+
+      <section id="local" data-spy="true">
+        <div class="sec-kicker">Section 04</div>
+        <h2>Pas de déploiement&nbsp;: chacun fait tourner sa copie</h2>
+
+        <p>
+          EMP n’est hébergée nulle part. Chaque membre lance chez lui le moteur (une API locale) et la console
+          web, et modifie le code comme il l’entend. Pour se coordonner, les machines ne partagent que deux
+          choses&nbsp;: le dépôt git et la base Postgres.
+        </p>
+        <div class="callout callout-emerald">
+          <strong>Ce que cela évite.</strong> Un serveur à héberger et à surveiller, une surface exposée sur
+          Internet, des clés d’API qui quittent la machine de leur propriétaire, et une mise en production à
+          chaque idée. <strong>Ce que cela impose.</strong> De se coordonner explicitement (c’est le rôle de la
+          base) et de garder les copies à jour (c’est le rôle de git).
+        </div>
+        <p>
+          Mettre sa copie à jour tient en quelques gestes&nbsp;: récupérer la branche voulue, relancer le moteur et
+          la console, réinstaller les dépendances si leur liste a changé, et appliquer la migration de base
+          quand le schéma a évolué. Ce que chaque machine garde pour elle (clés, registres, réglages locaux) n’est
+          jamais écrasé, puisque git ne le suit pas.
+        </p>
+      </section>
+
+      <section id="git" data-spy="true">
+        <div class="sec-kicker">Section 05</div>
+        <h2>La stratégie git&nbsp;: branche, <code class="emp-inline">staging</code>, <code class="emp-inline">main</code></h2>
+
+        <p>
+          Le principe est celui d’une ligne de production protégée, alimentée par une file d’attente.
+          <strong><code class="emp-inline">main</code> est la version de référence</strong>, celle que tout le
+          monde exécute. <strong><code class="emp-inline">staging</code> est la file d’intégration</strong>, où
+          arrive ce qui va devenir la prochaine version. Chaque amélioration naît sur sa propre branche.
+        </p>
+
+        <figure class="emp-fig" id="schema-git">
+          <svg viewBox="0 0 760 290" role="img" aria-labelledby="git-titre git-desc">
+            <title id="git-titre">Le circuit git d’EMP</title>
+            <desc id="git-desc">Une branche personnelle, partie de staging, revient dans staging par une pull request liée à une issue. Staging est promu dans main après contrôle. Si le contrôle échoue, le merge fautif est annulé sur staging par un revert. Chacun exécute main ; chacun teste aussi une copie de staging avec sa modification locale, en essai à blanc.</desc>
+
+            <rect class="emp-box emp-box--local" x="16" y="34" width="210" height="84" rx="10" />
+            <text class="emp-t1" x="32" y="64">Branche</text>
+            <text class="emp-t2" x="32" y="86">prénom/sujet</text>
+            <text class="emp-t2" x="32" y="104">une modification à la fois</text>
+
+            <rect class="emp-box emp-box--git" x="276" y="34" width="210" height="84" rx="10" />
+            <text class="emp-t1" x="292" y="64">staging</text>
+            <text class="emp-t2" x="292" y="86">file d’intégration</text>
+            <text class="emp-t2" x="292" y="104">la version à venir</text>
+
+            <rect class="emp-box emp-box--main" x="536" y="34" width="210" height="84" rx="10" />
+            <text class="emp-t1" x="552" y="64">main</text>
+            <text class="emp-t2" x="552" y="86">version de référence</text>
+            <text class="emp-t2" x="552" y="104">étiquette integration-AAAAMMJJ-N</text>
+
+            <path class="emp-arrow" d="M226 76 L274 76" />
+            <text class="emp-lab" x="228" y="28">PR + issue</text>
+            <path class="emp-arrow emp-arrow--git" d="M486 76 L534 76" />
+            <text class="emp-lab" x="488" y="28">promotion</text>
+
+            <path class="emp-arrow emp-arrow--git emp-arrow--ptr" d="M381 160 L381 122" />
+            <text class="emp-lab" x="278" y="178">si rouge : git revert -m 1</text>
+
+            <path class="emp-sep" d="M16 204 L746 204" />
+            <text class="emp-tz" x="16" y="226">Qui l’exécute</text>
+            <text class="emp-t2" x="16" y="250">ma machine, en essai à blanc,</text>
+            <text class="emp-t2" x="16" y="268">pour tester ma modification</text>
+            <text class="emp-t2" x="276" y="250">ma machine aussi, pour essayer</text>
+            <text class="emp-t2" x="276" y="268">la version à venir avant partage</text>
+            <text class="emp-t2" x="536" y="250">chez tout le monde,</text>
+            <text class="emp-t2" x="536" y="268">pendant le concours</text>
+          </svg>
+          <figcaption>Une amélioration passe d’une branche à <code class="emp-inline">staging</code>, puis à <code class="emp-inline">main</code>. Chacun exécute <code class="emp-inline">main</code> et teste ce qui vient avant sur sa propre copie.</figcaption>
+        </figure>
+
+        <h3>Le cycle d’une amélioration</h3>
+        <ol class="emp-etapes">
+          <li><strong>Une issue, une branche.</strong> Une fonctionnalité correspond à une issue. La branche part du dernier <code class="emp-inline">staging</code> et se nomme <code class="emp-inline">prénom/sujet</code>.</li>
+          <li><strong>Une seule modification.</strong> Un prompt, un seuil, une source ou un flux&nbsp;: pas deux à la fois.</li>
+          <li><strong>On teste chez soi.</strong> Les tests passent sur la machine de l’auteur, puis un essai à blanc&nbsp;: une recherche réelle sur un marché, un brouillon relu, et rien ne part.</li>
+          <li><strong>Une PR vers <code class="emp-inline">staging</code>,</strong> liée à l’issue. L’auteur la fusionne lui-même quand les tests sont verts.</li>
+          <li><strong>La promotion vers <code class="emp-inline">main</code></strong> se fait après un contrôle d’intégration. L’auteur n’intègre jamais sa propre PR.</li>
+        </ol>
+
+        <h3>Deux copies sur chaque machine&nbsp;: la référence et l’essai</h3>
+        <p>
+          Chacun exécute <code class="emp-inline">main</code>, la version validée, pour travailler. Mais chacun a
+          aussi, à côté, une copie de <code class="emp-inline">staging</code> sur laquelle il applique ses
+          modifications locales. C’est là qu’on essaie une idée, en essai à blanc, avant de la partager. Une
+          modification n’arrive donc dans la branche que tout le monde exécute qu’après être passée par ces deux
+          filtres&nbsp;: les essais de son auteur, puis le contrôle d’intégration.
+        </p>
+        <p>
+          Les réglages propres à la machine (modèle d’IA d’un agent, clés, registres) restent hors git. On peut
+          donc expérimenter localement sans rien imposer aux autres.
+        </p>
+
+        <h3>Le contrôle d’intégration</h3>
+        <p>
+          Avant qu’une version n’entre dans <code class="emp-inline">main</code>, un contrôle outillé enchaîne
+          cinq vérifications, dans cet ordre&nbsp;:
+        </p>
+        <ol class="emp-etapes">
+          <li><strong>La séparation des rôles et le rythme&nbsp;:</strong> l’auteur n’est pas l’intégrateur, pas plus de cinq intégrations par jour, et aucune dans les deux heures qui précèdent la date limite d’un marché en cours.</li>
+          <li><strong>Les zones protégées.</strong> Si l’une est touchée, le contrôle s’arrête et attend le responsable, sans rien fusionner ni annuler.</li>
+          <li><strong>Les tests complets,</strong> moteur puis interface, dans un worktree temporaire de <code class="emp-inline">staging</code>.</li>
+          <li><strong>Le rejeu&nbsp;:</strong> les anciens brouillons et verdicts repassent par le gardien. Aucun brouillon refusé à raison ne doit devenir envoyable, et le taux de réussite d’une catégorie ne doit pas baisser.</li>
+          <li><strong>Le contrôle de publication,</strong> qui recherche notamment les secrets.</li>
+        </ol>
+        <p>
+          Tout vert&nbsp;: <code class="emp-inline">git merge --no-ff</code> de <code class="emp-inline">staging</code>
+          dans <code class="emp-inline">main</code> et pose de l’étiquette. Un point rouge&nbsp;: le merge fautif est
+          annulé <strong>sur <code class="emp-inline">staging</code></strong> par <code class="emp-inline">git revert -m 1</code>,
+          jamais par <code class="emp-inline">reset</code> ni <code class="emp-inline">push --force</code>, si bien que
+          l’historique et le travail des autres restent intacts. La poussée vers le dépôt distant reste une
+          décision humaine, prise par le responsable depuis sa machine.
+        </p>
+
+        <h3>Pourquoi une seule modification à la fois</h3>
+        <p>
+          Les améliorations d’un agent se jugent sur les verdicts du concours, qui arrivent lentement. Si deux
+          modifications touchent le même agent avant d’avoir ces verdicts, il devient impossible de savoir
+          laquelle a fait monter ou baisser les résultats. La règle est donc d’attendre trois verdicts mesurés
+          avant d’en intégrer une deuxième sur le même agent. Les prompts portent une empreinte de version
+          calculée seule, et l’étiquette sur <code class="emp-inline">main</code> fige l’état exact de tous les
+          fichiers&nbsp;: revenir à une version précédente tient en une commande.
+        </p>
+
+        <h3>Ce qui est verrouillé</h3>
+        <div class="regles-dures">
+          <p class="regles-titre">Jamais sans le responsable</p>
+          <ul>
+            <li>Le chemin d’envoi vers le concours, l’idempotence et l’ouverture du mode réel.</li>
+            <li>Les règles officielles du gardien et leurs extraits sources.</li>
+            <li>Les clés, les fichiers d’environnement, le schéma de la base partagée et les droits par ligne.</li>
+            <li>La configuration de la CI, le contrôle de publication et le fichier de ces règles.</li>
+          </ul>
+        </div>
+        <p>
+          Aucun test, contrôle ou protection ne se désactive pour faire passer une PR.
+        </p>
+
+        <h3>Modifier avec son IA</h3>
+        <p>
+          Chaque membre travaille avec un assistant de code. Les règles lui sont donc écrites autant qu’à lui&nbsp;:
+          lire les guides avant de modifier un agent ou un flux, ne jamais lire ni afficher un fichier
+          d’environnement, ne jamais pousser dans <code class="emp-inline">main</code>, ne jamais ouvrir le mode
+          réel, ne jamais toucher une zone protégée. Pour que cela reste simple, <strong>chaque étape d’un flux se
+          décrit elle-même</strong> dans un fichier de déclaration&nbsp;: une étape ajoutée par une PR apparaît
+          dans l’interface et dans le graphe en direct sans modifier la console.
+        </p>
+      </section>
+
+      <section id="etages" data-spy="true">
+        <div class="sec-kicker">Section 06</div>
+        <h2>Trois étages de stockage, selon la nature de la donnée</h2>
+
+        <p>
+          Reste la partie qui ne passe pas par git. La base Postgres a été ramenée à un seul rôle&nbsp;:
+          <strong>Supabase dit qui fait quoi et où trouver le détail&nbsp;; il ne contient pas le détail.</strong>
+          Le reste a trouvé son étage.
+        </p>
+        <div class="table-defile">
+          <table class="emp-table">
+            <caption>Ce que porte chaque étage, et ce qu’il ne porte jamais</caption>
+            <thead><tr><th scope="col">Étage</th><th scope="col">Il porte</th><th scope="col">Il ne porte jamais</th><th scope="col">Cadence</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Supabase<br /><code>cp.*</code></th><td>présence, état courant par marché, pointeurs vers les artefacts, compteurs de révision</td><td>gros textes, historiques, sondes complètes, brouillons</td><td>compteurs au plus toutes les 30&nbsp;s&nbsp;; écriture seulement quand l’état change</td></tr>
+              <tr><th scope="row">SQLite local</th><td>brouillons, journal, dossiers de recherche, archives, caches</td><td>rien n’en sort tel quel&nbsp;: jamais lu à distance</td><td>immédiat, à chaque action</td></tr>
+              <tr><th scope="row">GitHub<br />(dépôt privé)</th><td>artefacts JSON filtrés&nbsp;: sondes, preuves, brouillons complets, dossiers</td><td>secrets, chemins locaux, polling serré</td><td>par lots, toutes les 30&nbsp;minutes par défaut</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <figure class="emp-fig" id="schema-etages">
+          <svg viewBox="0 0 760 340" role="img" aria-labelledby="schema-titre schema-desc">
+            <title id="schema-titre">Les trois étages de stockage d’EMP</title>
+            <desc id="schema-desc">Une machine contient une base SQLite locale et des artefacts JSON filtrés. Les artefacts partent par lots vers un dépôt GitHub privé. La machine envoie un état court à Supabase et lit ses compteurs de révision. Supabase contient des pointeurs vers les artefacts de GitHub.</desc>
+
+            <rect class="emp-zone" x="14" y="20" width="262" height="300" rx="14" />
+            <text class="emp-tz" x="30" y="44">Chaque machine</text>
+            <rect class="emp-box emp-box--local" x="34" y="66" width="222" height="82" rx="10" />
+            <text class="emp-t1" x="50" y="96">SQLite local</text>
+            <text class="emp-t2" x="50" y="118">brouillons, journal, dossiers</text>
+            <text class="emp-t2" x="50" y="136">source de travail</text>
+            <rect class="emp-box emp-box--local" x="34" y="176" width="222" height="82" rx="10" />
+            <text class="emp-t1" x="50" y="206">Artefacts JSON filtrés</text>
+            <text class="emp-t2" x="50" y="228">secrets et chemins retirés</text>
+            <text class="emp-t2" x="50" y="246">avant toute écriture</text>
+            <path class="emp-arrow" d="M145 148 L145 174" />
+
+            <rect class="emp-box emp-box--gh" x="440" y="30" width="306" height="86" rx="10" />
+            <text class="emp-t1" x="458" y="62">GitHub · dépôt privé</text>
+            <text class="emp-t2" x="458" y="84">gros artefacts partagés, par marché et par date</text>
+            <text class="emp-t2" x="458" y="102">jamais interrogé en boucle</text>
+
+            <rect class="emp-box emp-box--sb" x="440" y="224" width="306" height="96" rx="10" />
+            <text class="emp-t1" x="458" y="256">Supabase · schéma cp</text>
+            <text class="emp-t2" x="458" y="278">présence · état par marché</text>
+            <text class="emp-t2" x="458" y="296">pointeurs · compteurs de révision</text>
+
+            <path class="emp-arrow emp-arrow--gh" d="M256 200 C 350 200, 350 74, 438 74" />
+            <text class="emp-lab" x="300" y="150">par lots</text>
+            <text class="emp-lab" x="300" y="166">30 min</text>
+
+            <path class="emp-arrow emp-arrow--sb" d="M256 262 L438 252" />
+            <text class="emp-lab" x="272" y="246">état court</text>
+            <path class="emp-arrow emp-arrow--sb" d="M438 298 L256 298" />
+            <text class="emp-lab" x="272" y="316">compteurs · 30 s</text>
+
+            <path class="emp-arrow emp-arrow--gh emp-arrow--ptr" d="M650 222 L650 118" />
+            <text class="emp-lab" x="662" y="160">pointeur</text>
+            <text class="emp-lab" x="662" y="176">github:…@sha:chemin</text>
+          </svg>
+          <figcaption>Le détail est écrit d’abord en local, puis partagé par lots&nbsp;; Supabase ne reçoit qu’un état court et un pointeur.</figcaption>
+        </figure>
+
+        <p>
+          Dans l’application, le navigateur ne parle jamais à ces sources directement. Le moteur Python local sert
+          de relais&nbsp;: il décide quand lire ou écrire chacune d’elles, et c’est lui qui applique les règles de
+          cet article.
+        </p>
+        <div class="callout">
+          <strong>Ce que cela évite.</strong> Une base partagée qui grossit avec le volume de travail de chacun
+          (donc un plafond tôt atteint), un point de défaillance unique pour tout le détail, et des machines qui
+          se réveillent les unes les autres en relisant les mêmes lignes. <strong>Ce que cela impose.</strong> De
+          classer chaque donnée à la conception, de maintenir des pointeurs, et d’accepter que le détail d’un
+          autre poste n’arrive qu’au rythme des lots.
+        </div>
+      </section>
+
+      <section id="scenarios" data-spy="true">
+        <div class="sec-kicker">Section 07</div>
+        <h2>Le système en action&nbsp;: neuf scénarios</h2>
+
+        <p>
+          Les schémas ci-dessous rejouent les situations que l’équipe rencontre. <strong>A</strong> et
+          <strong>B</strong> sont deux membres&nbsp;; le chef décide des demandes et gère les droits. Choisissez un
+          scénario&nbsp;: un jeton suit chaque échange, l’étiquette dit ce qui circule, et la liste en dessous
+          raconte chaque étape. <strong>Pause</strong>, <strong>Suivant</strong> et <strong>Rejouer</strong>
+          permettent de le décomposer.
+        </p>
+        <div class="emp-sim" id="emp-sim" aria-label="Simulateur animé des scénarios d’EMP">
+          <noscript><p>Le simulateur animé demande JavaScript. Les mêmes règles sont décrites dans les sections de cet article.</p></noscript>
+          <div class="emp-sim-barre">
+            <div class="emp-sim-onglets" role="tablist" aria-label="Scénarios"></div>
+            <div class="emp-sim-commandes">
+              <button type="button" class="emp-sim-cmd emp-sim-lecture" aria-pressed="false">Pause</button>
+              <button type="button" class="emp-sim-cmd emp-sim-suivant" disabled>Suivant</button>
+              <button type="button" class="emp-sim-cmd emp-sim-rejouer">Rejouer</button>
+            </div>
+          </div>
+          <p class="emp-sim-legende" aria-live="polite"></p>
+          <div class="emp-sim-scene"></div>
+          <ol class="emp-sim-etapes"></ol>
+          <ul class="emp-sim-legende-couleurs" aria-label="Légende des couleurs">
+            <li><i style="background:#34d399"></i>état partagé, version de référence</li>
+            <li><i style="background:#a78bfa"></i>gros échanges, contrôle</li>
+            <li><i style="background:#38bdf8"></i>machine, lecture</li>
+            <li><i style="background:#fbbf24"></i>décision, réservation</li>
+            <li><i style="background:#fb7185"></i>échec</li>
+          </ul>
+        </div>
+        <p>Trois choses à retenir de ces scénarios&nbsp;:</p>
+        <ul>
+          <li><strong>Le travail local ne dépend jamais d’une panne.</strong> Quand Supabase ou GitHub tombent, la recherche déjà commencée, la relecture et le registre continuent&nbsp;; seule une nouvelle réservation attend.</li>
+          <li><strong>Chaque geste partagé est une petite ligne.</strong> Une réservation, un état, un pointeur, un drapeau, un compteur&nbsp;: le détail voyage à part, par lots.</li>
+          <li><strong>Chaque cas a son arbitre.</strong> La base tranche les réservations et les créneaux, git tranche le code, et le responsable tranche ce qui touche une zone protégée.</li>
+        </ul>
+      </section>
+
+      <section id="controle" data-spy="true">
+        <div class="sec-kicker">Section 08</div>
+        <h2>Le plan de contrôle&nbsp;: quatre tables, des bornes strictes</h2>
+
+        <p>
+          Le plan de contrôle est un schéma <code class="emp-inline">cp</code> de quatre tables. Chacune a une
+          ligne par objet suivi, jamais un historique.
+        </p>
+        <dl class="emp-defs">
+          <div><dt>cp.presence</dt><dd>Une ligne par membre&nbsp;: état (<code>idle</code>, <code>active</code>, <code>paused</code>, <code>offline</code>), marché en cours, action courante en 120&nbsp;caractères au plus. Mise à jour au battement ou au changement d’état.</dd></div>
+          <div><dt>cp.market_state</dt><dd>Une ligne par marché&nbsp;: état (de <code>watching</code> à <code>submitted</code>), responsable, dernier signal résumé en 280&nbsp;caractères au plus, pointeur vers l’artefact utile.</dd></div>
+          <div><dt>cp.artifact_refs</dt><dd>Les pointeurs, sans contenu&nbsp;: marché, type d’artefact, stockage (<code>github</code> ou <code>local</code>), référence, résumé court.</dd></div>
+          <div><dt>cp.revision</dt><dd>Un compteur par table partagée, incrémenté à chaque écriture réelle. Il sert de fil de changements (section&nbsp;10).</dd></div>
+        </dl>
+        <p>
+          Les bornes de longueur sont appliquées dans le code, qui tronque. Le contrat de ces tables est plus
+          strict encore sur ce qui n’a pas le droit d’y entrer&nbsp;:
+        </p>
+        <div class="regles-dures">
+          <p class="regles-titre">Interdit dans <code>cp.*</code></p>
+          <ul>
+            <li>Le texte complet d’un brouillon, d’une sonde, d’une preuve ou d’un retour détaillé.</li>
+            <li>Une pièce jointe, un blob, un JSON volumineux.</li>
+            <li>Un secret, un jeton ou un chemin absolu de machine.</li>
+          </ul>
+        </div>
+        <h3>Un pointeur, deux formes</h3>
+        <p>
+          Le pointeur est une chaîne qui dit où se trouve le détail, sans le contenir. Soit un artefact partagé
+          dans le dépôt privé, figé à un commit précis&nbsp;; soit une ligne de la base locale de la machine
+          qui l’a produit.
+        </p>
+<pre class="emp-code"><code>github:&lt;organisation&gt;/&lt;dépôt-privé&gt;@&lt;commit&gt;:markets/&lt;marché&gt;/&lt;type&gt;/&lt;date&gt;/&lt;id&gt;.json
+local:&lt;table&gt;:&lt;id&gt;</code></pre>
+        <h3>L’ordre des écritures</h3>
+        <ol class="emp-etapes">
+          <li><strong>Le détail d’abord</strong>, dans SQLite et dans un fichier d’artefact filtré.</li>
+          <li><strong>Le partage ensuite</strong>, si le mode de partage est activé&nbsp;: le fichier part vers le dépôt privé.</li>
+          <li><strong>Le plan de contrôle en dernier</strong>&nbsp;: état courant, pointeur et résumé court.</li>
+        </ol>
+        <p>
+          Dans cet ordre, un pointeur ne désigne jamais un détail qui n’existe pas encore. Les écritures sont
+          aussi conçues pour être rejouables&nbsp;: un pointeur est identifié par (marché, type, référence) et
+          n’est inséré qu’une fois, un résumé plus récent met à jour la ligne existante, et une connexion coupée
+          par le pooler de la base (veille, coupure réseau) est rouverte puis l’opération retentée une fois. Un
+          caractère nul, accepté par SQLite mais refusé par PostgreSQL, est remplacé avant l’envoi sans toucher au
+          contenu local.
+        </p>
+      </section>
+
+      <section id="detail" data-spy="true">
+        <div class="sec-kicker">Section 09</div>
+        <h2>Le détail reste chez soi, et voyage par lots</h2>
+
+        <p>
+          Sur chaque machine, une base SQLite locale sert de source de travail. Elle contient treize tables
+          préfixées <code class="emp-inline">local_</code>&nbsp;: brouillons, sondes, dossiers de recherche,
+          journal, archives de recherche approfondie, événements, états de veille, décisions, et autres. Elle
+          n’est jamais lue à distance.
+        </p>
+        <p>
+          Ce qui doit être partagé est d’abord écrit comme un <strong>artefact</strong>&nbsp;: une enveloppe JSON
+          (marché, type, identifiant, date, contenu) rangée par marché, par type et par jour. Avant
+          l’écriture, le contenu passe par un filtre qui retire les clés de secret, les motifs de jeton et les
+          chemins locaux. Le fichier ne contient donc rien qui ne puisse être partagé.
+        </p>
+        <p>La synchronisation vers le dépôt privé suit des règles volontairement prudentes&nbsp;:</p>
+        <ul>
+          <li><strong>Par lots</strong> de 20&nbsp;fichiers, au plus toutes les 30&nbsp;minutes par défaut, jamais en polling serré.</li>
+          <li><strong>Activée explicitement</strong>&nbsp;: rien ne part tant que le mode de partage n’est pas activé et que le dépôt et son jeton ne sont pas configurés.</li>
+          <li><strong>Sans doublon</strong>&nbsp;: un manifeste local retient ce qui est déjà parti.</li>
+          <li><strong>Un dossier par membre</strong>&nbsp;: chaque machine n’écrit que sous son propre répertoire, donc deux postes ne modifient jamais le même fichier.</li>
+          <li><strong>Plafonnée</strong>&nbsp;: un fichier de plus de 100&nbsp;Mo est ignoré et signalé.</li>
+          <li><strong>Sans exception remontée</strong>&nbsp;: un échec n’interrompt pas le travail en cours, la tentative suivante reprend.</li>
+        </ul>
+        <p>
+          Une fois le fichier poussé, le pointeur <code class="emp-inline">github:…@commit:chemin</code> est
+          enregistré dans <code class="emp-inline">cp.artifact_refs</code>. En mode pilote local, les champs
+          lourds des envois (texte, retour détaillé, leçon) ne passent plus du tout par Supabase&nbsp;: ils vivent
+          en artefact local filtré, et la base ne garde que les métadonnées légères.
+        </p>
+      </section>
+
+      <section id="revision" data-spy="true">
+        <div class="sec-kicker">Section 10</div>
+        <h2>Ne relire que ce qui a changé, et ce que cela a donné</h2>
+
+        <p>
+          Réduire ce qu’on stocke ne suffit pas, il faut aussi réduire ce qu’on relit. Un cache à durée de
+          vie (TTL) diminue le débit mais ne sait pas distinguer «&nbsp;rien n’a changé&nbsp;» de «&nbsp;le cache
+          a expiré&nbsp;»&nbsp;: il relit donc pour rien. D’où le fil de changements <code class="emp-inline">cp.revision</code>.
+        </p>
+        <ol class="emp-etapes">
+          <li>Chaque table partagée a un compteur. <strong>Une écriture réussie l’incrémente.</strong></li>
+          <li>Un poste lit <strong>tous les compteurs en une seule petite requête</strong>, au plus toutes les 30&nbsp;secondes.</li>
+          <li>Tant que le compteur d’une table n’a pas bougé, <strong>son cache est servi sans interroger Supabase</strong>, même après l’expiration du TTL.</li>
+          <li>Un <strong>plafond de 5&nbsp;minutes</strong> force quand même une relecture.</li>
+        </ol>
+        <p>
+          Le plafond répond à un cas réel de transition&nbsp;: une machine encore sur l’ancien code écrit sans
+          incrémenter le compteur. Sans lui, ses écritures resteraient invisibles. Avec lui, on finit toujours
+          par relire, sans revenir à un polling court. Le cache est aussi versionné par adresse&nbsp;: deux
+          requêtes différentes sur la même table ne se marquent pas mutuellement comme «&nbsp;déjà lues&nbsp;».
+          Le poste qui vient d’écrire relit une fois, par prudence, pour ne pas servir un cache antérieur à sa
+          propre écriture.
+        </p>
+        <div class="callout callout-emerald">
+          <strong>Dégradation voulue.</strong> Si la table des compteurs n’existe pas encore, ou si sa lecture
+          échoue, le dispositif se désactive de lui-même et les caches à durée de vie reprennent la main. Une
+          écriture métier n’échoue jamais parce que le fil de changements est absent&nbsp;: l’incrément est fait
+          au mieux et ne bloque rien. Le retour arrière est une seule commande,
+          <code class="emp-inline">drop table cp.revision</code>.
+        </div>
+
+        <h3>La mesure</h3>
+        <p>
+          Le 3&nbsp;décembre, nous avons mesuré sur 8&nbsp;minutes l’API locale d’un poste reliée à la base
+          partagée, moteur en mode automatique, après une minute de chauffe et avec le fil de changements actif.
+        </p>
+        <ul class="compteurs" aria-label="Mesure de croisière sur 8 minutes">
+          <li><strong>104</strong> requêtes</li><li><strong>~13</strong> par minute</li><li><strong>292&nbsp;ko</strong> au total</li><li><strong>~36,5&nbsp;ko</strong> par minute</li>
+        </ul>
+        <div class="table-defile">
+          <table class="emp-table">
+            <caption>Projection mensuelle de l’egress à partir de cette mesure, par nombre de postes</caption>
+            <thead><tr><th scope="col">Postes</th><th scope="col" class="num">Egress projeté</th><th scope="col" class="num">Cible</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">1 poste</th><td class="num">~1,6&nbsp;Go / mois</td><td class="num">5&nbsp;Go / mois</td></tr>
+              <tr><th scope="row">2 postes</th><td class="num">~3,2&nbsp;Go / mois</td><td class="num">5&nbsp;Go / mois</td></tr>
+              <tr><th scope="row">3 postes</th><td class="num">~4,7&nbsp;Go / mois</td><td class="num">5&nbsp;Go / mois</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Les trois premiers postes de la mesure sont des chargements à froid après redémarrage (les envois,
+          les dossiers de recherche, les états de veille). Les compteurs de révision empêchent leur répétition
+          tant que la table ne change pas&nbsp;: la projection est donc plutôt prudente.
+        </p>
+        <p>
+          <strong>Ce que cette mesure ne dit pas.</strong> C’est une mesure de huit minutes, sur un poste, avec
+          une projection linéaire. Le compteur d’egress ne voit que les appels REST&nbsp;: le trafic direct vers
+          le schéma <code class="emp-inline">cp</code> n’y figure pas (il est jugé faible, douze compteurs et
+          des pointeurs courts). Et elle suppose que <em>tous</em> les postes tournent sur le nouveau code.
+        </p>
+      </section>
+
+      <section id="garde-fous" data-spy="true">
+        <div class="sec-kicker">Section 11</div>
+        <h2>Garde-fous sur la base partagée</h2>
+
+        <ul>
+          <li><strong>Aucun secret dans les artefacts ni dans la base partagée.</strong> Le même filtre s’applique avant toute écriture d’artefact&nbsp;; il retire les clés sensibles, les jetons reconnus et les chemins de machine.</li>
+          <li><strong>La base partagée est protégée.</strong> Toute modification de son schéma exige l’accord explicite du responsable, une migration versionnée, un retour arrière vérifié et un test préalable.</li>
+          <li><strong>On teste d’abord en local.</strong> Une instance Supabase locale (Docker) porte le même schéma <code class="emp-inline">cp</code>. On y valide les échanges entre personnes, puis la même migration est appliquée à la base partagée.</li>
+          <li><strong>Pas de grand soir.</strong> Le principe retenu est une bascule incrémentale, table par table&nbsp;: écrire d’abord à l’ancien et au nouvel endroit, lire l’ancien puis le nouveau, et retirer l’ancien seulement après mesure.</li>
+        </ul>
+        <p>
+          Les vérifications prévues avant de fermer un chantier sont des tests unitaires par domaine migré, une
+          mesure de l’egress avant et après, table par table, un test à deux machines pour la coordination, et
+          la preuve qu’aucun secret n’a été publié.
+        </p>
+      </section>
+
+      <section id="limites" data-spy="true">
+        <div class="sec-kicker">Section 12</div>
+        <h2>Limites actuelles, par priorité</h2>
+
+        <p>
+          Ce qui est en place est un pilote local qui fonctionne&nbsp;; la généralisation à toutes les tables
+          n’est pas terminée. Voici ce qui reste, classé du plus urgent au moins urgent.
+        </p>
+        <ol class="roadmap">
+          <li class="spot-card"><span class="road-rank">P1</span><div class="road-body"><strong>Les copies qui divergent.</strong><span>Sans déploiement, chaque machine doit se mettre à jour elle-même. Un poste resté sur l’ancien code relit plus et n’incrémente pas les compteurs. La cible de 5&nbsp;Go suppose que tous les postes soient à jour, ou isolés pendant la transition.</span></div></li>
+          <li class="spot-card"><span class="road-rank">P2</span><div class="road-body"><strong>Une migration encore partielle.</strong><span>Plusieurs tables sont en mode hybride&nbsp;: elles écrivent en local et gardent aussi l’écriture partagée pour la coordination (événements, états de veille, décisions de sondes, graphes de recherche). En mode purement local, il n’y a pas de coordination entre machines.</span></div></li>
+          <li class="spot-card"><span class="road-rank">P3</span><div class="road-body"><strong>Le détail d’un autre poste arrive en différé.</strong><span>GitHub impose des limites de débit et de latence&nbsp;: le partage se fait au rythme des lots (30&nbsp;minutes par défaut). L’état général est immédiat, le détail non.</span></div></li>
+          <li class="spot-card"><span class="road-rank">P4</span><div class="road-body"><strong>SQLite par machine.</strong><span>Plus simple qu’un serveur, mais chaque machine doit sauvegarder et migrer sa propre base.</span></div></li>
+          <li class="spot-card"><span class="road-rank">P5</span><div class="road-body"><strong>Une mesure à confirmer sur la durée.</strong><span>Huit minutes sur un poste ne valent pas un mois sur trois. La projection doit être confrontée à l’egress réel.</span></div></li>
+        </ol>
+      </section>
+
+      <section id="reprendre" data-spy="true">
+        <div class="sec-kicker">Section 13</div>
+        <h2>Reprendre le principe chez vous</h2>
+
+        <p class="demo-avertissement">
+          <strong>Pas de démo ni de dépôt public.</strong> Le code d’EMP est privé. Le principe, lui, ne dépend
+          d’aucune de ses particularités et se transpose à toute application que plusieurs personnes font tourner
+          en local.
+        </p>
+        <ol class="emp-etapes">
+          <li><strong>Classer chaque donnée par type</strong>&nbsp;: code et méthode, état d’équipe, gros documents de travail, envois. Choisir son canal d’après qui la lit, à quelle vitesse, et si l’historique compte.</li>
+          <li><strong>Une branche de référence que tout le monde exécute, une file d’essai devant elle.</strong> Chaque modification naît sur sa branche, se teste sur une copie locale de la file, puis passe par une PR avant d’atteindre la référence.</li>
+          <li><strong>Donner un contrat de taille à la base partagée</strong>&nbsp;: une ligne par objet, des champs courts, et une liste de ce qui n’y entre jamais.</li>
+          <li><strong>Remplacer le contenu par un pointeur</strong>, et écrire le détail avant le pointeur.</li>
+          <li><strong>Ajouter un fil de changements</strong>&nbsp;: un compteur par table, lu en une requête, avec un plafond de relecture pour les clients en retard et une désactivation propre s’il manque.</li>
+        </ol>
+        <p class="cta-row">
+          <a class="btn btn-primary" href="#git">Revoir la stratégie git ↑</a>
+          <a class="btn btn-ghost" href="/">Retour au lab</a>
+        </p>
+      </section>
+    </main>
+
+    <aside class="toc-sidebar" aria-label="Sommaire">
+      <div class="toc-title">Sommaire</div>
+      <ul class="toc-list" id="tocList">
+        <li><a href="#contexte" class="active"><span class="toc-num">01</span> Le contexte</a></li>
+        <li><a href="#probleme"><span class="toc-num">02</span> Le problème</a></li>
+        <li><a href="#types"><span class="toc-num">03</span> Trois types de données</a></li>
+        <li><a href="#local"><span class="toc-num">04</span> Pas de déploiement</a></li>
+        <li><a href="#git"><span class="toc-num">05</span> La stratégie git</a></li>
+        <li><a href="#etages"><span class="toc-num">06</span> Trois étages de stockage</a></li>
+        <li><a href="#scenarios"><span class="toc-num">07</span> Le système en action</a></li>
+        <li><a href="#controle"><span class="toc-num">08</span> Le plan de contrôle</a></li>
+        <li><a href="#detail"><span class="toc-num">09</span> Le détail reste chez soi</a></li>
+        <li><a href="#revision"><span class="toc-num">10</span> Relire ce qui a changé</a></li>
+        <li><a href="#garde-fous"><span class="toc-num">11</span> Garde-fous</a></li>
+        <li><a href="#limites"><span class="toc-num">12</span> Limites actuelles</a></li>
+        <li><a href="#reprendre"><span class="toc-num">13</span> Reprendre le principe</a></li>
+      </ul>
+      <div class="spot-card sidebar-box">
+        <strong>Accès rapides</strong>
+        <a href="#git"><span>La stratégie git</span><span>↓</span></a>
+        <a href="#etages"><span>Les étages de stockage</span><span>↓</span></a>
+        <a href="/"><span>Retour au lab</span><span>←</span></a>
+      </div>
+    </aside>
+  </div>
+
+  <footer class="gx-footer gx-footer--page">
+    <div>© <span id="y"></span> Frédéric Atlan</div>
+    <div class="gx-footer-links">
+      <a href="/">Accueil</a>
+      <a href="https://github.com/FredericAtlan" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://www.linkedin.com/in/frederic-atlan-97200/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("y").textContent = new Date().getFullYear();
+  </script>
+  <script src="/blog/assets/emp/scenarios.js?v=131df38d" defer></script>
+  <script src="/assets/gemini.js?v=83268093" defer></script>
+  <script src="/assets/article-gemini.js?v=12282583" defer></script>
+</body>
+</html>

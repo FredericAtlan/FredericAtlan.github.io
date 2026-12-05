@@ -1,0 +1,90 @@
+/* Article EMP : schéma des trois étages, tableaux, bloc de code. Jetons de gemini.css (--ink, --line, --accent…). */
+.emp-fig { margin: 1.6rem 0; padding: 0.75rem 0.5rem 0.25rem; border: 1px solid var(--line); border-radius: var(--radius, 14px); background: var(--surface); }
+.emp-fig svg { display: block; width: 100%; height: auto; }
+.emp-fig figcaption { padding: 0.5rem 0.75rem 0.7rem; font-size: 0.84rem; color: var(--muted); }
+
+.emp-zone { fill: rgba(148, 163, 184, 0.05); stroke: var(--line-strong); stroke-dasharray: 5 4; }
+.emp-box { fill: var(--ink-2); stroke: var(--line-strong); stroke-width: 1; }
+.emp-box--local { stroke: var(--accent); }
+.emp-box--gh { stroke: var(--purple); }
+.emp-box--sb { stroke: var(--emerald); }
+.emp-t1 { fill: var(--paper); font-family: var(--display); font-size: 15px; font-weight: 600; }
+.emp-t2 { fill: var(--muted); font-family: var(--body); font-size: 12px; }
+.emp-tz { fill: var(--faint); font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; }
+.emp-lab { fill: var(--fog); font-family: var(--mono); font-size: 11px; }
+.emp-arrow { fill: none; stroke: var(--accent); stroke-width: 1.6; marker-end: url(#emp-tip); }
+.emp-arrow--gh { stroke: var(--purple); marker-end: url(#emp-tip-gh); }
+.emp-arrow--sb { stroke: var(--emerald); marker-end: url(#emp-tip-sb); }
+.emp-arrow--ptr { stroke-dasharray: 4 4; }
+.emp-tip { fill: var(--accent); }
+.emp-tip-gh { fill: var(--purple); }
+.emp-tip-sb { fill: var(--emerald); }
+
+.table-defile { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 1.1rem 0; }
+.emp-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+.emp-table caption { padding: 0 0 0.5rem; text-align: left; font-size: 0.84rem; color: var(--muted); caption-side: top; }
+.emp-table th, .emp-table td { padding: 0.5rem 0.6rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+.emp-table thead th { font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--faint); border-bottom-color: var(--line-strong); }
+.emp-table tbody th { font-weight: 600; color: var(--paper); }
+.emp-table td.num, .emp-table th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.emp-table .is-petit td, .emp-table .is-petit th { color: var(--emerald); }
+.emp-table .is-gros td, .emp-table .is-gros th { color: var(--amber); }
+
+pre.emp-code { margin: 1.1rem 0; padding: 0.9rem 1.1rem; overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--ink-2); color: var(--fog); font-family: var(--mono); font-size: 0.82rem; line-height: 1.55; }
+code.emp-inline, .emp-table code, .emp-defs code { font-family: var(--mono); font-size: 0.88em; color: var(--accent); }
+
+.emp-defs { display: grid; gap: 0.7rem; margin: 1.2rem 0; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.emp-defs > div { padding: 0.85rem 1rem; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.emp-defs dt { margin: 0 0 0.25rem; font-family: var(--mono); font-size: 0.86rem; color: var(--accent); }
+.emp-defs dd { margin: 0; font-size: 0.9rem; color: var(--muted); }
+
+.emp-etapes { list-style: none; margin: 1.2rem 0; padding: 0; display: grid; gap: 0.6rem; counter-reset: emp; }
+.emp-etapes li { counter-increment: emp; position: relative; padding: 0.7rem 0.9rem 0.7rem 2.9rem; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); font-size: 0.93rem; color: var(--muted); }
+.emp-etapes li::before { content: counter(emp); position: absolute; left: 0.8rem; top: 0.7rem; width: 1.6rem; height: 1.6rem; display: flex; align-items: center; justify-content: center; border-radius: 7px; background: var(--accent-soft); color: var(--accent); font-family: var(--mono); font-size: 0.8rem; font-weight: 700; }
+.emp-etapes strong { color: var(--paper); }
+
+/* Schéma de la stratégie git */
+.emp-box--git { stroke: var(--amber); }
+.emp-box--main { stroke: var(--emerald); stroke-width: 1.6; }
+.emp-arrow--git { stroke: var(--amber); marker-end: url(#emp-tip-git); }
+.emp-tip-git { fill: var(--amber); }
+.emp-sep { stroke: var(--line); stroke-dasharray: 3 4; fill: none; }
+
+/* ===== Simulateur animé (scenarios.js) ===== */
+.emp-sim { margin: 1.6rem 0 2rem; padding: 1rem 1rem 1.25rem; border: 1px solid var(--line); border-radius: 18px; background: linear-gradient(180deg, rgba(19, 26, 46, 0.85), rgba(7, 11, 20, 0.9)); }
+.emp-sim-barre { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.75rem; }
+.emp-sim-onglets { display: flex; flex-wrap: wrap; gap: 0.4rem; flex: 1 1 28rem; }
+.emp-sim-onglet, .emp-sim-cmd { cursor: pointer; font: inherit; font-size: 0.82rem; line-height: 1.2; padding: 0.38rem 0.8rem; border: 1px solid var(--line-strong); border-radius: 999px; background: transparent; color: var(--muted); transition: color 0.15s, border-color 0.15s, background 0.15s; }
+.emp-sim-onglet:hover, .emp-sim-cmd:hover { color: var(--paper); border-color: var(--accent); }
+.emp-sim-onglet.is-active { color: var(--paper); border-color: var(--accent); background: var(--accent-soft); }
+.emp-sim-onglet:focus-visible, .emp-sim-cmd:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.emp-sim-cmd:disabled { opacity: 0.4; cursor: default; }
+.emp-sim-cmd:disabled:hover { color: var(--muted); border-color: var(--line-strong); }
+.emp-sim-commandes { display: flex; gap: 0.4rem; }
+.emp-sim-legende { margin: 0 0 0.75rem; min-height: 2.8em; color: var(--fog); font-size: 0.95rem; }
+.emp-sim-scene { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.emp-sim-svg { display: block; width: 100%; min-width: 640px; height: auto; font-family: var(--body); }
+
+.emp-sim-boite { fill: #0f1729; stroke: rgba(232, 236, 244, 0.18); }
+.emp-sim-titre-noeud { fill: var(--paper); font-size: 17px; font-weight: 600; }
+.emp-sim-sous { fill: var(--muted); font-size: 12.5px; }
+.emp-sim-noeud { transition: opacity 0.4s; }
+.emp-sim-noeud.is-muet { opacity: 0.32; }
+.emp-sim-noeud.is-pulse .emp-sim-boite { animation: emp-sim-pulse 0.9s ease-out; }
+@keyframes emp-sim-pulse { 0% { stroke: #fff; stroke-width: 3; } 100% { stroke: rgba(232, 236, 244, 0.18); stroke-width: 1; } }
+.emp-sim-chemin { fill: none; stroke: rgba(232, 236, 244, 0.13); stroke-width: 2; stroke-dasharray: 5 7; transition: stroke 0.4s; }
+.emp-sim-chemin.is-actif { stroke-width: 2.5; stroke-dasharray: none; stroke-opacity: 0.55; }
+.emp-sim-fleche { pointer-events: none; }
+.emp-sim-trace { stroke-width: 3.5; stroke-linecap: round; }
+.emp-sim-etiq { font-family: var(--mono); font-size: 12.5px; font-weight: 500; }
+.emp-sim-badge { font-family: var(--mono); font-size: 12px; font-weight: 600; }
+
+.emp-sim-etapes { margin: 1rem 0 0; padding-left: 1.4rem; color: var(--muted); font-size: 0.93rem; }
+.emp-sim-etapes li { margin: 0.4rem 0; transition: color 0.3s; }
+.emp-sim-etapes li.is-done { color: var(--fog); }
+.emp-sim-etapes li.is-current { color: var(--paper); font-weight: 600; }
+.emp-sim-etapes li.is-current::marker { color: var(--accent); }
+.emp-sim-legende-couleurs { display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem; margin: 0.9rem 0 0; padding: 0; list-style: none; font-size: 0.82rem; color: var(--muted); }
+.emp-sim-legende-couleurs li { display: inline-flex; align-items: center; gap: 0.4rem; margin: 0; }
+.emp-sim-legende-couleurs i { width: 0.7rem; height: 0.7rem; border-radius: 3px; display: inline-block; }
+@media (prefers-reduced-motion: reduce) { .emp-sim-noeud.is-pulse .emp-sim-boite { animation: none; } }
