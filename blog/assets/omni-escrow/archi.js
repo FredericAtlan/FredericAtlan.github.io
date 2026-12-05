@@ -11,7 +11,7 @@
   function T(fr, en) { return EN ? en : fr; }
 
   var C = {
-    sepolia: "#7aa2ff", lasna: "#b48cff", ok: "#3ecf8e", accent: "#45a99c",
+    sepolia: "#7aa2ff", lasna: "#b48cff", ok: "#3ecf8e", accent: "#38bdf8",
     ambre: "#f0b429", rouge: "#ff6b6b", gris: "#6b7891", bleu: "#5aa7ff"
   };
   var ETATS = {
@@ -19,13 +19,17 @@
     VERIFIED: { txt: "VERIFIED", c: C.bleu },
     RELEASED: { txt: "RELEASED", c: C.ok },
     REFUNDED: { txt: "REFUNDED", c: C.accent },
+    ACTIVE: { txt: "ACTIVE", c: C.ok },
+    PAUSED: { txt: "PAUSED", c: C.ambre },
+    STOPPED: { txt: "STOPPED", c: C.accent },
+    PENALTY: { txt: "PENALTY", c: C.rouge },
     VIDE: { txt: "—", c: C.gris }
   };
 
   // Nœuds : x, y, largeur, hauteur, titre, sous-titre, couleur de chaîne.
   var NOEUDS = {
-    client: [40, 50, 190, 84, T("Client (DAO)", "Client (DAO)"), T("verrouille le budget", "locks the budget"), C.sepolia],
-    signataire: [40, 236, 190, 84, T("Signataire désigné", "Designated signer"), T("signe la preuve", "signs the proof"), C.sepolia],
+    client: [40, 50, 190, 84, T("Client", "Client"), T("verrouille le budget", "locks the budget"), C.sepolia],
+    signataire: [40, 236, 190, 84, T("Valideur", "Who approves"), T("approuve la livraison", "approves the delivery"), C.sepolia],
     beneficiaire: [40, 422, 190, 84, T("Prestataire", "Provider"), T("est payé", "gets paid"), C.sepolia],
     verifier: [350, 70, 210, 96, "ProofVerifier", T("vérifie la signature EIP-712", "checks the EIP-712 signature"), C.sepolia],
     escrow: [350, 390, 210, 116, "DAOEscrow", T("détient les fonds", "holds the funds"), C.sepolia],
@@ -51,8 +55,8 @@
       id: "paiement", titre: T("Paiement sur preuve", "Payment on proof"),
       resume: T("La livraison est validée : le paiement part sans intervention.", "The delivery is validated: payment goes out with no intervention."),
       etapes: [
-        { ch: "lock", lbl: "lock()", c: C.ambre, etat: "LOCKED", txt: T("Le client verrouille le budget, fixe l’échéance et désigne le signataire.", "The client locks the budget, sets the deadline and designates the signer.") },
-        { ch: "preuve", lbl: T("preuve signée", "signed proof"), c: C.sepolia, txt: T("À la livraison, le signataire signe une preuve EIP-712, vérifiée on-chain.", "On delivery, the signer signs an EIP-712 proof, verified on-chain.") },
+        { ch: "lock", lbl: "lock()", c: C.ambre, etat: "LOCKED", txt: T("Le client verrouille le budget, fixe l’échéance et désigne le valideur. Le prestataire voit l’argent réservé avant de commencer.", "The client locks the budget, sets the deadline and names who approves. The provider sees the money reserved before starting.") },
+        { ch: "preuve", lbl: T("approbation signée", "signed approval"), c: C.sepolia, txt: T("À la livraison, le valideur signe une approbation (EIP-712), vérifiée on-chain.", "On delivery, who approves signs an approval (EIP-712), verified on-chain.") },
         { ch: "evenement", lbl: "MilestoneVerified", c: C.lasna, txt: T("Le contrat réactif, sur Lasna, capte l’événement émis sur Ethereum.", "The reactive contract, on Lasna, picks up the event emitted on Ethereum.") },
         { ch: "rappel", lbl: "releaseFunds()", c: C.lasna, etat: "RELEASED", txt: T("Il rappelle l’escrow, qui libère les fonds.", "It calls back the escrow, which releases the funds.") },
         { ch: "paiement", lbl: T("paiement", "payment"), c: C.ok, txt: T("Le prestataire est payé. Personne n’a eu à cliquer.", "The provider is paid. No one had to click.") }
@@ -69,12 +73,46 @@
       ]
     },
     {
-      id: "fraude", titre: T("Quelqu’un triche", "Someone cheats"),
-      resume: T("Une preuve qui ne vient pas du signataire désigné est rejetée on-chain.", "A proof that does not come from the designated signer is rejected on-chain."),
+      id: "flux", titre: T("Paiement à la seconde", "Paid by the second"),
+      resume: T("Pour un travail sans livrable net : le prestataire est payé à la seconde, jusqu’à un plafond, tant qu’il pointe.", "For work with no clean deliverable: the provider is paid by the second, up to a cap, while they check in."),
+      noms: {
+        escrow: ["StreamEscrow", T("paie à la seconde", "pays by the second")],
+        relay: [T("Contrat réactif", "Reactive contract"), T("surveille les pointages", "watches check-ins")]
+      },
+      muets: ["verifier", "signataire"],
       etapes: [
-        { ch: "lock", lbl: "lock()", c: C.ambre, etat: "LOCKED", txt: T("Le client verrouille le budget et désigne son signataire.", "The client locks the budget and designates its signer.") },
-        { ch: "preuve", lbl: T("preuve d’un tiers", "third-party proof"), c: C.rouge, tiers: true, rejet: "InvalidSignature", txt: T("Un tiers soumet une preuve signée par une autre clé : le vérificateur la rejette.", "A third party submits a proof signed by another key: the verifier rejects it.") },
-        { ch: null, etat: "LOCKED", txt: T("Rien ne bouge : les fonds restent verrouillés. Une preuve arrivée après l’échéance est rejetée de la même façon.", "Nothing moves: the funds stay locked. A proof that arrives after the deadline is rejected the same way.") }
+        { ch: "lock", lbl: "open()", c: C.ambre, etat: "ACTIVE", txt: T("Le client verrouille un plafond. Le compteur tourne à la seconde tant que le prestataire pointe dans la fenêtre convenue.", "The client locks a cap. The meter runs by the second while the provider checks in within the agreed window.") },
+        { ch: "retrait", lbl: "checkIn()", c: C.ok, txt: T("Le prestataire pointe : le compteur continue jusqu’au prochain pointage attendu.", "The provider checks in: the meter runs until the next expected check-in.") },
+        { ch: "tic", lbl: T("tic CRON", "CRON tick"), c: C.lasna, txt: T("Il ne pointe plus. Le compteur s’arrête seul à l’heure du pointage manqué, même si Reactive est en retard. L’horloge réveille le contrat réactif.", "They stop checking in. The meter stops on its own at the missed check-in time, even if Reactive is late. The clock wakes the reactive contract.") },
+        { ch: "rappel", lbl: "pauseForAbsence()", c: C.lasna, etat: "PAUSED", txt: T("Le contrat réactif inscrit l’absence : le flux passe en pause.", "The reactive contract records the absence: the stream is paused.") },
+        { ch: "lock", lbl: "stop()", c: C.ambre, etat: "STOPPED", txt: T("Le client arrête le flux, par exemple pour confier la suite à un autre prestataire.", "The client stops the stream, for example to hand the rest to another provider.") },
+        { ch: "paiement", lbl: T("part acquise", "earned part"), c: C.ok, txt: T("Le prestataire reçoit ce qu’il a acquis, à la seconde près (hors retenue de garantie éventuelle).", "The provider receives what they earned, to the second (less any warranty retention).") },
+        { ch: "remboursement", lbl: T("part non acquise", "unearned part"), c: C.accent, txt: T("Le client récupère le reste. Payé + remboursé + retenu = montant bloqué, au wei près.", "The client gets the rest back. Paid + refunded + held = amount locked, to the wei.") }
+      ]
+    },
+    {
+      id: "plan", titre: T("Plan signé et pénalités", "Signed plan and penalties"),
+      resume: T("Les règles, retards compris, sont négociées et signées avant l’argent : la pénalité s’applique seule.", "The rules, delays included, are negotiated and signed before the money: the penalty applies on its own."),
+      noms: { signataire: [T("Valideur", "Who approves"), T("chef de chantier", "site manager")] },
+      etapes: [
+        { ch: null, signe: ["client", "signataire", "beneficiaire"], txt: T("Client, prestataire et valideur signent le même plan, hors chaîne et sans frais : étapes, montants, date prévue, date butoir et pénalités. Le prestataire peut demander une modification avant de signer.", "Client, provider and who approves sign the same plan, off-chain and free: steps, amounts, planned date, final date and penalties. The provider can ask for a change before signing.") },
+        { ch: "lock", lbl: "lock() × 3", c: C.ambre, etat: "LOCKED", txt: T("Le client verrouille l’étape : un escrow principal et deux tranches de pénalité de 5 %, aux échéances décalées.", "The client locks the step: one main escrow and two 5% penalty parts, with staggered deadlines.") },
+        { ch: "tic", lbl: T("tic CRON", "CRON tick"), c: C.lasna, txt: T("La date prévue passe sans approbation : l’horloge réveille le contrat réactif.", "The planned date passes with no approval: the clock wakes the reactive contract.") },
+        { ch: "rappel", lbl: "refundExpired()", c: C.lasna, etat: "PENALTY", txt: T("Il fait rembourser la première tranche, désormais échue.", "It has the first part refunded, now past its deadline.") },
+        { ch: "remboursement", lbl: T("tranche de 5 %", "5% part"), c: C.accent, txt: T("La pénalité revient au client. Rien à réclamer, rien à renégocier.", "The penalty goes back to the client. Nothing to claim, nothing to renegotiate.") },
+        { ch: "preuve", lbl: T("approbation", "approval"), c: C.sepolia, txt: T("Le valideur approuve l’étape, en retard d’une tranche.", "Who approves signs off the step, one part late.") },
+        { ch: "evenement", lbl: "MilestoneVerified", c: C.lasna, txt: T("Le contrat réactif capte l’approbation.", "The reactive contract picks up the approval.") },
+        { ch: "rappel", lbl: "releaseFunds()", c: C.lasna, etat: "RELEASED", txt: T("Il fait libérer le principal et la tranche encore à l’heure.", "It has the main escrow and the part still on time released.") },
+        { ch: "paiement", lbl: "95 %", c: C.ok, txt: T("Le prestataire reçoit 95 % de l’étape. La perte maximale, fixée d’avance, est de la moitié de l’étape.", "The provider receives 95% of the step. The maximum loss, set in advance, is half the step.") }
+      ]
+    },
+    {
+      id: "fraude", titre: T("Quelqu’un triche", "Someone cheats"),
+      resume: T("Une approbation qui ne vient pas du valideur désigné est rejetée on-chain.", "An approval that does not come from the designated approver is rejected on-chain."),
+      etapes: [
+        { ch: "lock", lbl: "lock()", c: C.ambre, etat: "LOCKED", txt: T("Le client verrouille le budget et désigne son valideur.", "The client locks the budget and names who approves.") },
+        { ch: "preuve", lbl: T("approbation d’un tiers", "third-party approval"), c: C.rouge, tiers: true, rejet: "InvalidSignature", txt: T("Un tiers soumet une approbation signée par une autre clé : le vérificateur la rejette.", "A third party submits an approval signed by another key: the verifier rejects it.") },
+        { ch: null, etat: "LOCKED", txt: T("Rien ne bouge : les fonds restent verrouillés. Une approbation arrivée après l’échéance est rejetée de la même façon.", "Nothing moves: the funds stay locked. An approval that arrives after the deadline is rejected the same way.") }
       ]
     },
     {
@@ -82,7 +120,7 @@
       resume: T("Le rappel réactif n’arrive pas : un chemin de secours paie quand même, une seule fois.", "The reactive callback never arrives: a fallback path still pays, exactly once."),
       etapes: [
         { ch: "lock", lbl: "lock()", c: C.ambre, etat: "LOCKED", txt: T("Le client verrouille le budget.", "The client locks the budget.") },
-        { ch: "preuve", lbl: T("preuve signée", "signed proof"), c: C.sepolia, txt: T("La preuve valide est vérifiée sur Ethereum.", "The valid proof is verified on Ethereum.") },
+        { ch: "preuve", lbl: T("approbation signée", "signed approval"), c: C.sepolia, txt: T("L’approbation valide est vérifiée sur Ethereum.", "The valid approval is verified on Ethereum.") },
         { ch: "evenement", lbl: "MilestoneVerified", c: C.gris, silence: true, txt: T("Le contrat réactif reste muet : aucun rappel n’arrive.", "The reactive contract stays silent: no callback arrives.") },
         { ch: "constat", lbl: "recordVerification()", c: C.bleu, etat: "VERIFIED", txt: T("N’importe qui enregistre la vérification dans l’escrow.", "Anyone records the verification in the escrow.") },
         { ch: "retrait", lbl: "claimFallback()", c: C.ok, etat: "RELEASED", txt: T("Passé le délai de secours, le prestataire retire lui-même son paiement.", "Once the fallback delay has passed, the provider withdraws the payment directly.") },
@@ -207,6 +245,11 @@
       liste.appendChild(li);
     });
     reinitialiser();
+    // Noms et nœuds propres au cas (flux : StreamEscrow ; plan signé : chef de chantier).
+    Object.keys(cas.noms || {}).forEach(function (k) {
+      noeuds[k].titre.textContent = cas.noms[k][0]; noeuds[k].sous.textContent = cas.noms[k][1];
+    });
+    (cas.muets || []).forEach(function (k) { noeuds[k].g.setAttribute("class", "archi-noeud is-muet"); });
     majBouton();
     if (reduit) { toutAfficher(); return; }
     if (manuel || vu) suivante();
@@ -223,6 +266,10 @@
     if (e.etat) poserEtat(e.etat);
     if (e.tiers) { noeuds.signataire.titre.textContent = T("Tiers", "Third party"); noeuds.signataire.sous.textContent = T("clé non désignée", "non-designated key"); }
     if (e.silence) noeuds.relay.g.setAttribute("class", "archi-noeud is-muet");
+    if (e.signe) e.signe.forEach(function (k) {
+      noeuds[k].sous.textContent = T("a signé le plan ✓", "signed the plan ✓");
+      if (fini) { noeuds[k].g.classList.remove("is-pulse"); void noeuds[k].g.getBBox(); noeuds[k].g.classList.add("is-pulse"); }
+    });
     if (e.rejet) { rejetTxt.textContent = e.rejet; rejet.setAttribute("opacity", 1); }
     if (e.ch) {
       var p = chemins[e.ch];

@@ -37,13 +37,12 @@
   <meta name="twitter:image" content="https://fredericatlan.github.io/blog/assets/sttns/03-kanban-cycle.jpg" />
 
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Syne:wght@500;600;700;800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/styles.css?v=20261115a" />
   <link rel="stylesheet" href="/blog/assets/cyclegen/archi.css" />
   <link rel="stylesheet" href="/blog/assets/sttns/chaine.css" />
   <link rel="stylesheet" href="/blog/assets/article.css" />
+  <link rel="stylesheet" href="/assets/gemini.css?v=e180a949" />
+  <link rel="stylesheet" href="/assets/article-gemini.css?v=4626598b" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
 
   <script type="application/ld+json">
@@ -73,15 +72,17 @@
   }
   </script>
 </head>
-<body>
+<body class="art">
+  <div class="read-progress" id="readProgress" aria-hidden="true"></div>
   <div class="atmosphere" aria-hidden="true"></div>
 
   <header class="site-header">
     <a class="brand" href="/en/" aria-label="FredericAtlan Lab, home"><span class="brand-tilde">~/</span>FredericAtlan<span class="brand-dot">.</span><span class="brand-lab">lab</span><span class="brand-cursor" aria-hidden="true"></span></a>
     <nav class="nav" aria-label="Main navigation">
-      <span class="nav-cluster" role="group" aria-label="Profile">
-        <a class="nav-page" href="https://www.linkedin.com/in/frederic-atlan-97200/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-      </span>
+      <a href="/en/#projets">Projects</a>
+      <a class="nav-page" href="https://github.com/FredericAtlan" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a class="nav-page" href="https://www.linkedin.com/in/frederic-atlan-97200/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <button class="cmd-trigger" id="openCmdBtn" type="button" aria-label="Command palette"><span>Search</span><kbd class="gx-kbd">⌘K</kbd></button>
       <span class="nav-sep" aria-hidden="true"></span>
       <span class="nav-cluster nav-lang" role="group" aria-label="Language">
         <a href="/blog/sttns-decision-os.html" hreflang="fr" lang="fr">FR</a>
@@ -90,34 +91,49 @@
     </nav>
   </header>
 
-  <main id="top" class="section page-projects article">
-    <header class="article-hero" style="--hero-img: url('/blog/assets/sttns/01-matrice-besoins.jpg')">
-      <p class="hero-kicker"><time datetime="2026-11-15">November 15, 2026</time> · <span class="tag">project</span></p>
-      <h1>STTNS — starting from persona needs to decide what gets coded</h1>
-      <p class="section-lead">
-        Every week I have to decide where a few experts spend their time. At Data Refiners, a spreadsheet was no
+  
+  <section class="hero-wrap" id="top">
+    <div class="meta-row">
+      <span class="meta-kicker">project</span>
+      <span class="meta-date">November 15, 2026</span>
+    </div>
+
+    <h1>STTNS — starting from persona needs to decide what gets coded</h1>
+
+    <div class="hero-leads">
+      <p>Every week I have to decide where a few experts spend their time. At Data Refiners, a spreadsheet was no
         longer enough and ticketing tools asked too much of us. So I built STTNS: every story traces back to
         the pain of a real user, Product scores the value, the experts estimate the cost, and the tool does
-        the division. The code is public.
-      </p>
-      <!-- tech: sttns-decision-os -->
-      <ul class="tech-icones" aria-label="Technologies"><li title="Next.js"><span class="tech-ico" style="--ico: url('/blog/assets/icones/nextdotjs.svg')" aria-hidden="true"></span><span class="tech-nom">Next.js</span></li><li title="React"><span class="tech-ico" style="--ico: url('/blog/assets/icones/react.svg')" aria-hidden="true"></span><span class="tech-nom">React</span></li><li title="TypeScript"><span class="tech-ico" style="--ico: url('/blog/assets/icones/typescript.svg')" aria-hidden="true"></span><span class="tech-nom">TypeScript</span></li><li title="Tailwind CSS"><span class="tech-ico" style="--ico: url('/blog/assets/icones/tailwindcss.svg')" aria-hidden="true"></span><span class="tech-nom">Tailwind CSS</span></li><li title="Zod"><span class="tech-ico" style="--ico: url('/blog/assets/icones/zod.svg')" aria-hidden="true"></span><span class="tech-nom">Zod</span></li><li title="React Flow"><span class="tech-ico is-generique" style="--ico: url('/blog/assets/icones/module.svg')" aria-hidden="true"></span><span class="tech-nom">React Flow</span></li><li title="Mermaid"><span class="tech-ico" style="--ico: url('/blog/assets/icones/mermaid.svg')" aria-hidden="true"></span><span class="tech-nom">Mermaid</span></li><li title="Markdown"><span class="tech-ico" style="--ico: url('/blog/assets/icones/markdown.svg')" aria-hidden="true"></span><span class="tech-nom">Markdown</span></li><li title="KaTeX"><span class="tech-ico is-generique" style="--ico: url('/blog/assets/icones/module.svg')" aria-hidden="true"></span><span class="tech-nom">KaTeX</span></li><li title="Supabase"><span class="tech-ico" style="--ico: url('/blog/assets/icones/supabase.svg')" aria-hidden="true"></span><span class="tech-nom">Supabase</span></li><li title="PostgreSQL"><span class="tech-ico" style="--ico: url('/blog/assets/icones/postgresql.svg')" aria-hidden="true"></span><span class="tech-nom">PostgreSQL</span></li><li title="Row Level Security"><span class="tech-ico is-generique" style="--ico: url('/blog/assets/icones/module.svg')" aria-hidden="true"></span><span class="tech-nom">Row Level Security</span></li></ul>
-      <!-- /tech -->
-      <p class="cta-row">
-        <a class="btn btn-primary" href="#chaine">See the animated chain ↓</a>
-        <a class="btn btn-ghost" href="https://github.com/FredericAtlan/STTNS" target="_blank" rel="noopener noreferrer">Code on GitHub</a>
-      </p>
-    </header>
+        the division. The code is public.</p>
+    </div>
 
-    <aside class="en-bref" aria-label="In short">
-      <p class="en-bref-titre">In short</p>
-      <ul>
-        <li><strong>What.</strong> An open-source product steering tool where nothing gets coded unless it traces back to a declared need.</li>
-        <li><strong>For whom.</strong> A CTO or engineering manager who takes priorities from a CEO or a product manager.</li>
-        <li><strong>Adopting it.</strong> The code is on GitHub and the demo runs locally in Docker. You import your existing backlog as CSV: STTNS replaces it rather than plugging into it.</li>
-      </ul>
-      <nav class="sommaire" aria-label="Contents">
-        <p class="en-bref-titre">Contents</p>
+    <ul class="tags" aria-label="Technologies"><li>Next.js</li><li>React</li><li>TypeScript</li><li>Tailwind CSS</li><li>Zod</li><li>React Flow</li><li>Mermaid</li><li>Markdown</li><li>KaTeX</li><li>Supabase</li><li>PostgreSQL</li><li>Row Level Security</li></ul>
+
+    <div class="actions">
+        <a class="btn btn-primary" href="#chaine">See the animated chain ↓</a>
+        <a class="btn" href="https://github.com/FredericAtlan/STTNS" target="_blank" rel="noopener noreferrer">Code on GitHub</a>
+      </div>
+
+    <div class="bento-brief" aria-label="At a glance">
+      <div class="spot-card brief-card span-4">
+        <span class="brief-label">01 · What</span>
+        <p>An open-source product steering tool where nothing gets coded unless it traces back to a declared need.</p>
+      </div>
+      <div class="spot-card brief-card span-4">
+        <span class="brief-label">02 · For whom</span>
+        <p>A CTO or engineering manager who takes priorities from a CEO or a product manager.</p>
+      </div>
+      <div class="spot-card brief-card span-4">
+        <span class="brief-label">03 · Adopting it</span>
+        <p>The code is on GitHub and the demo runs locally in Docker. You import your existing backlog as CSV: STTNS replaces it rather than plugging into it.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="page-shell">
+    <main class="article-main page-projects article">
+      <details class="toc-mobile">
+        <summary>Contents (9)</summary>
         <ol>
           <li><a href="#depart">The starting point</a></li>
           <li><a href="#services">The services we owe our personas</a></li>
@@ -127,12 +143,14 @@
           <li><a href="#panier-local">Demo</a></li>
           <li><a href="#sous-le-capot">Under the hood</a></li>
           <li><a href="#limites">Limits</a></li>
+          <li><a href="#demo">Try the demo</a></li>
         </ol>
-      </nav>
-    </aside>
+      </details>
 
-    <article class="project-detail prose">
-      <h2 id="depart">The starting point: where the experts’ time goes</h2>
+      <section id="depart" data-spy="true" class="visible">
+        <div class="sec-kicker">Section 01</div>
+        <h2>The starting point: where the experts’ time goes</h2>
+
       <p>
         In a spreadsheet, I kept losing the thread. Who asked for this function, for which customer, with what
         expected benefit? Ticketing tools track a ticket’s progress very well, its reason for existing much
@@ -147,8 +165,11 @@
         it the reach and confidence of the usual scoring grids. The North Star still exists in the tool, as an
         optional page, but we no longer steer by it.
       </p>
+      </section>
+      <section id="services" data-spy="true">
+        <div class="sec-kicker">Section 02</div>
+        <h2>The services we owe our personas</h2>
 
-      <h2 id="services">The services we owe our personas</h2>
       <p>
         The real value, for us, was anchoring ourselves to the services we owe our personas. That is what
         shapes the product, and what ties the code to real needs. With that chain in front of us, we rank
@@ -160,8 +181,11 @@
         closely over people who know better than I do how to break down their work. I measured nothing: I am
         reporting what the team observed.
       </p>
+      </section>
+      <section id="manifeste" data-spy="true">
+        <div class="sec-kicker">Section 03</div>
+        <h2>The manifesto, in a few lines</h2>
 
-      <h2 id="manifeste">The manifesto, in a few lines</h2>
       <p>
         STTNS rests on a manifesto that came out of the same discussions. What costs an ambitious product the
         most is time spent on what nobody wants, and every line written will have to be maintained. An idea
@@ -189,8 +213,11 @@
         <li><span class="mf-etape is-systeme">STTNS<small>coded guardrails</small></span></li>
         <li><span class="mf-etape is-code">Code committed</span></li>
       </ol>
+      </section>
+      <section id="chaine" data-spy="true">
+        <div class="sec-kicker">Section 04</div>
+        <h2>The chain: every story traces back to a pain</h2>
 
-      <h2 id="chaine">The chain: every story traces back to a pain</h2>
       <p>
         It always starts with a person and what gets in their way. Under a persona come their pains and jobs;
         under an epic, the features, then the stories, then the tasks. Every feature names the job it serves.
@@ -208,8 +235,11 @@
           <li><strong>Past five stories in progress</strong> (the project’s default setting), the Kanban blocks.</li>
         </ul>
       </div>
+      </section>
+      <section id="valeur-cout" data-spy="true">
+        <div class="sec-kicker">Section 05</div>
+        <h2>Product scores value, experts the cost, the system divides</h2>
 
-      <h2 id="valeur-cout">Product scores value, experts the cost, the system divides</h2>
       <div class="roles-trio" role="list">
         <div class="role" role="listitem"><p class="role-qui">Product</p><p class="role-quoi">feature impact</p><p class="role-val">0 to 3</p></div>
         <div class="role" role="listitem"><p class="role-qui">Experts</p><p class="role-quoi">story days and risk</p><p class="role-val">½ to 5 d · known, likely, unknown</p></div>
@@ -236,8 +266,11 @@
         commit when impact is high and risk known or likely, learn when impact is uncertain or risk unknown,
         drop when impact is zero or the job cannot be found.
       </p>
+      </section>
+      <section id="panier-local" data-spy="true">
+        <div class="sec-kicker">Section 06</div>
+        <h2>Demo on a fictional project: Panier Local</h2>
 
-      <h2 id="panier-local">Demo on a fictional project: Panier Local</h2>
       <p>
         To show the tool without exposing customer data, I filled it with an invented project. Panier Local
         connects market gardeners with school canteens, with three personas: Marion, a grower who throws away
@@ -287,8 +320,11 @@
         <img src="/blog/assets/sttns/03-kanban-cycle.jpg" width="1800" height="1125" alt="Panier Local current cycle Kanban" loading="lazy" />
         <figcaption>The current cycle’s Kanban: four columns, two stories in progress out of five allowed, and for each card its feature and epic.</figcaption>
       </figure>
+      </section>
+      <section id="sous-le-capot" data-spy="true">
+        <div class="sec-kicker">Section 07</div>
+        <h2>Under the hood: the rules live in PostgreSQL</h2>
 
-      <h2 id="sous-le-capot">Under the hood: the rules live in PostgreSQL</h2>
       <p>
         A Next.js application on Supabase. The parent-link rules are PostgreSQL triggers: a CSV import or a
         script is subject to them just like a screen. The mandatory job and the status guardrails are checked
@@ -340,8 +376,11 @@
         <li><a href="https://github.com/FredericAtlan/STTNS/blob/main/docs/aide/sttns-aide-framework.md" target="_blank" rel="noopener noreferrer">The manifesto and the filters</a>, as the Playbook presents them (in French).</li>
         <li><a href="https://github.com/FredericAtlan/STTNS/blob/main/scripts/demo/panier-local.sql" target="_blank" rel="noopener noreferrer">The Panier Local project</a>, with its two defects commented.</li>
       </ul>
+      </section>
+      <section id="limites" data-spy="true">
+        <div class="sec-kicker">Section 08</div>
+        <h2>Limits</h2>
 
-      <h2 id="limites">Limits</h2>
       <p>
         STTNS does not judge whether a pain is real: that is the job of the first filter, which stays human. The
         tool checks that everything ties back to a declared need, and flags what does not trace back to a
@@ -350,10 +389,11 @@
         yet. Finally, it does not plug into an existing ticketing tool: you import and export CSV, and it
         becomes the reference backlog.
       </p>
-    </article>
+      </section>
+      <section id="demo" data-spy="true">
+        <div class="sec-kicker">Section 09</div>
+        <h2>Try it on your machine</h2>
 
-    <section class="section demo-fin prose" id="demo" aria-labelledby="demo-titre">
-      <h2 id="demo-titre">Try it on your machine</h2>
       <p class="demo-avertissement">
         <strong>No online demo.</strong> STTNS relies on Supabase: the demo runs locally, in Docker, with the
         Panier Local project reloaded identically. The full code and the steps to follow are on my GitHub.
@@ -362,11 +402,39 @@
         <a class="btn btn-primary" href="https://github.com/FredericAtlan/STTNS" target="_blank" rel="noopener noreferrer">Code on GitHub ↗</a>
         <a class="btn btn-ghost" href="#chaine">Replay the animated chain ↑</a>
       </p>
-    </section>
-  </main>
+      </section>
 
-  <footer class="site-footer">
-    <p>© <span id="y"></span> Frédéric Atlan · <a href="/en/">Home</a></p>
+    </main>
+
+    <aside class="toc-sidebar" aria-label="Contents">
+      <div class="toc-title">Contents</div>
+      <ul class="toc-list" id="tocList">
+        <li><a href="#depart" class="active"><span class="toc-num">01</span> The starting point</a></li>
+        <li><a href="#services"><span class="toc-num">02</span> The services we owe our personas</a></li>
+        <li><a href="#manifeste"><span class="toc-num">03</span> The manifesto</a></li>
+        <li><a href="#chaine"><span class="toc-num">04</span> The animated chain</a></li>
+        <li><a href="#valeur-cout"><span class="toc-num">05</span> Value, cost, ratio</a></li>
+        <li><a href="#panier-local"><span class="toc-num">06</span> Demo</a></li>
+        <li><a href="#sous-le-capot"><span class="toc-num">07</span> Under the hood</a></li>
+        <li><a href="#limites"><span class="toc-num">08</span> Limits</a></li>
+              <li><a href="#demo"><span class="toc-num">09</span> Try the demo</a></li>
+      </ul>
+      <div class="spot-card sidebar-box">
+        <strong>Quick links</strong>
+        <a href="https://github.com/FredericAtlan/STTNS" target="_blank" rel="noopener noreferrer"><span>GitHub repository</span><span>↗</span></a>
+        <a href="/en/"><span>Back to the lab</span><span>←</span></a>
+      </div>
+    </aside>
+  </div>
+
+
+  <footer class="gx-footer gx-footer--page">
+    <div>© <span id="y"></span> Frédéric Atlan</div>
+    <div class="gx-footer-links">
+      <a href="/en/">Home</a>
+      <a href="https://github.com/FredericAtlan" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://www.linkedin.com/in/frederic-atlan-97200/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </div>
   </footer>
 
   <div class="lightbox" id="lightbox" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="Image preview">
@@ -465,5 +533,7 @@
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
     onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false}], throwOnError:false});"></script>
   <script defer src="/blog/assets/sttns/chaine.js"></script>
+  <script src="/assets/gemini.js?v=3c559493" defer></script>
+  <script src="/assets/article-gemini.js?v=12282583" defer></script>
 </body>
 </html>

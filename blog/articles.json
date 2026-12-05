@@ -9,21 +9,21 @@
   "articles": [
     {
       "id": "omni-escrow",
-      "title": "Omni-Escrow — payer automatiquement une livraison validée",
+      "title": "Omni-Escrow — automatiser le règlement financier sur preuve de livraison",
       "path": "./omni-escrow.html",
       "date": "2026-12-03",
-      "summary": "Un escrow réactif : une livraison validée est payée sans intervention, sinon le budget revient à l’échéance. Reactive Omni Buildathon.",
+      "summary": "Un séquestre programmable pour régler une prestation sur preuve de livraison. Le client bloque le budget une seule fois ; quand le valideur signe l’étape, le prestataire est payé sans que personne n’appuie sur « payer », et ce qui n’est pas livré à l’échéance revient au client. Les fonds, les règles et l’horloge vivent dans des contrats vérifiables, sur Ethereum Sepolia et Reactive Network. Trois façons de payer : au forfait par jalon, à la seconde, ou sur un plan signé avec pénalités de retard plafonnées.",
       "tags": [
         "projet"
       ],
-      "thumbnail": "./assets/omni-escrow/vignette.jpg"
+      "thumbnail": "./assets/omni-escrow/vignette-v2.jpg"
     },
     {
       "id": "sttns-decision-os",
       "title": "STTNS — partir des besoins des personas pour décider ce qu’on code",
       "path": "./sttns-decision-os.html",
       "date": "2026-11-15",
-      "summary": "L’outil open source que j’ai construit chez Data Refiners : chaque story remonte à la douleur d’un persona, le Produit chiffre la valeur, les experts le coût, l’outil fait la division.",
+      "summary": "L’outil open source que j’ai construit chez Data Refiners pour décider quoi coder : chaque story remonte à la douleur d’un persona, le Produit chiffre la valeur, les experts le coût, et l’outil fait la division. Règle d’or : pas de douleur, pas de produit ; pas de validation, pas de code. Les règles vivent dans PostgreSQL, avec une démonstration sur un projet fictif (Panier Local) et le code public.",
       "tags": [
         "projet"
       ],
@@ -34,7 +34,7 @@
       "title": "CycleGen — cycles de conduite depuis une carte",
       "path": "./cyclegen-architecture-pipeline.html",
       "date": "2026-10-27",
-      "summary": "D’un trajet carte à un profil de vitesse et de forces aux roues. Démo embarquée dans la page.",
+      "summary": "Un trajet tracé sur une carte devient un cycle de conduite complet : vitesse, temps et pente à la seconde, puis forces, couple et puissance aux roues. L’itinéraire, l’altitude, les feux et les limitations viennent de services cartographiques ; un conducteur simulé (modèle IDM, profils Eco, Normal ou Sportif) conduit sur cette route. Démo embarquée dans la page, sur un trajet de montagne, le Pico Veleta.",
       "tags": [
         "projet"
       ],

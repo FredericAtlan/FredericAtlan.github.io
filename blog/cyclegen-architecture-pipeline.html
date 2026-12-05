@@ -38,12 +38,11 @@
   <meta name="twitter:image" content="https://fredericatlan.github.io/blog/assets/cyclegen/08-analyse-cycle-veleta.jpg" />
 
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Syne:wght@500;600;700;800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../styles.css?v=20261115a" />
   <link rel="stylesheet" href="/blog/assets/cyclegen/archi.css" />
   <link rel="stylesheet" href="/blog/assets/article.css" />
+  <link rel="stylesheet" href="/assets/gemini.css?v=e180a949" />
+  <link rel="stylesheet" href="/assets/article-gemini.css?v=4626598b" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
 
   <script type="application/ld+json">
@@ -73,15 +72,17 @@
   }
   </script>
 </head>
-<body>
+<body class="art">
+  <div class="read-progress" id="readProgress" aria-hidden="true"></div>
   <div class="atmosphere" aria-hidden="true"></div>
 
   <header class="site-header">
     <a class="brand" href="/" aria-label="FredericAtlan Lab, accueil"><span class="brand-tilde">~/</span>FredericAtlan<span class="brand-dot">.</span><span class="brand-lab">lab</span><span class="brand-cursor" aria-hidden="true"></span></a>
     <nav class="nav" aria-label="Navigation principale">
-      <span class="nav-cluster" role="group" aria-label="Profil">
-        <a class="nav-page" href="https://www.linkedin.com/in/frederic-atlan-97200/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-      </span>
+      <a href="/#projets">Projets</a>
+      <a class="nav-page" href="https://github.com/FredericAtlan" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a class="nav-page" href="https://www.linkedin.com/in/frederic-atlan-97200/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <button class="cmd-trigger" id="openCmdBtn" type="button" aria-label="Palette de commandes"><span>Rechercher</span><kbd class="gx-kbd">⌘K</kbd></button>
       <span class="nav-sep" aria-hidden="true"></span>
       <span class="nav-cluster nav-lang" role="group" aria-label="Langue">
         <a href="/blog/cyclegen-architecture-pipeline.html" hreflang="fr" lang="fr" aria-current="true">FR</a>
@@ -90,35 +91,49 @@
     </nav>
   </header>
 
-  <main id="top" class="section page-projects article has-demo">
-    <header class="article-hero" style="--hero-img: url('/blog/assets/cyclegen/06-trajet-pico-veleta.jpg')">
-      <p class="hero-kicker"><time datetime="2026-10-27">27 octobre 2026</time> · <span class="tag">projet</span></p>
-      <h1><span class="nom-propre">CycleGen</span> — cycles de conduite depuis une carte</h1>
-      <p class="section-lead">
-        Tracez un trajet, choisissez un véhicule et un style de conduite&nbsp;: <span class="nom-propre">CycleGen</span>
+  
+  <section class="hero-wrap" id="top">
+    <div class="meta-row">
+      <span class="meta-kicker">projet</span>
+      <span class="meta-date">27 octobre 2026</span>
+    </div>
+
+    <h1><span class="nom-propre">CycleGen</span> — cycles de conduite depuis une carte</h1>
+
+    <div class="hero-leads">
+      <p>Tracez un trajet, choisissez un véhicule et un style de conduite&nbsp;: <span class="nom-propre">CycleGen</span>
         produit le cycle de roulage qui alimente les modèles de freins, de régénération et de batterie. Les outils
         du commerce qui font ce travail sont chers et fermés&nbsp;; celui-ci est open source, et la démo est en fin
-        d’article.
-      </p>
+        d’article.</p>
+    </div>
 
-      <!-- tech: cyclegen-architecture-pipeline -->
-      <ul class="tech-icones" aria-label="Technologies"><li title="Next.js"><span class="tech-ico" style="--ico: url('/blog/assets/icones/nextdotjs.svg')" aria-hidden="true"></span><span class="tech-nom">Next.js</span></li><li title="React"><span class="tech-ico" style="--ico: url('/blog/assets/icones/react.svg')" aria-hidden="true"></span><span class="tech-nom">React</span></li><li title="TypeScript"><span class="tech-ico" style="--ico: url('/blog/assets/icones/typescript.svg')" aria-hidden="true"></span><span class="tech-nom">TypeScript</span></li><li title="Tailwind CSS"><span class="tech-ico" style="--ico: url('/blog/assets/icones/tailwindcss.svg')" aria-hidden="true"></span><span class="tech-nom">Tailwind CSS</span></li><li title="Leaflet"><span class="tech-ico" style="--ico: url('/blog/assets/icones/leaflet.svg')" aria-hidden="true"></span><span class="tech-nom">Leaflet</span></li><li title="Recharts"><span class="tech-ico is-generique" style="--ico: url('/blog/assets/icones/module.svg')" aria-hidden="true"></span><span class="tech-nom">Recharts</span></li><li title="Python"><span class="tech-ico" style="--ico: url('/blog/assets/icones/python.svg')" aria-hidden="true"></span><span class="tech-nom">Python</span></li><li title="FastAPI"><span class="tech-ico" style="--ico: url('/blog/assets/icones/fastapi.svg')" aria-hidden="true"></span><span class="tech-nom">FastAPI</span></li><li title="NumPy"><span class="tech-ico" style="--ico: url('/blog/assets/icones/numpy.svg')" aria-hidden="true"></span><span class="tech-nom">NumPy</span></li><li title="SciPy"><span class="tech-ico" style="--ico: url('/blog/assets/icones/scipy.svg')" aria-hidden="true"></span><span class="tech-nom">SciPy</span></li><li title="Pydantic"><span class="tech-ico" style="--ico: url('/blog/assets/icones/pydantic.svg')" aria-hidden="true"></span><span class="tech-nom">Pydantic</span></li><li title="OpenStreetMap"><span class="tech-ico" style="--ico: url('/blog/assets/icones/openstreetmap.svg')" aria-hidden="true"></span><span class="tech-nom">OpenStreetMap</span></li><li title="OSRM"><span class="tech-ico is-generique" style="--ico: url('/blog/assets/icones/api.svg')" aria-hidden="true"></span><span class="tech-nom">OSRM</span></li><li title="Overpass"><span class="tech-ico is-generique" style="--ico: url('/blog/assets/icones/api.svg')" aria-hidden="true"></span><span class="tech-nom">Overpass</span></li><li title="Photon · Nominatim"><span class="tech-ico is-generique" style="--ico: url('/blog/assets/icones/api.svg')" aria-hidden="true"></span><span class="tech-nom">Photon · Nominatim</span></li><li title="Open-Meteo · Open-Elevation · OpenTopoData"><span class="tech-ico is-generique" style="--ico: url('/blog/assets/icones/api.svg')" aria-hidden="true"></span><span class="tech-nom">Open-Meteo · Open-Elevation · OpenTopoData</span></li><li title="Mapbox"><span class="tech-ico" style="--ico: url('/blog/assets/icones/mapbox.svg')" aria-hidden="true"></span><span class="tech-nom">Mapbox</span></li><li title="HERE"><span class="tech-ico" style="--ico: url('/blog/assets/icones/here.svg')" aria-hidden="true"></span><span class="tech-nom">HERE</span></li></ul>
-      <!-- /tech -->
-      <p class="cta-row">
+    <ul class="tags" aria-label="Technologies"><li>Next.js</li><li>React</li><li>TypeScript</li><li>Tailwind CSS</li><li>Leaflet</li><li>Recharts</li><li>Python</li><li>FastAPI</li><li>NumPy</li><li>SciPy</li><li>Pydantic</li><li>OpenStreetMap</li><li>OSRM</li><li>Overpass</li><li>Photon · Nominatim</li><li>Open-Meteo · Open-Elevation · OpenTopoData</li><li>Mapbox</li><li>HERE</li></ul>
+
+    <div class="actions">
         <a class="btn btn-primary" href="#demo">Essayer la démo ↓</a>
-        <a class="btn btn-ghost" href="https://github.com/FredericAtlan/CycleGen" target="_blank" rel="noopener noreferrer">Code sur GitHub</a>
-      </p>
-    </header>
+        <a class="btn" href="https://github.com/FredericAtlan/CycleGen" target="_blank" rel="noopener noreferrer">Code sur GitHub</a>
+      </div>
 
-    <aside class="en-bref" aria-label="En bref">
-      <p class="en-bref-titre">En bref</p>
-      <ul>
-        <li><strong>Quoi.</strong> Un générateur de cycles de conduite&nbsp;: un trajet tracé sur une carte devient un profil vitesse, pente et temps, puis des forces aux roues.</li>
-        <li><strong>Pour qui.</strong> Les ingénieurs en simulation véhicule, ceux qui préparent des campagnes de roulage, et les data scientists qui l’appellent en série par son API HTTP, sans interface.</li>
-        <li><strong>L’essayer.</strong> Une démo limitée tourne en fin d’article&nbsp;; le code complet, avec trafic et clés API, est sur GitHub.</li>
-      </ul>
-      <nav class="sommaire" aria-label="Sommaire">
-        <p class="en-bref-titre">Sommaire</p>
+    <div class="bento-brief" aria-label="En bref">
+      <div class="spot-card brief-card span-4">
+        <span class="brief-label">01 · Quoi</span>
+        <p>Un générateur de cycles de conduite&nbsp;: un trajet tracé sur une carte devient un profil vitesse, pente et temps, puis des forces aux roues.</p>
+      </div>
+      <div class="spot-card brief-card span-4">
+        <span class="brief-label">02 · Pour qui</span>
+        <p>Les ingénieurs en simulation véhicule, ceux qui préparent des campagnes de roulage, et les data scientists qui l’appellent en série par son API HTTP, sans interface.</p>
+      </div>
+      <div class="spot-card brief-card span-4">
+        <span class="brief-label">03 · L’essayer</span>
+        <p>Une démo limitée tourne en fin d’article&nbsp;; le code complet, avec trafic et clés API, est sur GitHub.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="page-shell">
+    <main class="article-main page-projects article has-demo">
+      <details class="toc-mobile">
+        <summary>Sommaire (9)</summary>
         <ol>
           <li><a href="#pourquoi">Pourquoi des cycles sur mesure</a></li>
           <li><a href="#architecture">De la carte au cycle</a></li>
@@ -128,12 +143,14 @@
           <li><a href="#veleta">Un trajet de montagne</a></li>
           <li><a href="#sous-le-capot">Sous le capot</a></li>
           <li><a href="#limites">Ce qu’il ne fait pas</a></li>
+          <li><a href="#demo">Essayer la démo</a></li>
         </ol>
-      </nav>
-    </aside>
+      </details>
 
-    <article class="project-detail prose">
-      <h2 id="pourquoi">Pourquoi j’avais besoin de cycles sur mesure</h2>
+      <section id="pourquoi" data-spy="true" class="visible">
+        <div class="sec-kicker">Section 01</div>
+        <h2>Pourquoi j’avais besoin de cycles sur mesure</h2>
+
       <p>
         Le besoin vient de mon métier. Un simulateur véhicule se nourrit de profils vitesse, temps et pente.
         Avec un cycle réglementaire plat, on ne voit jamais une descente de col, comme celle du Pico Veleta vers Grenade, alors que c’est là que le frein
@@ -151,8 +168,11 @@
         <div class="role" role="listitem"><p class="role-qui">Serveur</p><p class="role-quoi">route préparée, puis conducteur simulé</p><p class="role-val">cycle t, v, s, a, pente, pas d’une seconde</p></div>
         <div class="role is-systeme" role="listitem"><p class="role-qui">Atelier</p><p class="role-quoi">forces, couple et puissance aux roues</p><p class="role-val">export CSV, XML ou Excel</p></div>
       </div>
+      </section>
+      <section id="architecture" data-spy="true">
+        <div class="sec-kicker">Section 02</div>
+        <h2>De la carte au cycle&nbsp;: ce qui est lent, ce qui est rapide</h2>
 
-      <h2 id="architecture">De la carte au cycle&nbsp;: ce qui est lent, ce qui est rapide</h2>
       <p>
         L’écran web est un atelier. La simulation du conducteur tourne sur un
         serveur Python, qu’un script peut donc appeler directement. Reconstruire la route prend du temps, parce
@@ -184,8 +204,11 @@
       <ul class="compteurs" aria-label="CycleGen en chiffres">
         <li><strong>9</strong> étapes de calcul</li><li><strong>3</strong> profils de conducteur</li><li><strong>1&nbsp;s</strong> pas de temps</li><li><strong>1&nbsp;h</strong> route gardée en mémoire</li><li><strong>3</strong> formats d’export</li>
       </ul>
+      </section>
+      <section id="corridor" data-spy="true">
+        <div class="sec-kicker">Section 03</div>
+        <h2>Préparer la route&nbsp;: pente, virages, vitesse maximale</h2>
 
-      <h2 id="corridor">Préparer la route&nbsp;: pente, virages, vitesse maximale</h2>
       <p>
         Avant de conduire, le serveur prépare ce que j’appelle le corridor&nbsp;: la route découpée le long de la
         distance, avec sa pente, ses limitations, la vitesse de confort dans chaque virage et, en option avec une clé Mapbox, une estimation du trafic selon l’heure de départ. Pour les feux, les grands axes ont une
@@ -216,8 +239,11 @@
         <img src="./assets/cyclegen/07-contraintes-pente.jpg" width="1024" height="489" alt="Contraintes — profil de pente Pico Veleta" loading="lazy" />
         <figcaption>Étape Contraintes&nbsp;: pente et altitude le long de la route du Pico Veleta.</figcaption>
       </figure>
+      </section>
+      <section id="conducteur" data-spy="true">
+        <div class="sec-kicker">Section 04</div>
+        <h2>Simuler le conducteur avec le modèle IDM</h2>
 
-      <h2 id="conducteur">Simuler le conducteur avec le modèle IDM</h2>
       <p>
         Le conducteur suit un modèle IDM (<em>Intelligent Driver Model</em>), qui arbitre à chaque seconde entre la
         vitesse visée et la distance de sécurité. Il n’y a pas d’autre voiture devant&nbsp;: le «&nbsp;véhicule de
@@ -282,8 +308,11 @@ s_star = params.s0 + max(
 )
 return params.a_max * (free - (s_star / gap) ** 2)</code></pre>
       </details>
+      </section>
+      <section id="forces" data-spy="true">
+        <div class="sec-kicker">Section 05</div>
+        <h2>Des vitesses aux forces, au couple et à la puissance aux roues</h2>
 
-      <h2 id="forces">Des vitesses aux forces, au couple et à la puissance aux roues</h2>
       <p>
         Le cycle sort du serveur&nbsp;; l’atelier en déduit, dans le navigateur, ce que les roues doivent fournir.
         La force combine la résistance à l’avancement (coefficients F0, F1, F2 de la loi de route), la composante
@@ -312,8 +341,11 @@ const f_inertia_n = m * a;
 const f_trac_n = f_road_n + f_grade_n + f_inertia_n;
 const p_mech_w = f_trac_n * vMotion;</code></pre>
       </details>
+      </section>
+      <section id="veleta" data-spy="true">
+        <div class="sec-kicker">Section 06</div>
+        <h2>Un trajet de montagne&nbsp;: le Pico Veleta</h2>
 
-      <h2 id="veleta">Un trajet de montagne&nbsp;: le Pico Veleta</h2>
       <p>
         Revenons au Pico Veleta. Les captures de cet article viennent de ce trajet, calculé par <span class="nom-propre">CycleGen</span> jusqu’à Grenade.
       </p>
@@ -332,8 +364,11 @@ const p_mech_w = f_trac_n * vMotion;</code></pre>
         <img src="./assets/cyclegen/08-analyse-cycle-veleta.jpg" width="1024" height="494" alt="Analyse cycle — graphe vitesse et carte sync" loading="lazy" />
         <figcaption>Étape Analyse&nbsp;: graphe principal, limites de l’enveloppe et carte synchronisée.</figcaption>
       </figure>
+      </section>
+      <section id="sous-le-capot" data-spy="true">
+        <div class="sec-kicker">Section 07</div>
+        <h2>Sous le capot</h2>
 
-      <h2 id="sous-le-capot">Sous le capot</h2>
       <p>
         Par défaut, tout repose sur des services cartographiques ouverts. Pour le trafic, on branche une API payée
         à l’usage comme Mapbox, gratuite jusqu’à un quota mensuel&nbsp;; HERE peut fournir l’itinéraire, les
@@ -398,8 +433,11 @@ const p_mech_w = f_trac_n * vMotion;</code></pre>
         <li><a href="https://github.com/FredericAtlan/CycleGen/blob/main/frontend/src/lib/vehiclePower.ts#L29-L102" target="_blank" rel="noopener noreferrer">La loi de route, la force, le couple et la puissance</a>, côté atelier.</li>
         <li><a href="https://github.com/FredericAtlan/CycleGen/blob/main/backend/app/services/routing/multi.py#L1-L10" target="_blank" rel="noopener noreferrer">La chaîne d’itinéraire</a>&nbsp;: HERE, puis Mapbox, puis OSRM.</li>
       </ul>
+      </section>
+      <section id="limites" data-spy="true">
+        <div class="sec-kicker">Section 08</div>
+        <h2>Ce que <span class="nom-propre">CycleGen</span> ne fait pas</h2>
 
-      <h2 id="limites">Ce que <span class="nom-propre">CycleGen</span> ne fait pas</h2>
       <p>
         <span class="nom-propre">CycleGen</span> calcule le profil de roulage et l’effort total aux roues, pas sa
         répartition. Le partage entre frein mécanique et régénération dépend des limites thermiques et de l’état
@@ -414,10 +452,11 @@ const p_mech_w = f_trac_n * vMotion;</code></pre>
         d’une seconde. Enfin, le serveur de démo est hébergé sur Render&nbsp;: après un moment d’inactivité, le
         premier calcul peut prendre une vingtaine de secondes.
       </p>
-    </article>
+      </section>
+      <section id="demo" data-spy="true">
+        <div class="sec-kicker">Section 09</div>
+        <h2>Essayer la démo</h2>
 
-    <section class="section demo-fin prose" id="demo" aria-labelledby="demo-titre">
-      <h2 id="demo-titre">Essayer la démo</h2>
       <p class="demo-avertissement">
         <strong>Démo limitée.</strong> La version en ligne tourne sans clé Mapbox ni HERE&nbsp;: pas de trafic
         réel, et l’itinéraire, les limitations et l’altitude viennent uniquement des services ouverts (OSRM,
@@ -453,11 +492,39 @@ const p_mech_w = f_trac_n * vMotion;</code></pre>
         <a class="btn btn-primary" href="https://github.com/FredericAtlan/CycleGen" target="_blank" rel="noopener noreferrer">Code sur GitHub ↗</a>
         <a class="btn btn-ghost" href="#architecture">Revoir l’architecture ↑</a>
       </p>
-    </section>
-  </main>
+      </section>
 
-  <footer class="site-footer">
-    <p>© <span id="y"></span> Frédéric Atlan · <a href="/">Accueil</a></p>
+    </main>
+
+    <aside class="toc-sidebar" aria-label="Sommaire">
+      <div class="toc-title">Sommaire</div>
+      <ul class="toc-list" id="tocList">
+        <li><a href="#pourquoi" class="active"><span class="toc-num">01</span> Pourquoi des cycles sur mesure</a></li>
+        <li><a href="#architecture"><span class="toc-num">02</span> De la carte au cycle</a></li>
+        <li><a href="#corridor"><span class="toc-num">03</span> Préparer la route</a></li>
+        <li><a href="#conducteur"><span class="toc-num">04</span> Simuler le conducteur</a></li>
+        <li><a href="#forces"><span class="toc-num">05</span> Les forces aux roues</a></li>
+        <li><a href="#veleta"><span class="toc-num">06</span> Un trajet de montagne</a></li>
+        <li><a href="#sous-le-capot"><span class="toc-num">07</span> Sous le capot</a></li>
+        <li><a href="#limites"><span class="toc-num">08</span> Ce qu’il ne fait pas</a></li>
+              <li><a href="#demo"><span class="toc-num">09</span> Essayer la démo</a></li>
+      </ul>
+      <div class="spot-card sidebar-box">
+        <strong>Accès rapides</strong>
+        <a href="https://github.com/FredericAtlan/CycleGen" target="_blank" rel="noopener noreferrer"><span>Dépôt GitHub</span><span>↗</span></a>
+        <a href="/"><span>Retour au lab</span><span>←</span></a>
+      </div>
+    </aside>
+  </div>
+
+
+  <footer class="gx-footer gx-footer--page">
+    <div>© <span id="y"></span> Frédéric Atlan</div>
+    <div class="gx-footer-links">
+      <a href="/">Accueil</a>
+      <a href="https://github.com/FredericAtlan" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://www.linkedin.com/in/frederic-atlan-97200/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </div>
   </footer>
 
   <div class="lightbox" id="lightbox" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="Aperçu image">
@@ -556,5 +623,7 @@ const p_mech_w = f_trac_n * vMotion;</code></pre>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
     onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false}], throwOnError:false});"></script>
   <script defer src="/blog/assets/cyclegen/archi.js"></script>
+  <script src="/assets/gemini.js?v=3c559493" defer></script>
+  <script src="/assets/article-gemini.js?v=12282583" defer></script>
 </body>
 </html>

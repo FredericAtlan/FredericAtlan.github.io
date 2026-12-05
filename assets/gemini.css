@@ -1,0 +1,246 @@
+/* Style commun du site — reprend la proposition de Gemini (décembre 2026).
+   À charger en dernier : il remplace les jetons, les polices, les boutons, les étiquettes et l'en-tête. */
+
+:root {
+  --ink: #070b14;
+  --ink-2: #0d1322;
+  --paper: #f1f5f9;
+  --fog: #cbd5e1;
+  --muted: #94a3b8;
+  --faint: #64748b;
+  --accent: #38bdf8;
+  --accent-soft: rgba(56, 189, 248, 0.14);
+  --line: rgba(148, 163, 184, 0.14);
+  --line-strong: rgba(148, 163, 184, 0.28);
+  --surface: rgba(15, 23, 42, 0.72);
+  --emerald: #34d399;
+  --amber: #fbbf24;
+  --purple: #a78bfa;
+  --radius: 14px;
+  --display: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --body: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+body { font-family: var(--body); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, h4 { font-family: var(--display); letter-spacing: -0.025em; line-height: 1.2; }
+h1 { font-weight: 700; line-height: 1.14; overflow: visible; }
+
+/* Fond : grille technique et halo, comme la maquette */
+.atmosphere { background: var(--ink); }
+.atmosphere::before {
+  content: "";
+  position: absolute;
+  top: -180px;
+  left: 50%;
+  width: 780px;
+  height: 420px;
+  transform: translateX(-50%);
+  background: radial-gradient(circle, var(--accent-soft) 0%, transparent 70%);
+}
+.atmosphere::after {
+  opacity: 1;
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+  background-size: 36px 36px;
+  -webkit-mask-image: radial-gradient(ellipse 85% 65% at 50% 15%, #000 35%, transparent 100%);
+  mask-image: radial-gradient(ellipse 85% 65% at 50% 15%, #000 35%, transparent 100%);
+}
+
+/* En-tête */
+.site-header {
+  background: color-mix(in srgb, var(--ink) 82%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  font-family: var(--mono);
+  font-size: 0.95rem;
+  color: var(--paper);
+}
+.brand::before {
+  margin-right: 0.5rem;
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--emerald);
+  box-shadow: 0 0 10px var(--emerald);
+}
+.brand-tilde, .brand-lab, .brand-dot { color: inherit; font-weight: inherit; }
+.brand-cursor { display: none; }
+.nav { font-size: 0.86rem; gap: 0.4rem 0.65rem; }
+.nav a {
+  color: var(--muted);
+  padding: 0.35rem 0.55rem;
+  border-radius: 7px;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+.nav a:hover { color: var(--paper); background: var(--line); }
+.nav a[aria-current="page"] { box-shadow: none; }
+.nav-sep { background: var(--line-strong); }
+.nav-lang a { padding: 0.25rem 0.5rem; font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0; border-radius: 7px; }
+.nav-lang a[aria-current="true"] { border-color: var(--line-strong); background: var(--surface); }
+
+/* Boutons : petits, à coins peu arrondis */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.55rem 0.95rem;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--paper);
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+.btn:hover { transform: none; border-color: var(--accent); color: var(--accent); background: var(--surface); }
+.btn-ghost { background: var(--surface); border-color: var(--line-strong); color: var(--paper); }
+.btn-ghost:hover { background: var(--surface); }
+.btn-primary { background: var(--accent); border-color: var(--accent); color: var(--ink); }
+.btn-primary:hover { background: var(--accent); border-color: var(--accent); color: var(--ink); opacity: 0.92; }
+
+/* Étiquettes : police à chasse fixe, coins de 5 px */
+.tag {
+  display: inline-block;
+  padding: 0.16rem 0.48rem;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--ink-2);
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.tag:hover { border-color: var(--accent); color: var(--paper); }
+.tag-filter-btn {
+  padding: 0.38rem 0.75rem;
+  border-radius: 8px;
+  background: var(--surface);
+  font-size: 0.78rem;
+}
+.tag-filter-btn.is-active { background: var(--accent); border-color: var(--accent); color: var(--ink); font-weight: 700; }
+.tag-ghost { border-style: solid; color: var(--muted); }
+.tag-filter-label { font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.04em; }
+
+/* Pastille de l'en-tête de page */
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* Cartes de la liste du blog */
+.project-card { border-radius: var(--radius); border-color: var(--line); background: var(--surface); }
+
+/* Pied de page */
+.site-footer { border-top: 1px solid var(--line); color: var(--faint); font-size: 0.84rem; }
+.site-footer a:hover { color: var(--paper); }
+
+/* ===== Éléments communs à toutes les pages ===== */
+.gx-kbd, kbd.gx-kbd {
+  padding: 0.1rem 0.35rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--ink-2);
+  color: var(--paper);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+}
+/* Bouton de recherche dans l'en-tête */
+.cmd-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.38rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+.cmd-trigger:hover { border-color: rgba(56, 189, 248, 0.42); color: var(--paper); }
+@media (max-width: 700px) { .cmd-trigger { display: none; } }
+
+/* Palette de commandes */
+.cmd-backdrop { position: fixed; inset: 0; z-index: 100; display: none; align-items: flex-start; justify-content: center; padding: 12vh 1rem 1rem; background: rgba(2, 6, 23, 0.72); backdrop-filter: blur(6px); }
+.cmd-backdrop.open { display: flex; }
+.cmd-dialog { width: 100%; max-width: 580px; overflow: hidden; border: 1px solid rgba(56, 189, 248, 0.42); border-radius: 14px; background: #0f172a; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45); }
+.cmd-input-wrap { display: flex; align-items: center; gap: 0.65rem; padding: 0.9rem 1.1rem; border-bottom: 1px solid var(--line); }
+.cmd-prompt { font-family: var(--mono); font-weight: 700; color: var(--accent); }
+.cmd-input { width: 100%; border: none; outline: none; background: transparent; color: var(--paper); font-family: var(--body); font-size: 0.96rem; }
+.cmd-input::placeholder { color: var(--faint); }
+.cmd-list { max-height: 340px; margin: 0; padding: 0.5rem; overflow-y: auto; list-style: none; }
+.cmd-group { padding: 0.55rem 0.65rem 0.25rem; font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint); }
+.cmd-item { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.6rem 0.75rem; border-radius: 8px; font-size: 0.9rem; color: var(--muted); cursor: pointer; transition: background 0.1s ease, color 0.1s ease; }
+.cmd-item[aria-selected="true"], .cmd-item:hover { background: var(--accent-soft); color: var(--paper); }
+.cmd-item-meta { font-family: var(--mono); font-size: 0.74rem; color: var(--faint); }
+.cmd-empty { padding: 1.5rem; text-align: center; font-size: 0.88rem; color: var(--faint); }
+.cmd-footer { display: flex; align-items: center; justify-content: space-between; padding: 0.6rem 1rem; border-top: 1px solid var(--line); background: var(--ink-2); font-family: var(--mono); font-size: 0.72rem; color: var(--faint); }
+
+/* Notification */
+.gx-toast { position: fixed; right: 1.5rem; bottom: 1.5rem; z-index: 120; padding: 0.65rem 1rem; border: 1px solid rgba(56, 189, 248, 0.42); border-radius: 9px; background: #0f172a; color: var(--paper); font-family: var(--mono); font-size: 0.8rem; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3); opacity: 0; transform: translateY(10px); pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease; }
+.gx-toast.show { opacity: 1; transform: translateY(0); }
+
+/* Pied de page */
+.gx-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); font-size: 0.84rem; color: var(--faint); }
+.gx-footer-links { display: flex; gap: 1.15rem; }
+.gx-footer a { color: inherit; text-decoration: none; }
+.gx-footer a:hover { color: var(--paper); }
+
+
+/* Pied de page des pages intérieures : même composant que l'accueil */
+.gx-footer--page { max-width: 1100px; margin: 3rem auto 0; padding: 1.5rem 1.25rem 2.5rem; }
+
+/* Cartes de liste (pages de tags) : même halo que l'accueil */
+.project-card { position: relative; overflow: hidden; --mx: -500px; --my: -500px; }
+.project-card::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0; background: radial-gradient(460px circle at var(--mx) var(--my), var(--accent-soft), transparent 65%); transition: opacity 0.25s ease; }
+.project-card:hover::before { opacity: 1; }
+.project-card > * { position: relative; z-index: 1; }
+.project-card:hover { border-color: rgba(56, 189, 248, 0.42); }
+
+/* Technologies : étiquettes à chasse fixe, comme sur l'accueil (les icônes sont masquées) */
+.tech-icones { gap: 0.35rem; }
+.tech-icones li { width: auto; min-width: 0; height: auto; padding: 0.16rem 0.48rem; border-radius: 5px; background: var(--ink-2); }
+.article-hero .tech-icones li { background: var(--ink-2); }
+.tech-ico { display: none; }
+.tech-nom { position: static; width: auto; height: auto; overflow: visible; clip: auto; font-family: var(--mono); font-size: 0.72rem; color: var(--muted); }
+.tech-icones li:hover { border-color: var(--accent); }
+.tech-icones li:hover .tech-nom { color: var(--paper); }
+
+/* Blocs des articles : mêmes bordures, mêmes rayons et même fond que les cartes de l'accueil */
+.article-hero, .en-bref, .encadre, .regles-dures, .etats, .archi, .video-embed__stage, .demo-embed, .galerie-shots .shot img, .shot img {
+  border-color: var(--line);
+}
+.article-hero, .en-bref, .encadre, .regles-dures, .etats, .archi { border-radius: var(--radius); }
+.en-bref, .encadre, .etats { background: var(--surface); }
+.role { border-radius: 10px; border-color: var(--line); background: var(--ink-2); }
+
+/* Technologies sur les cartes : icônes fil de fer (les articles gardent les noms) */
+.tech-wire { flex: none; width: 1.05rem; height: 1.05rem; color: var(--muted); }
+.project-card .tech-icones li { width: 2rem; height: 2rem; padding: 0; border-radius: 8px; justify-content: center; }
+.project-card .tech-nom { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.project-card .tech-icones li:hover .tech-wire { color: var(--accent); }
+.gx-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

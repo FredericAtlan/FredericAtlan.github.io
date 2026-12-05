@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Omni-Escrow — paying automatically for a validated delivery | Frédéric Atlan’s blog</title>
-  <meta name="description" content="A reactive escrow: a validated delivery is paid with no intervention; otherwise the budget returns at the deadline. Reactive Omni Buildathon." />
+  <title>Omni-Escrow — automating financial settlement on proof of delivery | Frédéric Atlan’s blog</title>
+  <meta name="description" content="Omni-Escrow: a programmable escrow that pays on proof of delivery and refunds at the deadline, with no third party and no server. Architecture, trade-offs, tests and on-chain evidence on Ethereum Sepolia and Reactive Network." />
   <meta name="robots" content="index, follow" />
   <meta name="author" content="Frédéric Atlan" />
   <link rel="canonical" href="https://fredericatlan.github.io/en/blog/omni-escrow.html" />
@@ -15,56 +15,57 @@
 
   <meta property="og:site_name" content="FredericAtlan Lab" />
   <meta property="og:locale" content="en_US" />
-  <meta property="og:title" content="Omni-Escrow — paying automatically for a validated delivery" />
-  <meta property="og:description" content="A reactive escrow: a validated delivery is paid with no intervention; otherwise the budget returns at the deadline. Reactive Omni Buildathon." />
+  <meta property="og:title" content="Omni-Escrow — automating financial settlement on proof of delivery" />
+  <meta property="og:description" content="A programmable escrow that pays on proof of delivery and refunds at the deadline, with no third party and no server. Architecture, trade-offs and on-chain evidence." />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://fredericatlan.github.io/en/blog/omni-escrow.html" />
   <meta property="article:published_time" content="2026-12-03" />
-  <meta property="article:modified_time" content="2026-11-17" />
+  <meta property="article:modified_time" content="2026-12-05" />
   <meta property="article:author" content="Frédéric Atlan" />
   <meta property="article:tag" content="project" />
-  <meta name="keywords" content="Omni-Escrow, Reactive Network, escrow, smart contract, EIP-712, hackathon, project" />
+  <meta name="keywords" content="Omni-Escrow, Reactive Network, escrow, smart contract, EIP-712, AI agents, architecture, security, project" />
 
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Omni-Escrow — paying automatically for a validated delivery" />
-  <meta name="twitter:description" content="A reactive escrow: a validated delivery is paid with no intervention; otherwise the budget returns at the deadline. Reactive Omni Buildathon." />
+  <meta name="twitter:title" content="Omni-Escrow — automating financial settlement on proof of delivery" />
+  <meta name="twitter:description" content="A programmable escrow that pays on proof of delivery and refunds at the deadline, with no third party and no server. Architecture, trade-offs and on-chain evidence." />
   <meta property="og:image" content="https://fredericatlan.github.io/blog/assets/omni-escrow/01-accueil.jpg" />
   <meta name="twitter:image" content="https://fredericatlan.github.io/blog/assets/omni-escrow/01-accueil.jpg" />
 
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Syne:wght@500;600;700;800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/styles.css?v=20261115a" />
 
   <link rel="stylesheet" href="/blog/assets/article.css" />
-  <link rel="stylesheet" href="/blog/assets/omni-escrow/archi.css" />
+  <link rel="stylesheet" href="/blog/assets/omni-escrow/archi.css?v=16aae341" />
+  <link rel="stylesheet" href="/assets/gemini.css?v=e180a949" />
+  <link rel="stylesheet" href="/assets/article-gemini.css?v=4626598b" />
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
-    "headline": "Omni-Escrow — paying automatically for a validated delivery",
+    "headline": "Omni-Escrow — automating financial settlement on proof of delivery",
     "datePublished": "2026-12-03",
-    "dateModified": "2026-12-03",
+    "dateModified": "2026-12-05",
     "author": { "@type": "Person", "name": "Frédéric Atlan", "url": "https://fredericatlan.github.io/" },
     "publisher": { "@type": "Person", "name": "Frédéric Atlan" },
     "mainEntityOfPage": "https://fredericatlan.github.io/en/blog/omni-escrow.html",
-    "description": "A reactive escrow: a validated delivery is paid with no intervention; otherwise the budget returns at the deadline. Reactive Omni Buildathon.",
-    "keywords": ["project", "Omni-Escrow", "Reactive Network", "escrow", "hackathon"],
+    "description": "A programmable escrow that pays on proof of delivery and refunds at the deadline, with no third party and no server. Architecture, trade-offs, tests and on-chain evidence.",
+    "keywords": ["project", "Omni-Escrow", "Reactive Network", "escrow", "AI agents", "architecture"],
     "articleSection": "project"
   }
   </script>
 </head>
-<body>
+<body class="art">
+  <div class="read-progress" id="readProgress" aria-hidden="true"></div>
   <div class="atmosphere" aria-hidden="true"></div>
 
   <header class="site-header">
     <a class="brand" href="/en/" aria-label="FredericAtlan Lab, home"><span class="brand-tilde">~/</span>FredericAtlan<span class="brand-dot">.</span><span class="brand-lab">lab</span><span class="brand-cursor" aria-hidden="true"></span></a>
     <nav class="nav" aria-label="Main navigation">
-      <span class="nav-cluster" role="group" aria-label="Profile">
-        <a class="nav-page" href="https://www.linkedin.com/in/frederic-atlan-97200/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-      </span>
+      <a href="/en/#projets">Projects</a>
+      <a class="nav-page" href="https://github.com/FredericAtlan" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a class="nav-page" href="https://www.linkedin.com/in/frederic-atlan-97200/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <button class="cmd-trigger" id="openCmdBtn" type="button" aria-label="Command palette"><span>Search</span><kbd class="gx-kbd">⌘K</kbd></button>
       <span class="nav-sep" aria-hidden="true"></span>
       <span class="nav-cluster nav-lang" role="group" aria-label="Language">
         <a href="/blog/omni-escrow.html" hreflang="fr" lang="fr">FR</a>
@@ -73,109 +74,116 @@
     </nav>
   </header>
 
-  <!-- BROUILLON — caché par publication.json jusqu'au 10 décembre 2026 (publier_le). -->
-  <main id="top" class="section page-projects article has-demo">
-    <header class="article-hero" style="--hero-img: url('/blog/assets/omni-escrow/01-accueil.jpg')">
-      <p class="hero-kicker"><time datetime="2026-12-03">December 3, 2026</time> · <span class="tag">project</span></p>
-      <h1>Omni-Escrow — paying automatically for a validated delivery</h1>
-      <p class="section-lead">
-        My starting thesis: companies whose work is done by AI agents should be able to pay each other without
-        anyone stepping in, once a delivery is made and validated. Omni-Escrow is that link. The client locks the
-        budget up front; if the delivery is validated, the provider is paid automatically, otherwise the money goes
-        back to the client at the deadline.
-      </p>
+  
+  <section class="hero-wrap" id="top">
+    <div class="meta-row">
+      <span class="meta-kicker">Architecture and distributed systems</span>
+      <span class="meta-date">December 3, 2026 · project</span>
+    </div>
 
-      <!-- tech: omni-escrow -->
-      <ul class="tech-icones" aria-label="Technologies"><li title="Solidity"><span class="tech-ico" style="--ico: url('/blog/assets/icones/solidity.svg')" aria-hidden="true"></span><span class="tech-nom">Solidity</span></li><li title="Foundry"><span class="tech-ico is-generique" style="--ico: url('/blog/assets/icones/module.svg')" aria-hidden="true"></span><span class="tech-nom">Foundry</span></li><li title="Ethereum · Sepolia"><span class="tech-ico" style="--ico: url('/blog/assets/icones/ethereum.svg')" aria-hidden="true"></span><span class="tech-nom">Ethereum · Sepolia</span></li><li title="Reactive Network"><span class="tech-ico is-generique" style="--ico: url('/blog/assets/icones/api.svg')" aria-hidden="true"></span><span class="tech-nom">Reactive Network</span></li><li title="React"><span class="tech-ico" style="--ico: url('/blog/assets/icones/react.svg')" aria-hidden="true"></span><span class="tech-nom">React</span></li><li title="Vite"><span class="tech-ico" style="--ico: url('/blog/assets/icones/vite.svg')" aria-hidden="true"></span><span class="tech-nom">Vite</span></li><li title="JavaScript"><span class="tech-ico" style="--ico: url('/blog/assets/icones/javascript.svg')" aria-hidden="true"></span><span class="tech-nom">JavaScript</span></li><li title="React Flow"><span class="tech-ico is-generique" style="--ico: url('/blog/assets/icones/module.svg')" aria-hidden="true"></span><span class="tech-nom">React Flow</span></li><li title="The Graph"><span class="tech-ico is-generique" style="--ico: url('/blog/assets/icones/api.svg')" aria-hidden="true"></span><span class="tech-nom">The Graph</span></li><li title="ethers.js"><span class="tech-ico" style="--ico: url('/blog/assets/icones/ethers.svg')" aria-hidden="true"></span><span class="tech-nom">ethers.js</span></li><li title="Node.js"><span class="tech-ico" style="--ico: url('/blog/assets/icones/nodedotjs.svg')" aria-hidden="true"></span><span class="tech-nom">Node.js</span></li><li title="Push Protocol"><span class="tech-ico is-generique" style="--ico: url('/blog/assets/icones/api.svg')" aria-hidden="true"></span><span class="tech-nom">Push Protocol</span></li></ul>
-      <!-- /tech -->
-      <p class="cta-row">
-        <a class="btn btn-primary" href="#architecture">See the animated architecture ↓</a>
+    <h1>Omni-Escrow — automating financial settlement on proof of delivery</h1>
 
-        <a class="btn btn-ghost" href="/demo/omni-escrow/" target="_blank" rel="noopener">Open the demo ↗</a>
-                <a class="btn btn-ghost" href="#video">The video (2:56)</a>
-        <a class="btn btn-ghost" href="#plan-signe">The signed plan (1:12)</a>
-        <a class="btn btn-ghost" href="#preuves">On-chain evidence</a>
-      </p>
-    </header>
+    <div class="hero-leads">
+      <p>Service chains are being automated end to end: ordering, execution, then validation by AI agents or software
+        pipelines. The last mile is still manual: someone has to check, arbitrate and trigger the payment.</p>
+      <p>I treated this bottleneck as a distributed-systems and risk-management problem. The client locks the budget in
+        a programmable escrow; as soon as a signed proof of delivery is verified on-chain, the provider is paid, with
+        no human intervention. If the deadline passes without proof, the network’s clock returns the money to the
+        client.</p>
+    </div>
 
-    <aside class="en-bref" aria-label="At a glance">
-      <p class="en-bref-titre">At a glance</p>
-      <ul>
-        <li><strong>The idea</strong>: a programmable escrow. The payment goes out on its own once a signed proof of delivery is verified, and the budget returns to the client if the deadline passes.</li>
-        <li><strong>The need</strong>: when agents deliver and validate the work, someone still has to pay.</li>
-        <li><strong>The setting</strong>: testnets, for the Reactive Omni Buildathon; contracts and transactions can be checked on public explorers.</li>
-        <li><strong>The evidence</strong>: three loops played on the final version of the contracts, with nobody pressing “pay”: <a href="#trois-boucles">approval → payment, deadline → refund, silence → pause</a>.</li>
-        <li><strong>Shipped on December 2</strong>: <a href="#planifier">anyone can plan their own project</a> and lock it with their wallet.</li>
-        <li><strong>Shipped on December 3</strong>: <a href="#plan-signe">the signed plan</a>, three wallets and late penalties, with a second video.</li>
+    <ul class="tags" aria-label="Technologies"><li>Solidity</li><li>Foundry</li><li>Ethereum · Sepolia</li><li>Reactive Network</li><li>EIP-712</li><li>React</li><li>Vite</li><li>React Flow</li><li>The Graph</li><li>ethers.js</li><li>Node.js</li><li>three.js</li></ul>
 
-        <li><strong>Try it</strong>: the cockpit and the 3D pool run <a href="#demo">at the end of the article</a>, or <a href="/demo/omni-escrow/" target="_blank" rel="noopener">in a tab of their own</a>.</li>
-              </ul>
-      <nav class="sommaire" aria-label="Contents">
-        <p class="en-bref-titre">Contents</p>
+    <div class="actions">
+
+        <a class="btn btn-primary" href="/demo/omni-escrow/" target="_blank" rel="noopener">Open the demo ↗</a>
+                <a class="btn" href="#archi-omni">The animated architecture ↓</a>
+        <a class="btn" href="#video">The video (2:56)</a>
+        <a class="btn" href="#plan-signe">The signed plan (1:12)</a>
+        <a class="btn" href="#preuves">On-chain evidence ↓</a>
+      </div>
+
+    <div class="bento-brief" aria-label="At a glance">
+      <div class="spot-card brief-card span-4">
+        <span class="brief-label">01 · The problem</span>
+        <p>Paying for validated work still takes a human, or a server you have to trust.</p>
+      </div>
+      <div class="spot-card brief-card span-4">
+        <span class="brief-label">02 · The answer</span>
+        <p>A programmable escrow. Funds, rules and clock live in verifiable contracts; nobody presses “pay”.</p>
+      </div>
+      <div class="spot-card brief-card span-4">
+        <span class="brief-label">03 · Trust restored</span>
+        <p>The provider sees the money reserved before starting, the client gets back whatever is not delivered, and the late-penalty rules are signed before the first euro.</p>
+      </div>
+      <div class="spot-card brief-card span-6">
+        <span class="brief-label">04 · The evidence</span>
+        <p>344 escrows on a test network, payment 12&nbsp;s after the proof at the median, 6 forged proofs out of 6 rejected.</p>
+      </div>
+      <div class="spot-card brief-card span-6">
+        <span class="brief-label">05 · My role</span>
+        <p>Design, architecture choices, security review, delivery and demonstration, in under a month, for the Reactive Omni Buildathon.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="page-shell">
+    <main class="article-main page-projects article has-demo">
+      <details class="toc-mobile">
+        <summary>Contents (9)</summary>
         <ol>
-          <li><a href="#depart">The starting point</a></li>
-          <li><a href="#hackathon">The hackathon</a></li>
-          <li><a href="#video">The video</a></li>
-          <li><a href="#roles">Three roles, one escrow</a></li>
-          <li><a href="#piscine">A real site: the pool</a></li>
-          <li><a href="#architecture">How the money moves</a></li>
-          <li><a href="#deux-chaines">Two chains, one loop</a></li>
-          <li><a href="#scenarios">From the normal case to failure</a></li>
-          <li><a href="#cockpit">The cockpit and the 3D page</a></li>
-          <li><a href="#sous-le-capot">Under the hood</a></li>
-          <li><a href="#paiement-continu">Paying by the second</a></li>
-          <li><a href="#planifier">Plan your own project</a></li>
-          <li><a href="#plan-signe">The signed plan</a></li>
+          <li><a href="#probleme">The problem</a></li>
+          <li><a href="#architecture">Custody of funds and execution</a></li>
+          <li><a href="#primitives">Three ways to pay</a></li>
+          <li><a href="#terrain">Field validation: the pool</a></li>
+          <li><a href="#mesures">Measures and validated scope</a></li>
+          <li><a href="#securite">Security, tests and observability</a></li>
           <li><a href="#preuves">Check it yourself</a></li>
-          <li><a href="#limites">Limits and next steps</a></li>
+          <li><a href="#limites">Limits and path to production</a></li>
 
           <li><a href="#demo">Try the demo</a></li>
                   </ol>
-      </nav>
-    </aside>
+      </details>
 
-    <article class="project-detail prose">
-      <h2 id="depart">The starting point: payment, the last step done by hand</h2>
+      <section id="probleme" data-spy="true" class="visible">
+        <div class="sec-kicker">Section 01</div>
+        <h2>1. The problem: automating payment without bringing back a fallible third party</h2>
+
       <p>
-        On both the provider’s and the client’s side, ordering, delivery and, more and more, validation can be
-        automated. Payment still waits for someone to click. I built Omni-Escrow so that companies relying on AI
-        agents can settle a job as soon as it is delivered and validated.
+        Automating a conditional transfer looks trivial with an off-chain bot: a script listens to an API, checks a
+        rule and signs a transaction with a hot key. In practice, this approach moves the risk without removing it:
       </p>
-      <p>
-        The tool is an <em>escrow</em>: a third party that holds the money until a condition is met. Here, that third
-        party is a program on the blockchain, and the condition is a signed proof of delivery. In my tests, the proof
-        is signed by scripts. An AI agent could hold the same key and validate the delivery itself; that is the
-        intended use, not yet a result.
-      </p>
-      <ul class="compteurs" aria-label="Omni-Escrow on testnet">
-        <li><strong>344</strong> escrows on testnet</li><li><strong>12&nbsp;s</strong> median proof → payment</li><li><strong>6/6</strong> forged proofs rejected</li><li><strong>230/237</strong> refunds by the clock</li><li><strong>11</strong> replayable scenarios</li>
+      <ul>
+        <li><strong>Concentrated attack surface</strong>: the key that triggers payments becomes a critical target.</li>
+        <li><strong>Operational dependency</strong>: if the server goes down or the script drifts, the cash stays frozen.</li>
+        <li><strong>Trust asymmetry</strong>: both parties have to trust whoever runs the server.</li>
       </ul>
-      <p class="compteurs-source">All campaigns, on the last two versions of the contracts, measured on November 21, 2026.</p>
-
-      <h3 id="trois-boucles">Three loops, with nobody pressing “pay”</h3>
-      <p>Played on November 20, 2026 on the final version of the contracts (v3), times in UTC. After each lock, nobody touched a button.</p>
-      <ol class="trois-boucles">
-        <li><strong>Approval → payment</strong> (escrow no.&nbsp;54, 5 test USDC): budget locked at 22:30:48 on Sepolia; signed approval submitted at 22:31:12, Reactive reacts in the same second; <a href="https://sepolia.etherscan.io/tx/0x270ee895764f43fe02a6e39b4c166c3ee9024610943f8f2ce95ad09fb8eb76ea">payment</a> at 22:31:36, <strong>24&nbsp;s after the approval</strong>.</li>
-        <li><strong>Deadline → refund</strong> (escrow no.&nbsp;55, never approved): budget locked at 22:31:00; after the deadline, a tick of the Reactive clock requests the refund at 22:36:40; the 5 test USDC <a href="https://sepolia.etherscan.io/tx/0xa6fffb37ffe2f7f5461620958cde39f80197cce0b5433644582e99dfdd017cc7">go back to the homeowner</a> at 22:36:48.</li>
-        <li><strong>Silence → pause</strong> (the landscaper’s pay-by-the-second stream, 60&nbsp;s check-in window on testnet): stream opened at 22:11:12, last check-in at 22:12:24; with no new check-in, Reactive <a href="https://sepolia.etherscan.io/tx/0xb1b7e58714a7024d34b2007c1344da6dd37b38bd1756ba2447a7041d2e5bb9db">pauses the stream</a> at 22:13:48; the homeowner stops it at 22:14:00: 0.066 test USDC paid for the time that flowed, 0.034 returned.</li>
-      </ol>
-
-      <h2 id="hackathon">A hackathon about contracts that act on their own</h2>
       <p>
-        The Reactive Omni Buildathon (DoraHacks, November 5 to December 5, 2026) is built around Reactive Network.
-        On this network, <em>reactive contracts</em>, programs deployed on the blockchain, watch events on other
-        chains and act on their own when those events happen. Monitoring and the clock live on-chain, with no server
-        to keep running.
-      </p>
-      <p>
-        The thesis fit the “Set It and Forget It” track, which asks for a tool you leave running on its own that
-        serves a clear personal purpose. Four criteria, equally weighted: execution (reactive transactions must show
-        on-chain), integration, usefulness and build quality. Everything runs on testnets: Ethereum Sepolia for the
-        escrow, Lasna for the reactive contract.
+        My architecture goal was to remove this trusted infrastructure: funds, payment rules and clock all live in
+        verifiable contracts, with an escape route if the automation fails.
       </p>
 
-      <h2 id="video">The demo on video (2:56)</h2>
-      <p>The submission video: lock the budget once, and Reactive pays each trade.</p>
+      <h3 id="confiance">The same problem, seen through a very practical case</h3>
+      <p>
+        The problem is not only a software one. Between a homeowner and a tradesperson, each carries a risk: paying
+        up front for a step that is never delivered, or working without being sure of getting paid. Today this is
+        settled with a third party: a bank cheque, an escrow held by a notary, a deposit negotiated case by case. Every
+        solution adds a delay, a cost, and trust that has to be placed somewhere else.
+      </p>
+      <div class="roles-trio" role="list">
+        <div class="role" role="listitem"><p class="role-qui">The tradesperson</p><p class="role-quoi">sees the money reserved before starting</p><p class="role-val">on-chain, with no bank cheque; the client cannot take it back before the deadline</p></div>
+        <div class="role" role="listitem"><p class="role-qui">The homeowner</p><p class="role-quoi">locks the money, and in return negotiates late penalties</p><p class="role-val">whatever is not delivered by the deadline comes back automatically</p></div>
+        <div class="role is-systeme" role="listitem"><p class="role-qui">The approver</p><p class="role-quoi">a site manager can approve each step</p><p class="role-val">otherwise the homeowner approves, with a key distinct from the one that pays: the contract enforces it</p></div>
+      </div>
+      <p>
+        Both parties look at the same source of truth, not two versions of the story. The contract does not remove
+        trust: it moves it from people to rules that anyone can verify.
+      </p>
+
+      <h3 id="video">The demo video (2&nbsp;min&nbsp;56)</h3>
+      <p>
+        We lock the budget once, and Reactive pays each trade. The video is in English, like the cockpit.
+      </p>
       <figure class="video-embed">
         <div class="video-embed__stage">
           <iframe
@@ -189,75 +197,62 @@
         </div>
         <figcaption>“Omni-Escrow — lock the budget once, Reactive pays each trade”, on YouTube: <a href="https://youtu.be/zZdmzXBV6yY" target="_blank" rel="noopener noreferrer">open the video ↗</a>.</figcaption>
       </figure>
+      </section>
+      <section id="architecture" data-spy="true">
+        <div class="sec-kicker">Section 02</div>
+        <h2>2. Architecture choice: separating custody of funds from execution</h2>
 
-      <h2 id="roles">Three roles, one escrow</h2>
-      <div class="roles-trio" role="list">
-        <div class="role" role="listitem"><p class="role-qui">Client</p><p class="role-quoi">locks the budget</p><p class="role-val">sets the deadline and names the signer</p></div>
-        <div class="role" role="listitem"><p class="role-qui">Signer</p><p class="role-quoi">validates the delivery</p><p class="role-val">a person or an agent holding the named key</p></div>
-        <div class="role is-systeme" role="listitem"><p class="role-qui">Reactive contract</p><p class="role-quoi">triggers payment or refund</p><p class="role-val">on proof, or at the deadline</p></div>
-      </div>
-      <div class="regles-dures">
-        <p class="regles-titre">What the contract guarantees</p>
-        <ul>
-          <li><strong>Only the client</strong> names the signer of their escrow.</li>
-          <li><strong>A proof signed by another key</strong>, or arriving after the deadline, is rejected: the funds do not move.</li>
-          <li><strong>A paid escrow</strong> can no longer be refunded, and a refunded escrow can no longer be paid.</li>
-          <li><strong>If the reactive callback never arrives</strong>, a fallback withdrawal opens after a delay, with no risk of paying twice.</li>
-        </ul>
+      <p>
+        Rather than concentrate custody and execution in one place, the system strictly separates two planes on two
+        different chains:
+      </p>
+      <div class="duo" role="list">
+        <div class="role is-sepolia" role="listitem"><p class="role-qui">Custody and invariants · Ethereum Sepolia</p><p class="role-quoi">the escrow and the verifier hold the funds</p><p class="role-val"><code>DAOEscrow</code>, <code>StreamEscrow</code> and <code>ProofVerifier</code> enforce the accounting and cryptographic rules. No outflow of funds escapes their checks.</p></div>
+        <div class="role is-lasna" role="listitem"><p class="role-qui">Execution without custody · Reactive Lasna</p><p class="role-quoi">the reactive contract observes and orders</p><p class="role-val"><code>EscrowReactiveRelay</code> and <code>StreamReactiveRelay</code> listen to Sepolia and to a clock (CRON). They never hold a cent: they only issue callback orders.</p></div>
       </div>
 
-      <h2 id="piscine">A real site: the pool of November 20</h2>
+      <h3>Four defensive decisions</h3>
       <p>
-        To make this concrete, I had a pool built on testnet. Several trades follow one another, and two fears face
-        each other: the homeowner fears paying upfront a trade who never finishes, the trade fears working and never
-        being paid. Omni-Escrow’s answer: one escrow per stage of the site, each with its own validating key and its
-        own deadline. Total budget: 1 test USDC; only the proportions matter.
+        Two blockchains share neither the same clock nor atomic execution. So I designed the contracts on the
+        assumption that the reactive network can be late, send duplicates or go down:
       </p>
-      <div class="table-defile"><table class="preuves">
-        <thead><tr><th>Escrow</th><th>Stage</th><th>Amount</th><th>Trade</th><th>Outcome</th><th>Transactions</th></tr></thead>
-        <tbody>
-          <tr><td>#40</td><td>Deposit</td><td>0.30</td><td>Pool builder</td><td>paid</td><td><a href="https://sepolia.etherscan.io/tx/0xf6084d075a9e6921e06f10293b4988d3bf0869253fbe107486cc7f63ae6c0a8b">lock</a> · <a href="https://sepolia.etherscan.io/tx/0x888faad2acae56ac6410a28de963becfae5d6d9a9138fdeb66d29490800b0607">proof</a> · <a href="https://lasna.reactscan.net/tx/0x88a0fb8ff06603d4a75eae041d2ec06b527a730b5f0fdd475cfd717598608fac">Reactive</a></td></tr>
-          <tr><td>#41</td><td>Excavation</td><td>0.20</td><td>Excavation crew</td><td>paid</td><td><a href="https://sepolia.etherscan.io/tx/0xe7fa01b769ca1daaba6cd9a6f82ac74a3affbc48ac4876f43f85dbb270121e32">lock</a> · <a href="https://sepolia.etherscan.io/tx/0x61711fff4e96ead14795992ae34e7fe3ffc3b379e521c2d63fefaa21f84ab21c">proof</a> · <a href="https://lasna.reactscan.net/tx/0xe27e9ab3325a3e906c3dbfe8476587782859f612b00ab89f3678d0e114fe59e6">Reactive</a></td></tr>
-          <tr><td>#42</td><td>Pool shell & liner</td><td>0.25</td><td>Pool builder</td><td>paid</td><td><a href="https://sepolia.etherscan.io/tx/0x5cc70d9a1ebbb7b319927cc6d804934018085eaff9a6c16de7de519b19449233">lock</a> · <a href="https://sepolia.etherscan.io/tx/0xc5587c8a0ec7ff4caa544e9a229c86f33a2a3785263e54afa876647937a11466">proof</a> · <a href="https://lasna.reactscan.net/tx/0xa73acf9cfa7ce0faa1fcd280ecff4acb5aea505fa4eb1f8aa3db3d0f9237cbe8">Reactive</a></td></tr>
-          <tr class="is-retour"><td>#43</td><td>Filtration, pump & heating</td><td>0.15</td><td>Heating installer</td><td>refunded by the CRON</td><td><a href="https://sepolia.etherscan.io/tx/0x48fcb39190ae4b1fc6dbcad20e9b76e375846a5a847b5c970f4fc277951934dd">lock</a> · <a href="https://lasna.reactscan.net/tx/0xab99b26e24c498e32eeb29477c22a7da1e7c7aa4d2e90eb6c45d8842e5c3f78c">Reactive</a></td></tr>
-          <tr><td>#45</td><td>Filtration, pump & heating</td><td>0.15</td><td>New heating installer</td><td>paid (replaces #43)</td><td><a href="https://sepolia.etherscan.io/tx/0x25f968513025594a3051b76574fb9a281b47a58665da86b3d3b1f43541d46f5d">lock</a> · <a href="https://sepolia.etherscan.io/tx/0xf84e93105b2b6b8f4a9d12f716b12e1bef66fac8ad9c4833349f28c75c02f390">proof</a> · <a href="https://lasna.reactscan.net/tx/0x796cdafc0fdc080a43880b1ab59e402557e24060c851f6bd0402c8ccecbc61fd">Reactive</a></td></tr>
-          <tr><td>#44</td><td>Handover</td><td>0.10</td><td>Pool builder</td><td>paid</td><td><a href="https://sepolia.etherscan.io/tx/0x6f0ee9c250587002ff3251b16d9ee4590e74d676990da0df997353d95ec907ed">lock</a> · <a href="https://sepolia.etherscan.io/tx/0xabb77f476686e968622299f2b6844b270e7274fbb825b58ec187207dd3a10add">proof</a> · <a href="https://lasna.reactscan.net/tx/0xdb4e551eb213ee2454776dccff65528f33ab4853c8cbce51611ab9b75a759bce">Reactive</a></td></tr>
-        </tbody>
-      </table></div>
-      <p>
-        Line #43 sums up the product. The first heating installer delivered nothing in time; nobody pressed a
-        button: the Reactive clock returned the 0.15 on its own. The homeowner re-locked the same amount for a new
-        installer (#45), who was paid on proof. In total: 1.15 locked, 1.00 paid to the trades, 0.15 returned. The
-        homeowner paid exactly the price of a finished pool, and the failing installer got nothing. #45 comes before
-        #44 in the story because ids follow creation order, and the story follows the order of the site.
-      </p>
-      <p>
-        Each role has its own test wallet: the homeowner locks, a distinct signer approves each stage, and each trade is
-        paid to its own address. Approvals therefore never come from whoever pays, and the final version of the
-        contracts enforces it. The same site was first played on November 16 on the previous version (escrows 180 to
-        185); it was replayed here after the security review.
-      </p>
-
-      <h2 id="architecture">How the money moves</h2>
-      <ol>
-        <li>The client locks the budget in the escrow contract, sets a deadline and names the signer.</li>
-        <li>On delivery, the signer produces a proof signed with EIP-712, a standard format that shows in plain text
-          what is being signed. The contract verifies it on-chain.</li>
-        <li>On Reactive Network, the reactive contract sees the proof event on Ethereum and calls back the escrow,
-          which pays the provider.</li>
-        <li>The same contract also receives a periodic clock signal, a CRON. If the deadline passes with no proof, it
-          triggers the client’s refund.</li>
+      <ol class="decisions">
+        <li>
+          <strong>No implicit trust in the relay.</strong> The escrow only accepts payments and refunds from
+          Reactive’s official <em>Callback Proxy</em>, and only when they come from my reactive contract: the network
+          writes its address into the first argument, and nobody can forge it. Even so, the escrow never takes the relay
+          at its word: it re-checks its own state, the EIP-712 proof and the deadline against Sepolia’s clock.
+        </li>
+        <li>
+          <strong>Clock drift and idempotency.</strong> A duplicate or late order is ignored cleanly
+          (<code>CallbackSkipped</code>) without making the transaction fail. A refund triggered slightly too early,
+          because of the offset between Lasna and Sepolia, is retried on the next round.
+        </li>
+        <li>
+          <strong>Zero cost at rest.</strong> The clock ticks every 100 Lasna blocks, about 1&nbsp;min&nbsp;47&nbsp;s, and the
+          relay examines up to 50 open escrows per round. Every round is billed, even an empty one: the relay only
+          subscribes to the clock while an escrow is open, and unsubscribes when the counter drops back to zero.
+        </li>
+        <li>
+          <strong>A guaranteed escape route.</strong> If the reactive network stops, no funds are trapped. Anyone can
+          record the signed proof in the escrow, which moves to <code>VERIFIED</code>; the provider then withdraws the
+          funds after a safety delay (300&nbsp;s on the test network). If the reactive callback arrives later, it is
+          ignored: no payment is ever sent twice.
+        </li>
       </ol>
-      <figure class="etats" aria-label="Escrow states">
+      <figure class="etats" aria-label="States of an escrow">
         <div class="etats-ligne"><span class="etats-chemin">Reactive path</span><span class="etat">LOCKED</span><span class="etat-fleche">→</span><span class="etat is-ok">RELEASED</span></div>
         <div class="etats-ligne"><span class="etats-chemin">Fallback</span><span class="etat">LOCKED</span><span class="etat-fleche">→</span><span class="etat is-option">VERIFIED</span><span class="etat-fleche">→</span><span class="etat is-ok">RELEASED</span></div>
         <div class="etats-ligne"><span class="etats-chemin">Deadline</span><span class="etat">LOCKED</span><span class="etat-fleche">→</span><span class="etat is-retour">REFUNDED</span></div>
-        <figcaption>The states of an escrow. The reactive callback usually takes the escrow straight from LOCKED to RELEASED; VERIFIED appears when the proof was recorded in the escrow before the callback, notably for the fallback. There is no going back. <code>MilestoneVerified</code>, further down in the transactions, is the proof verifier’s event, not an escrow state.</figcaption>
+        <figcaption>The state machine is irreversible: a paid escrow can no longer be refunded, and the other way round. <code>MilestoneVerified</code>, further down in the transactions, is an event of the proof verifier, not a state of the escrow.</figcaption>
       </figure>
-      <p>Pick a use case: the board replays the messages between the contracts, and the escrow state updates live.</p>
-    </article>
-
-    <section class="archi" id="archi-omni" aria-label="Animated architecture by use case">
+      <p>
+        Pick a use case: the board replays the path of the messages between the two chains, and the state of the
+        escrow changes live. The six cases cover payment on proof, refund, payment by the second, the signed plan,
+        fraud and failure.
+      </p>
+    
+<section class="archi" id="archi-omni" aria-label="Animated architecture by use case">
       <div class="archi-barre">
         <div class="archi-onglets" role="tablist" aria-label="Use cases"></div>
         <div class="archi-commandes">
@@ -269,51 +264,191 @@
       <div class="archi-scene"></div>
       <ol class="archi-etapes"></ol>
     </section>
+      </section>
+      <section id="primitives" data-spy="true">
+        <div class="sec-kicker">Section 03</div>
+        <h2>3. Business modelling: three ways to pay</h2>
 
-    <article class="project-detail prose">
-      <h2 id="deux-chaines">Two chains, one loop</h2>
       <p>
-        Ethereum Sepolia holds the money: the escrow (<code>DAOEscrow</code>) and the proof verifier
-        (<code>ProofVerifier</code>). Reactive Lasna does the watching: the reactive contract
-        (<code>EscrowReactiveRelay</code>) never holds money, it sends orders. It does not call the escrow directly:
-        it files a callback request, and the <em>Callback Proxy</em>, Reactive’s official contract on Sepolia, carries
-        out the call. The escrow accepts payments and refunds only from that proxy, and only when they come from
-        <em>my</em> reactive contract: the network itself writes its address into the first argument, which nobody can
-        forge.
-      </p>
-      <p>
-        The clock ticks every 100 Lasna blocks, about 1&nbsp;min&nbsp;47&nbsp;s. On each round the reactive contract reviews
-        up to 50 open escrows and orders a refund for each one that expired without a proof. Every round is billed,
-        even when there is nothing to do, so it subscribes to the clock only while an escrow is open: an idle project
-        costs nothing.
-      </p>
-      <p>
-        The two chains do not share exactly the same clock, and an order can arrive late or twice. So the escrow
-        never takes the reactive contract’s word for it: on each order it re-checks the state, the deadline and the
-        proof. A redundant order is skipped (<code>CallbackSkipped</code>) without failing; a refund that arrives
-        before the deadline, by Sepolia’s clock, is retried on a later round.
-      </p>
-
-      <h2 id="scenarios">Four of the eleven scenarios, from the normal case to failure</h2>
-      <p>
-        The cockpit replays eleven scenarios: five nominal ones and six edge cases. They can be simulated offline,
-        replayed from my testnet runs, or run with your own wallet.
+        In a real engagement (construction, engineering, subcontracting), two risks pull in opposite directions:
+        advancing cash with no certainty of delivery, or committing resources with no guarantee of payment. A single
+        escrow model does not cover every contract. The system therefore offers three, each isolated in its own scope.
       </p>
       <figure class="shot">
-        <img src="/blog/assets/omni-escrow/01-accueil.jpg" width="1800" height="1125" loading="lazy" alt="Omni-Escrow cockpit home: the pool paid per task or continuously, evidence to check yourself, and Plan your own" />
-        <figcaption>The cockpit: the pool paid per task or continuously, three clicks to a real transaction, and “Plan your own”.</figcaption>
+        <img src="/blog/assets/omni-escrow/07-trois-modes.jpg" width="1475" height="706" loading="lazy" alt="The three cards on the cockpit home page: Pay per task, Continuous payment and Signed plan, each tested on Ethereum Sepolia" />
+        <figcaption>The cockpit home page: pay per task, continuously, or on a signed plan. Each card links to its real run on the test network.</figcaption>
       </figure>
+
+      <h3>Fixed price, per milestone (<code>DAOEscrow</code>)</h3>
+      <p>
+        For clean, verifiable deliverables: “the liner is installed”, “the batch is accepted”. The client locks the
+        amount, sets the deadline and names an approver. Since v3, the contract enforces separation of roles: the payer
+        cannot be their own approver. On delivery, the approver produces an <strong>EIP-712</strong> signature, whose
+        fields are displayed in plain text in the wallet before signing, verified on-chain by
+        <code>ProofVerifier</code>.
+      </p>
+
+      <h3 id="paiement-continu">Time and materials, by the second (<code>StreamEscrow</code>)</h3>
+      <p>
+        Some lots have an uncertain duration: excavation that hits rock, landscaping, technical assistance. Rather than
+        graft this logic onto the fixed-price escrow, at the risk of enlarging its audit surface, I isolated continuous
+        payment in a dedicated contract, watched by its own reactive contract:
+      </p>
       <ul>
-        <li><strong>Normal case</strong>: the delivery is validated and the payment goes out on its own. Over 101
-          measured reactive payments, payment arrived 12&nbsp;s after the proof at the median, and within 24&nbsp;s in
-          90% of cases, on testnet.</li>
-        <li><strong>Someone cheats</strong>: a proof signed by another key or arriving after the deadline is
-          rejected. On testnet, 6 forged attempts out of 6 were rejected.</li>
-        <li><strong>Nobody delivers</strong>: at the deadline, the clock triggers the refund. Of 237 refunds, 230
-          came from the CRON, about 2&nbsp;min&nbsp;30&nbsp;s after the deadline at the median.</li>
-        <li><strong>The reactive network goes down</strong>: anyone can record the signed proof in the escrow, which
-          moves to VERIFIED; the provider withdraws the funds after a delay (300&nbsp;s on testnet). If the callback
-          arrives later, it is ignored: no payment goes out twice.</li>
+        <li>The client locks a cap; a deposit can go out right away, then the meter runs by the second, like a taximeter.</li>
+        <li><strong>The formula protects, not the automation</strong>: if the provider does not check in within the agreed window (60&nbsp;s at minimum, 24&nbsp;h in real conditions), the meter stops by itself, even if Reactive is unavailable. Reactive only records the absence.</li>
+        <li><strong>Contractual safeguards</strong>: reaching the cap through the mere passing of time does not count as acceptance (tacit acceptance only happens seven days later), and the warranty retention, capped at two years, is computed pro rata to what was actually earned.</li>
+      </ul>
+      <p class="equation" aria-label="Accounting invariant of StreamEscrow">paid + refunded + retained = amount locked, to the wei</p>
+      <p>A <em>wei</em> is the smallest indivisible unit of a token, like the cent for the euro. “To the wei” means that not the slightest unit is ever missing or leaves: everything the client locked is accounted for, paid, returned or retained.</p>
+      <figure class="shot">
+        <img src="/blog/assets/omni-escrow/09-paiement-continu.jpg" width="1800" height="1125" loading="lazy" alt="Replay of the real run “I buy the kit and hire the trades”: the homeowner’s vault, the rules applied by Reactive step by step, and the trades paid per task or continuously" />
+        <figcaption>The “I buy the kit and hire the trades” site, replayed transaction by transaction: the excavation paid by the second is settled, the other steps are paid on proof.</figcaption>
+      </figure>
+
+      <h3 id="plan-signe">On a signed plan, with capped penalties</h3>
+      <p>
+        This is the answer to negotiation. The homeowner immobilises their money; in return, both sides agree, before
+        the first euro, on what a delay costs. Client, provider and approver sign the same EIP-712 plan, off-chain and
+        free of charge, before the lock. The provider can ask for a change before signing; any change starts a new
+        version, and the old signatures no longer count.
+      </p>
+      <p>
+        Each step becomes a main escrow plus penalty parts, each with its own deadline. With every delay, the expired
+        part goes back to the client through Reactive’s clock, and the provider’s loss is capped at half of the step.
+        The contract does not remove the operational risk: it bounds it financially, in advance, and nobody has to
+        renegotiate it in the middle of the job.
+      </p>
+      <div class="galerie-shots">
+        <figure class="shot">
+          <img src="/blog/assets/omni-escrow/10-plan-signe-saisie.jpg" width="1800" height="1125" loading="lazy" alt="Signed plan, first of the five stages (Plan, Wallets, Sign, Lock, Follow): the project, the step with its amount, planned date and final date, and the penalties; on the right, the timeline of the parts" />
+          <figcaption>The plan in five stages: plan, wallets, sign, lock, follow. The timeline shows each part and its deadline.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="/blog/assets/omni-escrow/11-plan-signe-bilan.jpg" width="1800" height="1125" loading="lazy" alt="Result of the signed plan “Bathroom”: signed by the three parties, tiling paid in full, plumbing paid 0.285 USDC with one late part returned to the homeowner" />
+          <figcaption>The real bathroom case: signed by the three parties, one late part returned to the homeowner, with no action on their side.</figcaption>
+        </figure>
+      </div>
+      <figure class="video-embed">
+        <div class="video-embed__stage">
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/dVxXch6JdhY"
+            title="Omni-Escrow — the signed plan (YouTube video)"
+            loading="lazy"
+            allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+          ></iframe>
+        </div>
+        <figcaption>The signed-plan video (1&nbsp;min&nbsp;12), recorded after the main demo: <a href="https://youtu.be/dVxXch6JdhY" target="_blank" rel="noopener noreferrer">open the video ↗</a>.</figcaption>
+      </figure>
+      <p>
+        The cockpit also lets you compose your own plan (amounts, trades, deadlines), lock all the steps from your
+        wallet, in a single confirmation if the wallet can batch calls, and export the file as JSON for an audit.
+      </p>
+      </section>
+      <section id="terrain" data-spy="true">
+        <div class="sec-kicker">Section 04</div>
+        <h2>4. Field validation: a site with several trades</h2>
+
+      <p>
+        To test the protocol on a case with real dependencies and a real failure, I had a full swimming pool funded on
+        Sepolia: budget scaled down to 1&nbsp;USDC of test money, a separate wallet for the homeowner, the approver and
+        each trade. First played on 16&nbsp;November on v2 (escrows 180 to 185), the site was entirely replayed on
+        20&nbsp;November on v3, after the security review.
+      </p>
+      <figure class="shot">
+        <img src="/blog/assets/omni-escrow/08-piscine-3d.jpg" width="1140" height="957" loading="lazy" alt="3D page of the pool site: the house, the budget vault, the signposts for escrows 40 to 45 and the basin, with the technical plan on the right and the five steps (deposit, excavation, shell and liner, filtration and heating, handover) with their amounts" />
+        <figcaption>The 3D page of the site: the budget vault (1.00 USDC of test money), one signpost per escrow (#40 to #45), the basin, and on the right the plan with the five steps, their amount and their outcome.</figcaption>
+      </figure>
+      <div class="table-defile"><table class="preuves">
+        <thead><tr><th>Escrow</th><th>Step</th><th>Amount</th><th>Trade</th><th>Outcome</th><th>Transactions</th></tr></thead>
+        <tbody>
+          <tr><td>#40</td><td>Deposit</td><td>0.30</td><td>Pool builder</td><td>paid on proof</td><td><a href="https://sepolia.etherscan.io/tx/0xf6084d075a9e6921e06f10293b4988d3bf0869253fbe107486cc7f63ae6c0a8b">lock</a> · <a href="https://sepolia.etherscan.io/tx/0x888faad2acae56ac6410a28de963becfae5d6d9a9138fdeb66d29490800b0607">proof</a> · <a href="https://lasna.reactscan.net/tx/0x88a0fb8ff06603d4a75eae041d2ec06b527a730b5f0fdd475cfd717598608fac">Reactive</a></td></tr>
+          <tr><td>#41</td><td>Excavation</td><td>0.20</td><td>Excavation crew</td><td>paid on proof</td><td><a href="https://sepolia.etherscan.io/tx/0xe7fa01b769ca1daaba6cd9a6f82ac74a3affbc48ac4876f43f85dbb270121e32">lock</a> · <a href="https://sepolia.etherscan.io/tx/0x61711fff4e96ead14795992ae34e7fe3ffc3b379e521c2d63fefaa21f84ab21c">proof</a> · <a href="https://lasna.reactscan.net/tx/0xe27e9ab3325a3e906c3dbfe8476587782859f612b00ab89f3678d0e114fe59e6">Reactive</a></td></tr>
+          <tr><td>#42</td><td>Pool shell &amp; liner</td><td>0.25</td><td>Pool builder</td><td>paid on proof</td><td><a href="https://sepolia.etherscan.io/tx/0x5cc70d9a1ebbb7b319927cc6d804934018085eaff9a6c16de7de519b19449233">lock</a> · <a href="https://sepolia.etherscan.io/tx/0xc5587c8a0ec7ff4caa544e9a229c86f33a2a3785263e54afa876647937a11466">proof</a> · <a href="https://lasna.reactscan.net/tx/0xa73acf9cfa7ce0faa1fcd280ecff4acb5aea505fa4eb1f8aa3db3d0f9237cbe8">Reactive</a></td></tr>
+          <tr class="is-retour"><td>#43</td><td>Filtration, pump &amp; heating</td><td>0.15</td><td>Heating installer</td><td>refunded by the clock</td><td><a href="https://sepolia.etherscan.io/tx/0x48fcb39190ae4b1fc6dbcad20e9b76e375846a5a847b5c970f4fc277951934dd">lock</a> · <a href="https://lasna.reactscan.net/tx/0xab99b26e24c498e32eeb29477c22a7da1e7c7aa4d2e90eb6c45d8842e5c3f78c">Reactive</a></td></tr>
+          <tr><td>#45</td><td>Filtration, pump &amp; heating</td><td>0.15</td><td>New heating installer</td><td>paid on proof (replaces #43)</td><td><a href="https://sepolia.etherscan.io/tx/0x25f968513025594a3051b76574fb9a281b47a58665da86b3d3b1f43541d46f5d">lock</a> · <a href="https://sepolia.etherscan.io/tx/0xf84e93105b2b6b8f4a9d12f716b12e1bef66fac8ad9c4833349f28c75c02f390">proof</a> · <a href="https://lasna.reactscan.net/tx/0x796cdafc0fdc080a43880b1ab59e402557e24060c851f6bd0402c8ccecbc61fd">Reactive</a></td></tr>
+          <tr><td>#44</td><td>Handover</td><td>0.10</td><td>Pool builder</td><td>paid on proof</td><td><a href="https://sepolia.etherscan.io/tx/0x6f0ee9c250587002ff3251b16d9ee4590e74d676990da0df997353d95ec907ed">lock</a> · <a href="https://sepolia.etherscan.io/tx/0xabb77f476686e968622299f2b6844b270e7274fbb825b58ec187207dd3a10add">proof</a> · <a href="https://lasna.reactscan.net/tx/0xdb4e551eb213ee2454776dccff65528f33ab4853c8cbce51611ab9b75a759bce">Reactive</a></td></tr>
+        </tbody>
+      </table></div>
+      <p>
+        Row #43 sums up the operational value. The first heating installer does not deliver before the deadline.
+        With no human action, the clock returns the 0.15 to the homeowner, who immediately re-locks it for a
+        replacement (#45). Accounting result: 1.15 locked in total, 1.00 paid to the trades that delivered, 0.15
+        returned. A supplier failure costs the client nothing. Numbers follow the on-chain creation order, the table
+        follows the order of the work.
+      </p>
+
+      <h3 id="trois-boucles">Three autonomous loops, timestamped</h3>
+      <p>Played on 20&nbsp;November 2026 on v3, UTC times. Once the budgets were locked, no human action triggered a settlement.</p>
+      <ol class="trois-boucles">
+        <li><strong>Approval → payment</strong> (escrow #54, 5&nbsp;USDC of test money): locked at 22:30:48; proof submitted at 22:31:12, Reactive reacts within the same second; <a href="https://sepolia.etherscan.io/tx/0x270ee895764f43fe02a6e39b4c166c3ee9024610943f8f2ce95ad09fb8eb76ea">funds released</a> at 22:31:36, <strong>24&nbsp;s after the approval</strong>.</li>
+        <li><strong>Deadline → refund</strong> (escrow #55, never approved): locked at 22:31:00; clock round at 22:36:40; the 5&nbsp;USDC of test money <a href="https://sepolia.etherscan.io/tx/0xa6fffb37ffe2f7f5461620958cde39f80197cce0b5433644582e99dfdd017cc7">go back to the client</a> at 22:36:48.</li>
+        <li><strong>Silence → pause</strong> (landscaper paid by the second, 60&nbsp;s check-in window): stream opened at 22:11:12, last check-in at 22:12:24; Reactive <a href="https://sepolia.etherscan.io/tx/0xb1b7e58714a7024d34b2007c1344da6dd37b38bd1756ba2447a7041d2e5bb9db">pauses the stream</a> at 22:13:48; the homeowner stops it at 22:14:00: 0.066 paid pro rata, 0.034 returned and then entrusted to a second landscaper.</li>
+      </ol>
+
+      <h3>From the cockpit, on 2 and 3 December</h3>
+      <ul>
+        <li><strong>Free planning (2&nbsp;December)</strong>: escrow #90 approved from the browser tab, by a temporary key that allows testing with a single wallet without breaking the contract’s ban on self-approval; #89 approved by a third party; #86 to #88 refunded by the clock.</li>
+        <li><strong>Signed plans with penalties (3&nbsp;December)</strong>: a slight delay on a bathroom (#91 to #96: five parts paid, one part returned) and a big delay on a kitchen (#97 to #99: main escrow paid, two parts returned).</li>
+      </ul>
+      </section>
+      <section id="mesures" data-spy="true">
+        <div class="sec-kicker">Section 05</div>
+        <h2>5. Measures and validated scope</h2>
+
+      <p>
+        The whole system was deployed, reviewed and tested on test networks (Ethereum Sepolia and Reactive Lasna),
+        across eleven replayable scenarios: five nominal cases and six failure modes. Measures consolidated over the
+        last two versions of the contracts, as of 21&nbsp;November 2026:
+      </p>
+      <ul class="compteurs" aria-label="Omni-Escrow on a test network">
+        <li><strong>344</strong> escrows on Sepolia and Lasna</li><li><strong>12&nbsp;s</strong> median proof → payment (24&nbsp;s at the 90th percentile, 101 payments)</li><li><strong>6/6</strong> forged or expired proofs rejected</li><li><strong>230/237</strong> refunds by the clock, about 2&nbsp;min&nbsp;30&nbsp;s after the deadline</li><li><strong>0&nbsp;wei</strong> accounting gap: not a single unit of money lost or created (Foundry invariants)</li>
+      </ul>
+      <p class="compteurs-source">The wei is the smallest indivisible unit of a token, like the cent for the euro (1&nbsp;ether = 10<sup>18</sup>&nbsp;wei; for the test USDC, one millionth of a unit). A gap of 0&nbsp;wei means that, in every tested case, paid + refunded + retained = amount locked, without the slightest unit too many or too few.</p>
+      <div class="encadre">
+        <p class="encadre-titre">Prototype or target?</p>
+        <p>
+          In this phase, proofs of delivery are signed by scripts or dedicated wallets. An autonomous AI agent can
+          technically hold the same key and validate the delivery itself: that is the intended use case, not yet a
+          production experiment with an agent.
+        </p>
+      </div>
+      </section>
+      <section id="securite" data-spy="true">
+        <div class="sec-kicker">Section 06</div>
+        <h2>6. Security, tests and observability</h2>
+
+      <h3>Security review and the move to v3</h3>
+      <p>
+        The five Solidity contracts went through a <strong>Foundry</strong> campaign: threat model, fuzzing and
+        invariant tests, then a review dedicated to cross-chain resynchronisation, then a cross-review of the
+        contracts, the operations scripts and the cockpit, on 18 and 19&nbsp;November. The repository holds about
+        1,800 automated tests. <strong>v3 of 20&nbsp;November</strong> brings in the fixes:
+      </p>
+      <ul>
+        <li>exact conservation of funds on every execution path;</li>
+        <li>a ban on the payer naming themselves as approver;</li>
+        <li>bounded deadline extensions and warranty durations;</li>
+        <li>a minimum amount against spam.</li>
+      </ul>
+      <p>
+        Minor findings are accepted or deferred with a written justification in the repository; the only medium-severity
+        finding concerns the future cross-chain layer.
+      </p>
+
+      <h3>An interface that does not lie</h3>
+      <p>
+        A financial interface must never show a reality that does not exist on the chain. The cockpit (React, Vite,
+        React Flow) shows the state of the system without carrying any decision logic: the rules stay in the contracts.
+        It offers four levels of verification:
+      </p>
+      <ul>
+        <li><strong>Simulate</strong>: the eleven scenarios offline, with no key and no network.</li>
+        <li><strong>Real run</strong>: the real runs, read back through <strong>The Graph</strong>. A transaction that is not recorded shows up as “proof missing”, never as invented data.</li>
+        <li><strong>Your wallet</strong>: do it yourself on Sepolia, capped at 1&nbsp;USDC of test money that comes back.</li>
+        <li><strong>Prove</strong>: the Foundry test that locks the invariant of the displayed scenario.</li>
       </ul>
       <div class="galerie-shots">
         <figure class="shot">
@@ -326,179 +461,53 @@
         </figure>
         <figure class="shot">
           <img src="/blog/assets/omni-escrow/03-preuve-falsifiee.jpg" width="1800" height="1125" loading="lazy" alt="Scenario E6: a forged signature is rejected, then the real proof releases the funds" />
-          <figcaption><span class="pastille is-erreur">E6</span> The forgery is rejected, then the payment goes through.</figcaption>
+          <figcaption><span class="pastille is-erreur">E6</span> The fraud is rejected, then the payment goes through.</figcaption>
         </figure>
         <figure class="shot">
           <img src="/blog/assets/omni-escrow/04-reactive-en-panne.jpg" width="1800" height="1125" loading="lazy" alt="Scenario E1: Reactive stays silent, the provider is paid through the fallback path" />
-          <figcaption><span class="pastille is-erreur">E1</span> Reactive down, payment goes through the fallback.</figcaption>
+          <figcaption><span class="pastille is-erreur">E1</span> Reactive is down, the payment goes through the fallback.</figcaption>
         </figure>
       </div>
-
-      <h2 id="cockpit">The cockpit and the 3D page</h2>
       <p>
-        Contracts are invisible: lines on a blockchain. The cockpit makes them visible: a graph of the contracts
-        where a pulse of light runs along each edge when the matching event arrives. It shows, it never decides; the
-        rules stay in the contracts. Four modes, four levels of proof:
-      </p>
-      <ul>
-        <li><strong>Simulate</strong>: what <em>must</em> happen, with no network and no key.</li>
-        <li><strong>Real run</strong>: what <em>did</em> happen, read back from my testnet runs through The Graph.
-          The screen only watches; it never sends a transaction.</li>
-        <li><strong>Your wallet</strong>: do it yourself on Sepolia, each transaction signed by the visitor and capped
-          at 1 test USDC, which comes back. The pool plan comes pre-filled with a short deadline on the heating stage,
-          so you can watch the clock refund it, and you can also <a href="#planifier">plan your own
-          project</a>.</li>
-        <li><strong>Prove</strong>: the Foundry test that guarantees the scenario.</li>
-      </ul>
-      <p>
-        A missing value shows as missing, never as a fake: a transaction that was not recorded reads “proof missing”.
-      </p>
-      <p>
-        A separate page replays the November 20 run in 3D: the plot, the house, the excavator and the truck, the pool
-        dug then filled, the vault with its 20 gold bars leaving towards each trade on payment, and the phones of the
-        homeowner and the trades (approval, wallet credited, refund, re-lock). It opens on the pool’s technical plan
-        and one question: “How do you build it?”. A strict Content Security Policy forbids any outside script: three.js
-        ships with the page.
-      </p>
-
-      <p class="cta-row">
-        <a class="btn btn-primary" href="#demo">Try the demo ↓</a>
-        <a class="btn btn-ghost" href="/demo/omni-escrow/pool-3d.html" target="_blank" rel="noopener">The pool in 3D ↗</a>
-      </p>
-      
-      <h2 id="sous-le-capot">Under the hood</h2>
-      <p>
-        Five Solidity contracts, tested with Foundry: a proof verifier, an escrow and its reactive contract, then
-        pay-by-the-second (<code>StreamEscrow</code>) and its own reactive contract. The
-        escrow is called DAOEscrow because the typical client is an organisation locking a budget; it handles a single
-        token, fixed at deployment, and one milestone per escrow. The same scenarios run in local simulation and in a
-        scripted live mode.
-      </p>
-      <p>
-        The contracts went through a security review, with a threat model, fuzzing and invariants, then a second
-        review of the resync mechanism. A cross review of the contracts, scripts and cockpit followed on November 18 and 19. Its fixes
-        (conservation of funds checked, signer distinct from the payer, bounded extensions, a minimum amount against
-        spam, a bounded warranty) are in the third version of the contracts, deployed on November 20, on which every
-        run was replayed; low findings are accepted or deferred with a written rationale. One medium finding only applies to
-        the future cross-chain version.
+        A 3D page replays the 20&nbsp;November site: the land, the house, the basin dug then filled, the vault whose
+        ingots fly to each trade, and the phones of the homeowner and the trades. As a security measure, a strict CSP
+        blocks every external script: three.js is served with the application.
       </p>
       <div class="stack">
         <section class="stack-groupe">
-          <h3>Contracts</h3>
+          <h3>Contracts and proofs</h3>
           <ul class="stack-liste">
-            <li><span class="stack-ico" style="--ico: url('/blog/assets/icones/solidity.svg')" aria-hidden="true"></span><span class="stack-nom">Solidity</span><span class="stack-role">Escrow, proof verifier, reactive contract</span></li>
-            <li><span class="stack-ico is-generique" style="--ico: url('/blog/assets/icones/module.svg')" aria-hidden="true"></span><span class="stack-nom">Foundry</span><span class="stack-role">Tests for the three contracts</span></li>
-            <li><span class="stack-ico" style="--ico: url('/blog/assets/icones/ethereum.svg')" aria-hidden="true"></span><span class="stack-nom">Ethereum · Sepolia</span><span class="stack-role">Testnet where the escrow and the proofs live</span></li>
-            <li><span class="stack-ico is-generique" style="--ico: url('/blog/assets/icones/api.svg')" aria-hidden="true"></span><span class="stack-nom">Reactive Network</span><span class="stack-role">Reactive contract on Lasna, callbacks and clock</span></li>
+            <li><span class="stack-ico" style="--ico: url('/blog/assets/icones/solidity.svg')" aria-hidden="true"></span><span class="stack-nom">Solidity</span><span class="stack-role">Custody of funds, EIP-712 verification, continuous streams</span></li>
+            <li><span class="stack-ico is-generique" style="--ico: url('/blog/assets/icones/module.svg')" aria-hidden="true"></span><span class="stack-nom">Foundry</span><span class="stack-role">Fuzzing and invariant tests of the contracts</span></li>
+            <li><span class="stack-ico" style="--ico: url('/blog/assets/icones/ethereum.svg')" aria-hidden="true"></span><span class="stack-nom">Ethereum · Sepolia</span><span class="stack-role">Escrows, proofs and test funds</span></li>
+            <li><span class="stack-ico is-generique" style="--ico: url('/blog/assets/icones/api.svg')" aria-hidden="true"></span><span class="stack-nom">Reactive Network</span><span class="stack-role">Reactive contracts on Lasna, clock and callbacks</span></li>
           </ul>
         </section>
         <section class="stack-groupe">
-          <h3>Cockpit and tooling</h3>
+          <h3>Indexing, cockpit and operations</h3>
           <ul class="stack-liste">
-            <li><span class="stack-ico" style="--ico: url('/blog/assets/icones/react.svg')" aria-hidden="true"></span><span class="stack-nom">React</span><span class="stack-role">Cockpit for the eleven scenarios</span></li>
-            <li><span class="stack-ico" style="--ico: url('/blog/assets/icones/vite.svg')" aria-hidden="true"></span><span class="stack-nom">Vite</span><span class="stack-role">Cockpit build</span></li>
-            <li><span class="stack-ico is-generique" style="--ico: url('/blog/assets/icones/module.svg')" aria-hidden="true"></span><span class="stack-nom">React Flow</span><span class="stack-role">Animated contract graph</span></li>
-            <li><span class="stack-ico is-generique" style="--ico: url('/blog/assets/icones/api.svg')" aria-hidden="true"></span><span class="stack-nom">The Graph</span><span class="stack-role">Indexed event reads</span></li>
-            <li><span class="stack-ico" style="--ico: url('/blog/assets/icones/ethers.svg')" aria-hidden="true"></span><span class="stack-nom">ethers.js</span><span class="stack-role">Notifications and proof script</span></li>
-            <li><span class="stack-ico" style="--ico: url('/blog/assets/icones/nodedotjs.svg')" aria-hidden="true"></span><span class="stack-nom">Node.js</span><span class="stack-role">Measurement, replay and alert scripts</span></li>
-            <li><span class="stack-ico is-generique" style="--ico: url('/blog/assets/icones/api.svg')" aria-hidden="true"></span><span class="stack-nom">Push Protocol</span><span class="stack-role">Alert notifications, tested in simulation</span></li>
-            <li><span class="stack-ico is-generique" style="--ico: url('/blog/assets/icones/module.svg')" aria-hidden="true"></span><span class="stack-nom">three.js</span><span class="stack-role">3D page of the building site, served with the site</span></li>
+            <li><span class="stack-ico is-generique" style="--ico: url('/blog/assets/icones/api.svg')" aria-hidden="true"></span><span class="stack-nom">The Graph</span><span class="stack-role">Indexed, verifiable reading of the runs</span></li>
+            <li><span class="stack-ico" style="--ico: url('/blog/assets/icones/react.svg')" aria-hidden="true"></span><span class="stack-nom">React · Vite · React Flow</span><span class="stack-role">Cockpit and animated flow graph</span></li>
+            <li><span class="stack-ico is-generique" style="--ico: url('/blog/assets/icones/module.svg')" aria-hidden="true"></span><span class="stack-nom">three.js</span><span class="stack-role">3D replay of the site, served locally</span></li>
+            <li><span class="stack-ico" style="--ico: url('/blog/assets/icones/nodedotjs.svg')" aria-hidden="true"></span><span class="stack-nom">Node.js · ethers.js</span><span class="stack-role">Metrics, replay, alerts (tested in simulation)</span></li>
           </ul>
         </section>
       </div>
-      <p>The code, tests, deployments and security reviews are public: <a href="https://github.com/FredericAtlan/omni-escrow" target="_blank" rel="noopener noreferrer"><code>FredericAtlan/omni-escrow</code> repository on GitHub ↗</a>.</p>
+      </section>
+      <section id="preuves" data-spy="true">
+        <div class="sec-kicker">Section 07</div>
+        <h2>7. Check it yourself</h2>
 
-      <h2 id="paiement-continu">Paying by the second</h2>
       <p>
-        Milestones fit clear deliverables: “the liner is laid” can be checked. Some jobs have an uncertain duration,
-        such as excavation (rock, water) or landscaping; those are paid by the day. A second contract,
-        <code>StreamEscrow</code>, pays a trade by the second, like a taxi meter that runs while the work goes on. It
-        sits alongside the escrow, which is left untouched.
-      </p>
-      <p>
-        The client locks the whole cap, a deposit goes out at once, then the meter runs. With no check-in from the
-        trade within the agreed window (24&nbsp;h, say), the meter stops, even if Reactive never comes: the money is
-        protected by the formula itself, not by the reactive contract. A retention is released at the end of the
-        warranty, and every unit is accounted for, to the wei: paid to the trade, plus returned to the client, plus
-        held, equals what was locked.
-      </p>
-      <p>
-        The contract is deployed on Sepolia and watched by its own reactive contract on Lasna. The two limits found
-        before deployment are settled: reaching the cap by time alone no longer counts as acceptance (the trade only
-        gets <em>tacit acceptance</em> seven days later), and the retention is computed pro rata on what was earned,
-        then paid to the trade at the end of the warranty. The check-in window cannot go below 60&nbsp;s, and the
-        warranty is capped at two years.
-      </p>
-      <p>
-        The pool’s second scenario, “I buy the kit and hire the trades”, was played on testnet on November 20: eight
-        stages, with excavation and landscaping paid by the second and the six others on proof (escrows 46 to 51). The
-        landscaper <a href="https://sepolia.etherscan.io/tx/0x00fbd11ea01e1ed5b20cb8250d44d8656366e801a535e6e43b7c1a5dff22cdef">starts</a>, checks in once and then goes quiet: Reactive pauses the stream, the homeowner
-        stops it (0.066 paid, 0.034 returned), and a new landscaper finishes for the remaining 0.034. The cockpit and
-        the 3D page replay this real run.
-      </p>
-
-      <h2 id="planifier">Shipped on December 2: plan your own project</h2>
-      <p>
-        “Plan your own”, in the cockpit, builds your own plan (steps, amounts, trades, deadlines) and locks every step
-        with your wallet: one confirmation when the wallet can batch calls, otherwise one per call. By default you
-        approve each finished step yourself.
-      </p>
-      <p>
-        To keep the test simple, one wallet plays both the homeowner and the trade. But the contract refuses an
-        approval from the wallet that pays: a key created in your browser tab signs the approval and your wallet sends
-        it (keep the tab open until you approve: a reload erases that key). Optionally, a trusted third party, an
-        architect or a site manager, approves from their own wallet. The tracking page says, one step at a time, what
-        to do now, which account to connect, and what runs on its own meanwhile.
-      </p>
-      <p>
-        Played on testnet on December 2 from the cockpit: escrow no.&nbsp;90 approved from the tab and paid by Reactive,
-        no.&nbsp;89 approved by a third party and paid by Reactive, nos.&nbsp;86 to 88 never approved and refunded by the clock
-        at their deadline. Projects stay in the browser for 30 days and can be downloaded as JSON for an audit.
+        The code, the Foundry tests, the deployments and the security reviews are public:
+        <a href="https://github.com/FredericAtlan/omni-escrow" target="_blank" rel="noopener noreferrer"><code>FredericAtlan/omni-escrow</code> repository ↗</a>.
+        The cockpit itself lists every contract and every wallet, with a link to the explorer.
       </p>
       <figure class="shot">
-        <img src="/blog/assets/omni-escrow/06-plan-your-own.jpg" width="1800" height="760" loading="lazy" alt="Plan your own: project name, the three wallets (who pays, who is paid, who approves) and the steps with amount, deadline and the trade’s address" />
-        <figcaption>“Plan your own”: the three wallets, then the steps, each with its amount, its deadline and the trade’s address.</figcaption>
+        <img src="/blog/assets/omni-escrow/12-audit.jpg" width="1800" height="1125" loading="lazy" alt="“Audit the real run” window of the cockpit: the contracts and the six wallets of the pool site, each with its full address and an Etherscan or Reactscan link" />
+        <figcaption>“Audit the real run”: everything is public and can be checked on the explorers without trusting us.</figcaption>
       </figure>
-
-      <h2 id="plan-signe">Shipped on December 3: the signed plan</h2>
-      <p>
-        Paying a trade up front is a risk, and waiting for them without paying anything is another. The signed plan
-        covers both: the homeowner locks the whole budget, and the two sides first agree on capped late penalties. Three
-        different wallets sign the same plan (EIP-712, a message, not a transaction) before any money is locked: the
-        homeowner pays, the trade receives, a third party approves each step.
-      </p>
-      <p>
-        Each step becomes one main escrow plus a few small parts, each with its own deadline. The later a step is
-        approved, the less the trade receives: a late part goes back to the homeowner through Reactive’s clock, and at
-        most half of a step can ever be lost. The plan prices the risk, it does not remove it.
-      </p>
-      <p>
-        Played on the testnet on December 3, in two cases. A slight delay (the bathroom, escrows #91 to #96): five parts
-        paid, one late part refunded. A very late job (the kitchen, escrows #97 to #99): the main escrow paid, both late
-        parts refunded. Nobody pressed pay. In the cockpit, “Plan your own” opens a five-stage page (plan, wallets,
-        sign, lock, follow), and the <a href="https://fredericatlan.github.io/omni-escrow/" target="_blank" rel="noopener noreferrer">live
-        cockpit</a> includes this scenario.
-      </p>
-      <figure class="video-embed">
-        <div class="video-embed__stage">
-          <iframe
-            src="https://www.youtube-nocookie.com/embed/dVxXch6JdhY"
-            title="Omni-Escrow — the signed plan (YouTube video)"
-            loading="lazy"
-            allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
-            referrerpolicy="strict-origin-when-cross-origin"
-            allowfullscreen
-          ></iframe>
-        </div>
-        <figcaption>The add-on video (1:12), recorded after the main demo: <a href="https://youtu.be/dVxXch6JdhY" target="_blank" rel="noopener noreferrer">open the video ↗</a>.</figcaption>
-      </figure>
-      <p>
-        Honest limit: the three signatures are checked by the cockpit page, not yet by the contract, which does not
-        verify them. That is the next step.
-      </p>
-
-      <h2 id="preuves">Check it yourself: contracts and transactions</h2>
-      <p>Everything can be checked on public explorers. The contracts of the final version, deployed on November 20:</p>
+      <h3>v3 contracts, deployed on 20&nbsp;November 2026</h3>
       <div class="table-defile"><table class="preuves">
         <thead><tr><th>Contract</th><th>Network</th><th>Address</th></tr></thead>
         <tbody>
@@ -509,49 +518,55 @@
           <tr><td>StreamReactiveRelay</td><td>Reactive Lasna</td><td><a href="https://lasna.reactscan.net/address/0xd470363297223dad59b5bc8e96a5b0ac76b9af22"><code>0xd470…af22</code></a></td></tr>
         </tbody>
       </table></div>
-      <p>And the first two loops, from the starting event to the callback: the payment of escrow no.&nbsp;54, then the refund of escrow no.&nbsp;55:</p>
+      <p>Every version deployed since the start of the project is listed in <a href="https://github.com/FredericAtlan/omni-escrow/blob/main/docs/CONTRACTS.md" target="_blank" rel="noopener noreferrer"><code>docs/CONTRACTS.md</code> ↗</a>.</p>
+      <h3>Reference transactions (loops #54 and #55)</h3>
       <div class="table-defile"><table class="preuves">
         <thead><tr><th>Step</th><th>Network</th><th>Transaction</th></tr></thead>
         <tbody>
-          <tr><td>no.&nbsp;54 · Lock (<code>FundsLocked</code>)</td><td>Sepolia</td><td><a href="https://sepolia.etherscan.io/tx/0x2cd9fb4ebc5424b042f22ef58994bf903dd1121d6b914ea4b4c366a1e22a5f9f"><code>0x2cd9…5f9f</code></a></td></tr>
-          <tr><td>no.&nbsp;54 · Proof verified (<code>MilestoneVerified</code>)</td><td>Sepolia</td><td><a href="https://sepolia.etherscan.io/tx/0x88f0898809970b37ba721588eeba9a84910b31e6706e44e7d74fba5583f5e11c"><code>0x88f0…e11c</code></a></td></tr>
-          <tr><td>no.&nbsp;54 · Reactive contract reaction</td><td>Lasna</td><td><a href="https://lasna.reactscan.net/tx/0xa4121258784f5e1a731bea8abb93bba8a40e4b702a259e3a13054f738e320680"><code>0xa412…0680</code></a></td></tr>
-          <tr><td>no.&nbsp;54 · Payment (<code>FundsReleased</code>)</td><td>Sepolia</td><td><a href="https://sepolia.etherscan.io/tx/0x270ee895764f43fe02a6e39b4c166c3ee9024610943f8f2ce95ad09fb8eb76ea"><code>0x270e…76ea</code></a></td></tr>
-          <tr><td>no.&nbsp;55 · Lock (<code>FundsLocked</code>)</td><td>Sepolia</td><td><a href="https://sepolia.etherscan.io/tx/0xecb6e243a4f303c60fbc4038f0c39e412308e612b0309f8f6245dca94223448a"><code>0xecb6…448a</code></a></td></tr>
-          <tr><td>no.&nbsp;55 · Clock tick, refund requested</td><td>Lasna</td><td><a href="https://lasna.reactscan.net/tx/0xc9d95b50390cc21c98aa21bef72792bffe10f4d5e89c72d4d562857b5c4ce886"><code>0xc9d9…e886</code></a></td></tr>
-          <tr><td>no.&nbsp;55 · Refund (<code>FundsRefunded</code>)</td><td>Sepolia</td><td><a href="https://sepolia.etherscan.io/tx/0xa6fffb37ffe2f7f5461620958cde39f80197cce0b5433644582e99dfdd017cc7"><code>0xa6ff…7cc7</code></a></td></tr>
+          <tr><td>#54 · Lock (<code>FundsLocked</code>)</td><td>Sepolia</td><td><a href="https://sepolia.etherscan.io/tx/0x2cd9fb4ebc5424b042f22ef58994bf903dd1121d6b914ea4b4c366a1e22a5f9f"><code>0x2cd9…5f9f</code></a></td></tr>
+          <tr><td>#54 · Proof verified (<code>MilestoneVerified</code>)</td><td>Sepolia</td><td><a href="https://sepolia.etherscan.io/tx/0x88f0898809970b37ba721588eeba9a84910b31e6706e44e7d74fba5583f5e11c"><code>0x88f0…e11c</code></a></td></tr>
+          <tr><td>#54 · Reaction of the reactive contract</td><td>Lasna</td><td><a href="https://lasna.reactscan.net/tx/0xa4121258784f5e1a731bea8abb93bba8a40e4b702a259e3a13054f738e320680"><code>0xa412…0680</code></a></td></tr>
+          <tr><td>#54 · Payment (<code>FundsReleased</code>)</td><td>Sepolia</td><td><a href="https://sepolia.etherscan.io/tx/0x270ee895764f43fe02a6e39b4c166c3ee9024610943f8f2ce95ad09fb8eb76ea"><code>0x270e…76ea</code></a></td></tr>
+          <tr><td>#55 · Lock (<code>FundsLocked</code>)</td><td>Sepolia</td><td><a href="https://sepolia.etherscan.io/tx/0xecb6e243a4f303c60fbc4038f0c39e412308e612b0309f8f6245dca94223448a"><code>0xecb6…448a</code></a></td></tr>
+          <tr><td>#55 · Clock round, refund requested</td><td>Lasna</td><td><a href="https://lasna.reactscan.net/tx/0xc9d95b50390cc21c98aa21bef72792bffe10f4d5e89c72d4d562857b5c4ce886"><code>0xc9d9…e886</code></a></td></tr>
+          <tr><td>#55 · Refund (<code>FundsRefunded</code>)</td><td>Sepolia</td><td><a href="https://sepolia.etherscan.io/tx/0xa6fffb37ffe2f7f5461620958cde39f80197cce0b5433644582e99dfdd017cc7"><code>0xa6ff…7cc7</code></a></td></tr>
         </tbody>
       </table></div>
-      <p>
-        Examples of clock-triggered refunds and rejected forgeries are listed in the repository, with their
-        transactions.
-      </p>
+      <p>More refunds by the clock and rejected fraud attempts are referenced, with their transactions, in the repository.</p>
+      </section>
+      <section id="limites" data-spy="true">
+        <div class="sec-kicker">Section 08</div>
+        <h2>8. Current limits and conditions for going to production</h2>
 
-      <h2 id="limites">Limits and next steps</h2>
       <p>
-        Everything runs on testnets. An escrow carries a single milestone and a single token; a project in several
-        steps is therefore a plan of several escrows locked together. The signer remains a point of trust: if they
-        approve a bad delivery, the contract pays, and disputes are not handled yet. Without a reactive callback,
-        payment depends on the fallback withdrawal, which needs an action from the provider after the delay, and the
-        reactive contract must stay funded for the clock to keep ticking.
+        Omni-Escrow validates the architecture on test networks. Five locks remain to be lifted before any mainnet
+        production, in this order of priority:
       </p>
+      <ol class="limites-liste">
+        <li><strong>Verify the signed plan on-chain.</strong> The plan’s three EIP-712 signatures are today verified by the cockpit, not yet by the contract. Moving this verification into the contract is the immediate technical priority.</li>
+        <li><strong>Govern the approver.</strong> The contract proves who signed, not the quality of the delivery: if the approver signs off a faulty job, the funds go out. On significant amounts, you need a dispute window with simple arbitration, and the ability to replace the approver during the lock.</li>
+        <li><strong>Several milestones and tokens per escrow.</strong> <code>DAOEscrow</code> handles a single token, fixed at deployment, and a single milestone: a complex project is therefore a plan of linked escrows. Multi-milestone support will cut the deployment cost and the orchestration complexity.</li>
+        <li><strong>Fund the relay.</strong> The Lasna contracts must stay funded with gas to run the clock and the callbacks. A shortfall never blocks the funds, thanks to the fallback withdrawal, but it brings back a manual action by the provider.</li>
+        <li><strong>Decouple the chains.</strong> Validation and funds both live on Sepolia today. The next iteration will separate the approval chain from the settlement chain.</li>
+      </ol>
       <p>
-        Next comes cross-chain, with the approval on one chain and the funds on another. Then several milestones per
-        escrow, replacing the signer while funds are locked, and a dispute window with simple arbitration. In the long
-        run, Omni-Escrow aims to be the last step of automated delivery workflows: deliver, validate, get paid.
+        In the long run, Omni-Escrow aims to be the last step of automated delivery chains: deliver, validate, get
+        paid, whether the approver is a site manager or an AI agent.
       </p>
-    </article>
+      </section>
 
+      <section id="demo" data-spy="true">
+        <div class="sec-kicker">Section 09</div>
+        <h2>9. Try the demo</h2>
 
-    <section class="section demo-fin prose" id="demo" aria-labelledby="demo-titre">
-      <h2 id="demo-titre">Try the demo</h2>
       <p class="demo-avertissement">
-        <strong>Testnet.</strong> The cockpit opens with no wallet: “Simulate” runs offline, “Real run” reads back my
-        runs on Sepolia and Lasna. The “Your wallet” mode needs a Sepolia wallet and test USDC; it works best in a tab
-        of its own.
+        <strong>Test network.</strong> The cockpit opens without a wallet: “Simulate” runs offline, “Real run” reads
+        back my runs on Sepolia and Lasna. “Your wallet” mode needs a Sepolia wallet and test USDC; it works better in
+        a tab of its own.
       </p>
       <p>
-        To start: “Watch the pool project” replays the pool run, then “See it in 3D” opens the 3D page. “Plan your own” builds and locks your own project.
+        To start: “Watch in 3D” on the <em>Pay per task</em> card replays the pool, “Check the proofs” opens the audit
+        of the real run, and “Plan your own” builds a signed plan.
       </p>
       <figure class="demo-embed" id="demo-live">
         <div class="demo-embed__bar">
@@ -570,29 +585,59 @@
             allow="clipboard-write; fullscreen"
           ></iframe>
         </div>
-        <figcaption>The Omni-Escrow cockpit, as submitted to the hackathon.</figcaption>
+        <figcaption>The Omni-Escrow cockpit, English interface, like the hackathon submission.</figcaption>
       </figure>
       <p class="cta-row">
         <a class="btn btn-primary" href="/demo/omni-escrow/" target="_blank" rel="noopener">Open the demo ↗</a>
         <a class="btn btn-ghost" href="/demo/omni-escrow/#/scenario/P1/real-run" target="_blank" rel="noopener">Replay the pool ↗</a>
-        <a class="btn btn-ghost" href="/demo/omni-escrow/pool-3d.html" target="_blank" rel="noopener">The pool in 3D ↗</a>
+        <a class="btn btn-ghost" href="/demo/omni-escrow/pool-3d.html?scenario=P1&amp;view=3d" target="_blank" rel="noopener">The pool in 3D ↗</a>
       </p>
-    </section>
-    
-    <section class="section demo-fin prose" id="resultat" aria-labelledby="resultat-titre">
-      <h2 id="resultat-titre">Outcome</h2>
-      <p>Submitted to the Reactive Omni Buildathon (DoraHacks), which closed on December 5, 2026. The jury’s decision will be added here once announced.</p>
-      <p class="cta-row">
+      </section>
+      
+      <section class="spot-card footer-context">
+        <strong>Context and result</strong>
+        <p>Project designed, built, reviewed and submitted in under a month for the Reactive Omni Buildathon (DoraHacks,
+        “Set It and Forget It” track), closed on 5&nbsp;December 2026. The jury’s decision will be added here as soon as
+        it is announced.</p>
+        <div class="actions">
         <a class="btn btn-primary" href="https://github.com/FredericAtlan/omni-escrow" target="_blank" rel="noopener noreferrer">Source code ↗</a>
-        <a class="btn btn-ghost" href="https://youtu.be/zZdmzXBV6yY" target="_blank" rel="noopener noreferrer">Demo video ↗</a>
-        <a class="btn btn-ghost" href="https://youtu.be/dVxXch6JdhY" target="_blank" rel="noopener noreferrer">Signed plan video ↗</a>
-        <a class="btn btn-ghost" href="#architecture">See the architecture again ↑</a>
-      </p>
-    </section>
-  </main>
+        <a class="btn" href="https://youtu.be/zZdmzXBV6yY" target="_blank" rel="noopener noreferrer">Demo video ↗</a>
+        <a class="btn" href="https://youtu.be/dVxXch6JdhY" target="_blank" rel="noopener noreferrer">Signed-plan video ↗</a>
+        <a class="btn" href="#archi-omni">Back to the architecture ↑</a>
+      </div>
+      </section>
+    </main>
 
-  <footer class="site-footer">
-    <p>© <span id="y"></span> Frédéric Atlan · <a href="/en/">Home</a></p>
+    <aside class="toc-sidebar" aria-label="Contents">
+      <div class="toc-title">Contents</div>
+      <ul class="toc-list" id="tocList">
+        <li><a href="#probleme" class="active"><span class="toc-num">01</span> The problem</a></li>
+        <li><a href="#architecture"><span class="toc-num">02</span> Custody of funds and execution</a></li>
+        <li><a href="#primitives"><span class="toc-num">03</span> Three ways to pay</a></li>
+        <li><a href="#terrain"><span class="toc-num">04</span> Field validation: the pool</a></li>
+        <li><a href="#mesures"><span class="toc-num">05</span> Measures and validated scope</a></li>
+        <li><a href="#securite"><span class="toc-num">06</span> Security, tests and observability</a></li>
+        <li><a href="#preuves"><span class="toc-num">07</span> Check it yourself</a></li>
+        <li><a href="#limites"><span class="toc-num">08</span> Limits and path to production</a></li>
+
+        <li><a href="#demo"><span class="toc-num">09</span> Try the demo</a></li>
+              </ul>
+      <div class="spot-card sidebar-box">
+        <strong>Quick links</strong>
+        <a href="https://github.com/FredericAtlan/omni-escrow" target="_blank" rel="noopener noreferrer"><span>GitHub repository</span><span>↗</span></a>
+        <a href="/en/"><span>Back to the lab</span><span>←</span></a>
+      </div>
+    </aside>
+  </div>
+
+
+  <footer class="gx-footer gx-footer--page">
+    <div>© <span id="y"></span> Frédéric Atlan</div>
+    <div class="gx-footer-links">
+      <a href="/en/">Home</a>
+      <a href="https://github.com/FredericAtlan" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://www.linkedin.com/in/frederic-atlan-97200/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </div>
   </footer>
   <div class="lightbox" id="lightbox" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="Image preview">
     <div class="lightbox__inner">
@@ -684,6 +729,8 @@
       });
     })();
   </script>
-  <script src="/blog/assets/omni-escrow/archi.js" defer></script>
+  <script src="/blog/assets/omni-escrow/archi.js?v=b9d36781" defer></script>
+  <script src="/assets/gemini.js?v=3c559493" defer></script>
+  <script src="/assets/article-gemini.js?v=12282583" defer></script>
 </body>
 </html>

@@ -1,10 +1,10 @@
 /* Mise en page commune des articles (revue croisée) */
 /* Manifeste : règle d’or et flux idée → code */
-.manifeste-regle { margin: 1.25rem 0; padding: 0.9rem 1.2rem; border-left: 3px solid var(--accent); background: rgba(69, 169, 156, 0.08); border-radius: 0 12px 12px 0; }
+.manifeste-regle { margin: 1.25rem 0; padding: 0.9rem 1.2rem; border-left: 3px solid var(--accent); background: rgba(56, 189, 248, 0.08); border-radius: 0 12px 12px 0; }
 .manifeste-regle p { margin: 0; font-size: 1.15rem; color: var(--paper); text-align: left !important; }
 /* En bref */
 .en-bref { max-width: var(--prose-max, 760px); margin: 0 auto 2rem; padding: 1rem 1.25rem; border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 12px; background: rgba(19, 26, 46, 0.7); }
-.en-bref-titre { margin: 0 0 0.4rem; font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+.en-bref-titre { margin: 0 0 0.4rem; font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
 .en-bref ul { margin: 0; padding-left: 1.1rem; }
 .en-bref li { margin: 0.3rem 0; text-align: left !important; }
 /* Règles dures */
@@ -15,9 +15,9 @@
 /* Trois rôles */
 .roles-trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; margin: 1.25rem 0 1.5rem; }
 .role { padding: 0.8rem 0.9rem; border: 1px solid var(--line); border-radius: 12px; background: #131a2e; }
-.role.is-systeme { border-color: rgba(69, 169, 156, 0.7); }
+.role.is-systeme { border-color: rgba(56, 189, 248, 0.7); }
 .role p { margin: 0 !important; text-align: left !important; }
-.role-qui { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
+.role-qui { font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
 .role-quoi { margin-top: 0.3rem !important; color: var(--paper); font-weight: 600; }
 .role-val { margin-top: 0.2rem !important; color: var(--muted); font-size: 0.9rem; }
 @media (max-width: 720px) { .roles-trio { grid-template-columns: 1fr; } }
@@ -140,7 +140,7 @@ table.epics th, table.epics td { padding: 0.55rem 0.6rem; border-bottom: 1px sol
 table.epics th[scope="row"], table.epics thead th:first-child { text-align: left; font-weight: 500; }
 table.epics thead th { color: var(--muted); font-weight: 500; font-size: 0.85rem; }
 table.epics td { font-variant-numeric: tabular-nums; white-space: nowrap; }
-table.epics tr.is-mis-en-avant { background: rgba(69, 169, 156, 0.1); }
+table.epics tr.is-mis-en-avant { background: rgba(56, 189, 248, 0.1); }
 table.epics tr.is-mis-en-avant th, table.epics tr.is-mis-en-avant td:last-child { color: var(--paper); font-weight: 600; }
 .epic-etat { display: inline-block; margin-left: 0.4rem; padding: 0.05rem 0.45rem; border: 1px solid var(--line); border-radius: 999px; font-size: 0.72rem; font-weight: 400; color: var(--muted); white-space: nowrap; }
 @media (max-width: 520px) { table.epics { font-size: 0.85rem; } table.epics th, table.epics td { padding: 0.45rem 0.35rem; } .epic-etat { display: block; margin: 0.2rem 0 0; width: max-content; } }
