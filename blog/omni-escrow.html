@@ -94,6 +94,7 @@
 
         <a class="btn btn-ghost" href="/demo/omni-escrow/" target="_blank" rel="noopener">Ouvrir la démo ↗</a>
                 <a class="btn btn-ghost" href="#video">La vidéo (2:56)</a>
+        <a class="btn btn-ghost" href="#plan-signe">Le plan signé (1:12)</a>
         <a class="btn btn-ghost" href="#preuves">Les preuves on-chain</a>
       </p>
     </header>
@@ -106,6 +107,7 @@
         <li><strong>Le terrain</strong>&nbsp;: des réseaux de test, pour le Reactive Omni Buildathon&nbsp;; contrats et transactions sont consultables sur les explorateurs publics.</li>
         <li><strong>Les preuves</strong>&nbsp;: trois boucles jouées sur la version finale des contrats, sans que personne n’appuie sur «&nbsp;payer&nbsp;»&nbsp;: <a href="#trois-boucles">approbation → paiement, échéance → remboursement, silence → pause</a>.</li>
         <li><strong>Livré le 2 décembre</strong>&nbsp;: <a href="#planifier">chacun planifie son propre chantier</a> et le verrouille avec son portefeuille.</li>
+        <li><strong>Livré le 3 décembre</strong>&nbsp;: <a href="#plan-signe">le plan signé</a>, trois portefeuilles et des pénalités de retard, avec une seconde vidéo.</li>
 
         <li><strong>L’essayer</strong>&nbsp;: le cockpit et la piscine en 3D tournent <a href="#demo">en fin d’article</a>, ou <a href="/demo/omni-escrow/" target="_blank" rel="noopener">dans un onglet à part</a>.</li>
               </ul>
@@ -124,6 +126,7 @@
           <li><a href="#sous-le-capot">Sous le capot</a></li>
           <li><a href="#paiement-continu">Payer à la seconde</a></li>
           <li><a href="#planifier">Planifier son propre chantier</a></li>
+          <li><a href="#plan-signe">Le plan signé</a></li>
           <li><a href="#preuves">Vérifier par soi-même</a></li>
           <li><a href="#limites">Limites et suite</a></li>
 
@@ -457,6 +460,45 @@
         <figcaption>«&nbsp;Plan your own&nbsp;»&nbsp;: les trois portefeuilles, puis les étapes, chacune avec son montant, son échéance et l’adresse de l’artisan.</figcaption>
       </figure>
 
+      <h2 id="plan-signe">Livré le 3&nbsp;décembre&nbsp;: le plan signé</h2>
+      <p>
+        Payer un artisan d’avance est un risque, et l’attendre sans rien payer en est un autre. Le plan signé tient les
+        deux&nbsp;: le propriétaire verrouille tout le budget, et l’on s’accorde d’abord sur des pénalités de retard
+        plafonnées. Trois portefeuilles différents signent le même plan (EIP-712, un message et non une transaction)
+        avant que l’argent soit verrouillé&nbsp;: le propriétaire paie, l’artisan reçoit, un tiers approuve chaque étape.
+      </p>
+      <p>
+        Chaque étape devient un escrow principal plus quelques petites tranches, chacune avec sa propre échéance. Plus une
+        étape est approuvée tard, moins l’artisan reçoit&nbsp;: une tranche en retard revient au propriétaire par
+        l’horloge de Reactive, et l’on ne peut jamais perdre plus de la moitié d’une étape. Le plan chiffre le risque, il
+        ne le supprime pas.
+      </p>
+      <p>
+        Joué sur le réseau de test le 3&nbsp;décembre, deux cas. Un léger retard (la salle de bains, escrows n°&nbsp;91 à
+        96)&nbsp;: cinq parties payées, une tranche en retard remboursée. Un très gros retard (la cuisine, escrows n°&nbsp;97
+        à 99)&nbsp;: l’escrow principal payé, les deux tranches en retard remboursées. Personne n’a appuyé sur «&nbsp;payer&nbsp;».
+        Dans le cockpit, le bouton «&nbsp;Plan your own&nbsp;» ouvre une page en cinq étapes (plan, portefeuilles, signature,
+        verrouillage, suivi), et le <a href="https://fredericatlan.github.io/omni-escrow/" target="_blank" rel="noopener noreferrer">cockpit
+        en ligne</a> contient ce scénario.
+      </p>
+      <figure class="video-embed">
+        <div class="video-embed__stage">
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/dVxXch6JdhY"
+            title="Omni-Escrow — le plan signé (vidéo YouTube)"
+            loading="lazy"
+            allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+          ></iframe>
+        </div>
+        <figcaption>La vidéo complémentaire (1&nbsp;min&nbsp;12), tournée après la démo principale&nbsp;: <a href="https://youtu.be/dVxXch6JdhY" target="_blank" rel="noopener noreferrer">ouvrir la vidéo ↗</a>.</figcaption>
+      </figure>
+      <p>
+        Limite assumée&nbsp;: les trois signatures sont vérifiées par la page du cockpit, pas encore par le contrat, qui
+        ne les contrôle pas. C’est la prochaine étape.
+      </p>
+
       <h2 id="preuves">Vérifier par soi-même&nbsp;: contrats et transactions</h2>
       <p>Tout est consultable sur les explorateurs publics. Voici les contrats de la version finale, déployés le 20&nbsp;novembre&nbsp;:</p>
       <div class="table-defile"><table class="preuves">
@@ -547,6 +589,7 @@
       <p class="cta-row">
         <a class="btn btn-primary" href="https://github.com/FredericAtlan/omni-escrow" target="_blank" rel="noopener noreferrer">Code source ↗</a>
         <a class="btn btn-ghost" href="https://youtu.be/zZdmzXBV6yY" target="_blank" rel="noopener noreferrer">Vidéo de démonstration ↗</a>
+        <a class="btn btn-ghost" href="https://youtu.be/dVxXch6JdhY" target="_blank" rel="noopener noreferrer">Vidéo du plan signé ↗</a>
         <a class="btn btn-ghost" href="#architecture">Revoir l’architecture ↑</a>
       </p>
     </section>

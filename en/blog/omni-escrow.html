@@ -94,6 +94,7 @@
 
         <a class="btn btn-ghost" href="/demo/omni-escrow/" target="_blank" rel="noopener">Open the demo ↗</a>
                 <a class="btn btn-ghost" href="#video">The video (2:56)</a>
+        <a class="btn btn-ghost" href="#plan-signe">The signed plan (1:12)</a>
         <a class="btn btn-ghost" href="#preuves">On-chain evidence</a>
       </p>
     </header>
@@ -106,6 +107,7 @@
         <li><strong>The setting</strong>: testnets, for the Reactive Omni Buildathon; contracts and transactions can be checked on public explorers.</li>
         <li><strong>The evidence</strong>: three loops played on the final version of the contracts, with nobody pressing “pay”: <a href="#trois-boucles">approval → payment, deadline → refund, silence → pause</a>.</li>
         <li><strong>Shipped on December 2</strong>: <a href="#planifier">anyone can plan their own project</a> and lock it with their wallet.</li>
+        <li><strong>Shipped on December 3</strong>: <a href="#plan-signe">the signed plan</a>, three wallets and late penalties, with a second video.</li>
 
         <li><strong>Try it</strong>: the cockpit and the 3D pool run <a href="#demo">at the end of the article</a>, or <a href="/demo/omni-escrow/" target="_blank" rel="noopener">in a tab of their own</a>.</li>
               </ul>
@@ -124,6 +126,7 @@
           <li><a href="#sous-le-capot">Under the hood</a></li>
           <li><a href="#paiement-continu">Paying by the second</a></li>
           <li><a href="#planifier">Plan your own project</a></li>
+          <li><a href="#plan-signe">The signed plan</a></li>
           <li><a href="#preuves">Check it yourself</a></li>
           <li><a href="#limites">Limits and next steps</a></li>
 
@@ -458,6 +461,43 @@
         <figcaption>“Plan your own”: the three wallets, then the steps, each with its amount, its deadline and the trade’s address.</figcaption>
       </figure>
 
+      <h2 id="plan-signe">Shipped on December 3: the signed plan</h2>
+      <p>
+        Paying a trade up front is a risk, and waiting for them without paying anything is another. The signed plan
+        covers both: the homeowner locks the whole budget, and the two sides first agree on capped late penalties. Three
+        different wallets sign the same plan (EIP-712, a message, not a transaction) before any money is locked: the
+        homeowner pays, the trade receives, a third party approves each step.
+      </p>
+      <p>
+        Each step becomes one main escrow plus a few small parts, each with its own deadline. The later a step is
+        approved, the less the trade receives: a late part goes back to the homeowner through Reactive’s clock, and at
+        most half of a step can ever be lost. The plan prices the risk, it does not remove it.
+      </p>
+      <p>
+        Played on the testnet on December 3, in two cases. A slight delay (the bathroom, escrows #91 to #96): five parts
+        paid, one late part refunded. A very late job (the kitchen, escrows #97 to #99): the main escrow paid, both late
+        parts refunded. Nobody pressed pay. In the cockpit, “Plan your own” opens a five-stage page (plan, wallets,
+        sign, lock, follow), and the <a href="https://fredericatlan.github.io/omni-escrow/" target="_blank" rel="noopener noreferrer">live
+        cockpit</a> includes this scenario.
+      </p>
+      <figure class="video-embed">
+        <div class="video-embed__stage">
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/dVxXch6JdhY"
+            title="Omni-Escrow — the signed plan (YouTube video)"
+            loading="lazy"
+            allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+          ></iframe>
+        </div>
+        <figcaption>The add-on video (1:12), recorded after the main demo: <a href="https://youtu.be/dVxXch6JdhY" target="_blank" rel="noopener noreferrer">open the video ↗</a>.</figcaption>
+      </figure>
+      <p>
+        Honest limit: the three signatures are checked by the cockpit page, not yet by the contract, which does not
+        verify them. That is the next step.
+      </p>
+
       <h2 id="preuves">Check it yourself: contracts and transactions</h2>
       <p>Everything can be checked on public explorers. The contracts of the final version, deployed on November 20:</p>
       <div class="table-defile"><table class="preuves">
@@ -546,6 +586,7 @@
       <p class="cta-row">
         <a class="btn btn-primary" href="https://github.com/FredericAtlan/omni-escrow" target="_blank" rel="noopener noreferrer">Source code ↗</a>
         <a class="btn btn-ghost" href="https://youtu.be/zZdmzXBV6yY" target="_blank" rel="noopener noreferrer">Demo video ↗</a>
+        <a class="btn btn-ghost" href="https://youtu.be/dVxXch6JdhY" target="_blank" rel="noopener noreferrer">Signed plan video ↗</a>
         <a class="btn btn-ghost" href="#architecture">See the architecture again ↑</a>
       </p>
     </section>
