@@ -324,8 +324,9 @@
   function suivre(e) {
     if (!e.ch || scene.scrollWidth <= scene.clientWidth + 4) return;
     var p = chemins[e.ch], L = p.getTotalLength();
-    var a = p.getPointAtLength(0), b = p.getPointAtLength(L);
-    var px = ((a.x + b.x) / 2) / 1000 * svg.getBoundingClientRect().width;
+    // On centre sur l'arrivée : c'est là que se passe la suite de l'étape.
+    var b = p.getPointAtLength(L);
+    var px = (b.x / 1000) * svg.getBoundingClientRect().width;
     var gauche = Math.max(0, px - scene.clientWidth / 2);
     if (scene.scrollTo) scene.scrollTo({ left: gauche, behavior: reduit ? "auto" : "smooth" }); else scene.scrollLeft = gauche;
   }
