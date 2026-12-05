@@ -1234,9 +1234,6 @@ ol.edu li {
 .nav-lang a[aria-current="true"] { border-color: var(--line); color: var(--paper); }
 .nav-lang a:hover { color: var(--accent); }
 
-/* ---------- Page Parcours ---------- */
-.page-parcours > .section:first-child { padding-bottom: 0; }
-.page-parcours > .section:first-child h1 { font-family: var(--display); margin: 0.25rem 0 0; }
 
 /* ---------- Hero de l'accueil (v2) ---------- */
 .hero-v2 { max-width: 1100px; }
