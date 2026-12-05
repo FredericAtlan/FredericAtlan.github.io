@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Omni-Escrow — payer automatiquement une livraison validée | Blog Frédéric Atlan</title>
+  <meta name="description" content="Un escrow réactif : une livraison validée est payée sans intervention, sinon le budget revient à l’échéance. Reactive Omni Buildathon." />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Frédéric Atlan" />
+  <link rel="canonical" href="https://fredericatlan.github.io/blog/omni-escrow.html" />
+  <link rel="alternate" hreflang="fr" href="https://fredericatlan.github.io/blog/omni-escrow.html" />
+  <link rel="alternate" hreflang="en" href="https://fredericatlan.github.io/en/blog/omni-escrow.html" />
+  <link rel="alternate" hreflang="x-default" href="https://fredericatlan.github.io/blog/omni-escrow.html" />
+  <meta name="theme-color" content="#070b14" />
+
+  <meta property="og:site_name" content="FredericAtlan Lab" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:title" content="Omni-Escrow — payer automatiquement une livraison validée" />
+  <meta property="og:description" content="Un escrow réactif : une livraison validée est payée sans intervention, sinon le budget revient à l’échéance. Reactive Omni Buildathon." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://fredericatlan.github.io/blog/omni-escrow.html" />
+  <meta property="article:published_time" content="2026-12-03" />
+  <meta property="article:modified_time" content="2026-11-17" />
+  <meta property="article:author" content="Frédéric Atlan" />
+  <meta property="article:tag" content="projet" />
+  <meta name="keywords" content="Omni-Escrow, Reactive Network, escrow, smart contract, EIP-712, hackathon, projet" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Omni-Escrow — payer automatiquement une livraison validée" />
+  <meta name="twitter:description" content="Un escrow réactif : une livraison validée est payée sans intervention, sinon le budget revient à l’échéance. Reactive Omni Buildathon." />
+  <meta property="og:image" content="https://fredericatlan.github.io/blog/assets/omni-escrow/01-accueil.jpg" />
+  <meta name="twitter:image" content="https://fredericatlan.github.io/blog/assets/omni-escrow/01-accueil.jpg" />
+
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Syne:wght@500;600;700;800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css?v=20261115a" />
+
+  <link rel="stylesheet" href="/blog/assets/article.css" />
+  <link rel="stylesheet" href="./assets/omni-escrow/archi.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Omni-Escrow — payer automatiquement une livraison validée",
+    "datePublished": "2026-12-03",
+    "dateModified": "2026-12-03",
+    "author": { "@type": "Person", "name": "Frédéric Atlan", "url": "https://fredericatlan.github.io/" },
+    "publisher": { "@type": "Person", "name": "Frédéric Atlan" },
+    "mainEntityOfPage": "https://fredericatlan.github.io/blog/omni-escrow.html",
+    "description": "Un escrow réactif : une livraison validée est payée sans intervention, sinon le budget revient à l’échéance. Reactive Omni Buildathon.",
+    "keywords": ["projet", "Omni-Escrow", "Reactive Network", "escrow", "hackathon"],
+    "articleSection": "projet"
+  }
+  </script>
+</head>
+<body>
+  <div class="atmosphere" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="FredericAtlan Lab, accueil"><span class="brand-tilde">~/</span>FredericAtlan<span class="brand-dot">.</span><span class="brand-lab">lab</span><span class="brand-cursor" aria-hidden="true"></span></a>
+    <nav class="nav" aria-label="Navigation principale">
+      <span class="nav-cluster" role="group" aria-label="Profil">
+        <a class="nav-page" href="/parcours/">Parcours</a>
+        <a href="/parcours/#contact">Contact</a>
+      </span>
+      <span class="nav-sep" aria-hidden="true"></span>
+      <span class="nav-cluster nav-lang" role="group" aria-label="Langue">
+        <a href="/blog/omni-escrow.html" hreflang="fr" lang="fr" aria-current="true">FR</a>
+        <a href="/en/blog/omni-escrow.html" hreflang="en" lang="en">EN</a>
+      </span>
+    </nav>
+  </header>
+
+  <!-- BROUILLON — caché par publication.json jusqu'au 10 décembre 2026 (publier_le). -->
+  <main id="top" class="section page-projects article has-demo">
+    <header class="article-hero" style="--hero-img: url('/blog/assets/omni-escrow/01-accueil.jpg')">
+      <p class="hero-kicker"><time datetime="2026-12-03">3 décembre 2026</time> · <span class="tag">projet</span></p>
+      <h1>Omni-Escrow — payer automatiquement une livraison validée</h1>
+      <p class="section-lead">
+        Ma thèse de départ&nbsp;: des entreprises dont le travail est fait par des agents IA doivent pouvoir
+        s’échanger de l’argent sans intervention humaine, une fois la livraison faite et validée. Omni-Escrow est
+        ce maillon. Le client bloque le budget au départ&nbsp;; si la livraison est validée, le prestataire est
+        payé automatiquement, sinon l’argent revient au client à l’échéance.
+      </p>
+
+      <!-- tech: omni-escrow -->
+      <ul class="tech-icones" aria-label="Technologies"><li title="Solidity"><span class="tech-ico" style="--ico: url('/blog/assets/icones/solidity.svg')" aria-hidden="true"></span><span class="tech-nom">Solidity</span></li><li title="Foundry"><span class="tech-ico is-generique" style="--ico: url('/blog/assets/icones/module.svg')" aria-hidden="true"></span><span class="tech-nom">Foundry</span></li><li title="Ethereum · Sepolia"><span class="tech-ico" style="--ico: url('/blog/assets/icones/ethereum.svg')" aria-hidden="true"></span><span class="tech-nom">Ethereum · Sepolia</span></li><li title="Reactive Network"><span class="tech-ico is-generique" style="--ico: url('/blog/assets/icones/api.svg')" aria-hidden="true"></span><span class="tech-nom">Reactive Network</span></li><li title="React"><span class="tech-ico" style="--ico: url('/blog/assets/icones/react.svg')" aria-hidden="true"></span><span class="tech-nom">React</span></li><li title="Vite"><span class="tech-ico" style="--ico: url('/blog/assets/icones/vite.svg')" aria-hidden="true"></span><span class="tech-nom">Vite</span></li><li title="JavaScript"><span class="tech-ico" style="--ico: url('/blog/assets/icones/javascript.svg')" aria-hidden="true"></span><span class="tech-nom">JavaScript</span></li><li title="React Flow"><span class="tech-ico is-generique" style="--ico: url('/blog/assets/icones/module.svg')" aria-hidden="true"></span><span class="tech-nom">React Flow</span></li><li title="The Graph"><span class="tech-ico is-generique" style="--ico: url('/blog/assets/icones/api.svg')" aria-hidden="true"></span><span class="tech-nom">The Graph</span></li><li title="ethers.js"><span class="tech-ico" style="--ico: url('/blog/assets/icones/ethers.svg')" aria-hidden="true"></span><span class="tech-nom">ethers.js</span></li><li title="Node.js"><span class="tech-ico" style="--ico: url('/blog/assets/icones/nodedotjs.svg')" aria-hidden="true"></span><span class="tech-nom">Node.js</span></li><li title="Push Protocol"><span class="tech-ico is-generique" style="--ico: url('/blog/assets/icones/api.svg')" aria-hidden="true"></span><span class="tech-nom">Push Protocol</span></li></ul>
+      <!-- /tech -->
+      <p class="cta-row">
+        <a class="btn btn-primary" href="#architecture">Voir l’architecture animée ↓</a>
+
+        <a class="btn btn-ghost" href="/demo/omni-escrow/" target="_blank" rel="noopener">Ouvrir la démo ↗</a>
+                <a class="btn btn-ghost" href="#video">La vidéo (2:56)</a>
+        <a class="btn btn-ghost" href="#preuves">Les preuves on-chain</a>
+      </p>
+    </header>
+
+    <aside class="en-bref" aria-label="En bref">
+      <p class="en-bref-titre">En bref</p>
+      <ul>
+        <li><strong>Le principe</strong>&nbsp;: un séquestre programmable&nbsp;: le paiement part seul quand une preuve de livraison signée est vérifiée, et le budget revient au client si l’échéance passe.</li>
+        <li><strong>Le besoin</strong>&nbsp;: quand des agents livrent et valident le travail, il faut encore quelqu’un pour payer.</li>
+        <li><strong>Le terrain</strong>&nbsp;: des réseaux de test, pour le Reactive Omni Buildathon&nbsp;; contrats et transactions sont consultables sur les explorateurs publics.</li>
+        <li><strong>Les preuves</strong>&nbsp;: trois boucles jouées sur la version finale des contrats, sans que personne n’appuie sur «&nbsp;payer&nbsp;»&nbsp;: <a href="#trois-boucles">approbation → paiement, échéance → remboursement, silence → pause</a>.</li>
+        <li><strong>Livré le 2 décembre</strong>&nbsp;: <a href="#planifier">chacun planifie son propre chantier</a> et le verrouille avec son portefeuille.</li>
+
+        <li><strong>L’essayer</strong>&nbsp;: le cockpit et la piscine en 3D tournent <a href="#demo">en fin d’article</a>, ou <a href="/demo/omni-escrow/" target="_blank" rel="noopener">dans un onglet à part</a>.</li>
+              </ul>
+      <nav class="sommaire" aria-label="Sommaire">
+        <p class="en-bref-titre">Sommaire</p>
+        <ol>
+          <li><a href="#depart">Le point de départ</a></li>
+          <li><a href="#hackathon">Le hackathon</a></li>
+          <li><a href="#video">La vidéo</a></li>
+          <li><a href="#roles">Trois rôles, un séquestre</a></li>
+          <li><a href="#piscine">Un vrai chantier&nbsp;: la piscine</a></li>
+          <li><a href="#architecture">Comment l’argent circule</a></li>
+          <li><a href="#deux-chaines">Deux chaînes, une boucle</a></li>
+          <li><a href="#scenarios">Du cas nominal à la panne</a></li>
+          <li><a href="#cockpit">Le cockpit et la page 3D</a></li>
+          <li><a href="#sous-le-capot">Sous le capot</a></li>
+          <li><a href="#paiement-continu">Payer à la seconde</a></li>
+          <li><a href="#planifier">Planifier son propre chantier</a></li>
+          <li><a href="#preuves">Vérifier par soi-même</a></li>
+          <li><a href="#limites">Limites et suite</a></li>
+
+          <li><a href="#demo">Essayer la démo</a></li>
+                  </ol>
+      </nav>
+    </aside>
+
+    <article class="project-detail prose">
+      <h2 id="depart">Le point de départ&nbsp;: le paiement, dernière étape faite à la main</h2>
+      <p>
+        Chez le prestataire comme chez le client, on sait automatiser la commande, la livraison et, de plus en
+        plus, la validation. Le paiement, lui, attend toujours que quelqu’un clique. J’ai construit Omni-Escrow pour que des entreprises qui s’appuient sur des agents IA puissent régler une prestation
+        dès qu’elle est livrée et validée.
+      </p>
+      <p>
+        L’outil est un <em>escrow</em>, un séquestre&nbsp;: un tiers qui garde l’argent jusqu’à ce qu’une condition
+        soit remplie. Ici, ce tiers est un programme sur la blockchain, et la condition est une preuve de livraison
+        signée. Dans mes tests, cette preuve est signée par des scripts. Un agent IA pourrait tenir la même clé
+        et valider lui-même la livraison&nbsp;; c’est l’usage visé, pas encore un résultat.
+      </p>
+      <ul class="compteurs" aria-label="Omni-Escrow sur réseau de test">
+        <li><strong>344</strong> escrows sur réseau de test</li><li><strong>12&nbsp;s</strong> médiane preuve → paiement</li><li><strong>6/6</strong> preuves falsifiées rejetées</li><li><strong>230/237</strong> remboursements par l’horloge</li><li><strong>11</strong> scénarios rejouables</li>
+      </ul>
+      <p class="compteurs-source">Toutes campagnes confondues, sur les deux dernières versions des contrats, mesuré le 21 novembre 2026.</p>
+
+      <h3 id="trois-boucles">Trois boucles, sans personne pour appuyer sur «&nbsp;payer&nbsp;»</h3>
+      <p>Jouées le 20 novembre 2026 sur la version finale des contrats (v3), heures UTC. Après chaque verrouillage, plus personne n’a touché à un bouton.</p>
+      <ol class="trois-boucles">
+        <li><strong>Approbation → paiement</strong> (escrow n°&nbsp;54, 5&nbsp;USDC de test)&nbsp;: budget verrouillé à 22:30:48 sur Sepolia&nbsp;; approbation signée déposée à 22:31:12, Reactive réagit dans la même seconde&nbsp;; <a href="https://sepolia.etherscan.io/tx/0x270ee895764f43fe02a6e39b4c166c3ee9024610943f8f2ce95ad09fb8eb76ea">paiement</a> à 22:31:36, <strong>24&nbsp;s après l’approbation</strong>.</li>
+        <li><strong>Échéance → remboursement</strong> (escrow n°&nbsp;55, jamais approuvé)&nbsp;: budget verrouillé à 22:31:00&nbsp;; après l’échéance, une ronde de l’horloge Reactive demande le remboursement à 22:36:40&nbsp;; les 5&nbsp;USDC de test <a href="https://sepolia.etherscan.io/tx/0xa6fffb37ffe2f7f5461620958cde39f80197cce0b5433644582e99dfdd017cc7">reviennent au propriétaire</a> à 22:36:48.</li>
+        <li><strong>Silence → pause</strong> (paiement à la seconde du paysagiste, fenêtre de pointage de 60&nbsp;s sur le réseau de test)&nbsp;: flux ouvert à 22:11:12, dernier pointage à 22:12:24&nbsp;; sans nouveau pointage, Reactive <a href="https://sepolia.etherscan.io/tx/0xb1b7e58714a7024d34b2007c1344da6dd37b38bd1756ba2447a7041d2e5bb9db">met le flux en pause</a> à 22:13:48&nbsp;; le propriétaire l’arrête à 22:14:00&nbsp;: 0,066&nbsp;USDC de test payés pour le temps écoulé, 0,034 rendus.</li>
+      </ol>
+
+      <h2 id="hackathon">Un hackathon sur les contrats qui agissent seuls</h2>
+      <p>
+        Le Reactive Omni Buildathon (DoraHacks, du 5 novembre au 5 décembre 2026) tourne autour de Reactive
+        Network. Sur ce réseau, des <em>contrats réactifs</em>, des programmes déployés sur la blockchain,
+        surveillent des événements sur d’autres chaînes et agissent d’eux-mêmes quand ils se produisent. La surveillance et l’horloge vivent ainsi sur la chaîne, sans serveur à maintenir en marche. Dotation&nbsp;: 5&nbsp;500&nbsp;$ en REACT, répartis sur trois pistes.
+      </p>
+      <p>
+        La thèse collait à la piste «&nbsp;Set It and Forget It&nbsp;», qui demande un outil qu’on laisse tourner seul et qui sert un but personnel clair. Quatre critères, notés à poids égal&nbsp;: l’exécution (les transactions
+        réactives doivent apparaître on-chain), l’intégration, l’utilité et la qualité de réalisation. Tout tourne
+        sur des réseaux de test&nbsp;: Ethereum Sepolia pour l’escrow, Lasna pour le contrat réactif.
+      </p>
+
+      <h2 id="video">La démo en vidéo (2&nbsp;min&nbsp;56)</h2>
+      <p>
+        La vidéo de la soumission&nbsp;: on verrouille le budget une fois, et Reactive paie chaque corps de métier.
+        Elle est en anglais, comme le cockpit.
+      </p>
+      <figure class="video-embed">
+        <div class="video-embed__stage">
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/zZdmzXBV6yY"
+            title="Omni-Escrow — lock the budget once, Reactive pays each trade (vidéo YouTube)"
+            loading="lazy"
+            allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+          ></iframe>
+        </div>
+        <figcaption>«&nbsp;Omni-Escrow — lock the budget once, Reactive pays each trade&nbsp;», sur YouTube&nbsp;: <a href="https://youtu.be/zZdmzXBV6yY" target="_blank" rel="noopener noreferrer">ouvrir la vidéo ↗</a>.</figcaption>
+      </figure>
+
+      <h2 id="roles">Trois rôles, un séquestre</h2>
+      <div class="roles-trio" role="list">
+        <div class="role" role="listitem"><p class="role-qui">Client</p><p class="role-quoi">verrouille le budget</p><p class="role-val">fixe l’échéance et désigne le signataire</p></div>
+        <div class="role" role="listitem"><p class="role-qui">Signataire</p><p class="role-quoi">valide la livraison</p><p class="role-val">une personne ou un agent qui détient la clé désignée</p></div>
+        <div class="role is-systeme" role="listitem"><p class="role-qui">Contrat réactif</p><p class="role-quoi">déclenche paiement ou remboursement</p><p class="role-val">sur preuve, ou à l’échéance</p></div>
+      </div>
+      <div class="regles-dures">
+        <p class="regles-titre">Ce que le contrat garantit</p>
+        <ul>
+          <li><strong>Seul le client</strong> désigne le signataire de son escrow.</li>
+          <li><strong>Une preuve signée par une autre clé</strong>, ou arrivée après l’échéance, est rejetée&nbsp;: les fonds ne bougent pas.</li>
+          <li><strong>Un escrow payé</strong> ne peut plus être remboursé, et un escrow remboursé ne peut plus être payé.</li>
+          <li><strong>Si le rappel réactif n’arrive pas</strong>, un retrait de secours s’ouvre après un délai, sans risque de double paiement.</li>
+        </ul>
+      </div>
+
+      <h2 id="piscine">Un vrai chantier&nbsp;: la piscine du 20 novembre</h2>
+      <p>
+        Pour rendre tout cela concret, j’ai fait construire une piscine sur le réseau de test. Plusieurs corps de
+        métier se succèdent, et deux craintes se font face&nbsp;: le propriétaire a peur de payer d’avance un artisan
+        qui ne finira pas, l’artisan a peur de travailler sans être payé. La réponse d’Omni-Escrow&nbsp;: un escrow par
+        étape du chantier, chacun avec sa clé de validation et son échéance. Budget total&nbsp;: 1&nbsp;USDC de test&nbsp;;
+        seules les proportions comptent.
+      </p>
+      <div class="table-defile"><table class="preuves">
+        <thead><tr><th>Escrow</th><th>Étape</th><th>Montant</th><th>Artisan</th><th>Issue</th><th>Transactions</th></tr></thead>
+        <tbody>
+          <tr><td>#40</td><td>Acompte</td><td>0,30</td><td>Pisciniste</td><td>payé</td><td><a href="https://sepolia.etherscan.io/tx/0xf6084d075a9e6921e06f10293b4988d3bf0869253fbe107486cc7f63ae6c0a8b">blocage</a> · <a href="https://sepolia.etherscan.io/tx/0x888faad2acae56ac6410a28de963becfae5d6d9a9138fdeb66d29490800b0607">preuve</a> · <a href="https://lasna.reactscan.net/tx/0x88a0fb8ff06603d4a75eae041d2ec06b527a730b5f0fdd475cfd717598608fac">Reactive</a></td></tr>
+          <tr><td>#41</td><td>Terrassement</td><td>0,20</td><td>Terrassier</td><td>payé</td><td><a href="https://sepolia.etherscan.io/tx/0xe7fa01b769ca1daaba6cd9a6f82ac74a3affbc48ac4876f43f85dbb270121e32">blocage</a> · <a href="https://sepolia.etherscan.io/tx/0x61711fff4e96ead14795992ae34e7fe3ffc3b379e521c2d63fefaa21f84ab21c">preuve</a> · <a href="https://lasna.reactscan.net/tx/0xe27e9ab3325a3e906c3dbfe8476587782859f612b00ab89f3678d0e114fe59e6">Reactive</a></td></tr>
+          <tr><td>#42</td><td>Coque et liner</td><td>0,25</td><td>Pisciniste</td><td>payé</td><td><a href="https://sepolia.etherscan.io/tx/0x5cc70d9a1ebbb7b319927cc6d804934018085eaff9a6c16de7de519b19449233">blocage</a> · <a href="https://sepolia.etherscan.io/tx/0xc5587c8a0ec7ff4caa544e9a229c86f33a2a3785263e54afa876647937a11466">preuve</a> · <a href="https://lasna.reactscan.net/tx/0xa73acf9cfa7ce0faa1fcd280ecff4acb5aea505fa4eb1f8aa3db3d0f9237cbe8">Reactive</a></td></tr>
+          <tr class="is-retour"><td>#43</td><td>Filtration, pompe et chauffage</td><td>0,15</td><td>Chauffagiste</td><td>remboursé par le CRON</td><td><a href="https://sepolia.etherscan.io/tx/0x48fcb39190ae4b1fc6dbcad20e9b76e375846a5a847b5c970f4fc277951934dd">blocage</a> · <a href="https://lasna.reactscan.net/tx/0xab99b26e24c498e32eeb29477c22a7da1e7c7aa4d2e90eb6c45d8842e5c3f78c">Reactive</a></td></tr>
+          <tr><td>#45</td><td>Filtration, pompe et chauffage</td><td>0,15</td><td>Nouveau chauffagiste</td><td>payé (remplace #43)</td><td><a href="https://sepolia.etherscan.io/tx/0x25f968513025594a3051b76574fb9a281b47a58665da86b3d3b1f43541d46f5d">blocage</a> · <a href="https://sepolia.etherscan.io/tx/0xf84e93105b2b6b8f4a9d12f716b12e1bef66fac8ad9c4833349f28c75c02f390">preuve</a> · <a href="https://lasna.reactscan.net/tx/0x796cdafc0fdc080a43880b1ab59e402557e24060c851f6bd0402c8ccecbc61fd">Reactive</a></td></tr>
+          <tr><td>#44</td><td>Remise des clés</td><td>0,10</td><td>Pisciniste</td><td>payé</td><td><a href="https://sepolia.etherscan.io/tx/0x6f0ee9c250587002ff3251b16d9ee4590e74d676990da0df997353d95ec907ed">blocage</a> · <a href="https://sepolia.etherscan.io/tx/0xabb77f476686e968622299f2b6844b270e7274fbb825b58ec187207dd3a10add">preuve</a> · <a href="https://lasna.reactscan.net/tx/0xdb4e551eb213ee2454776dccff65528f33ab4853c8cbce51611ab9b75a759bce">Reactive</a></td></tr>
+        </tbody>
+      </table></div>
+      <p>
+        La ligne #43 résume le produit. Le premier chauffagiste n’a rien livré à temps&nbsp;; personne n’a appuyé sur
+        un bouton&nbsp;: l’horloge de Reactive a rendu les 0,15 toute seule. Le propriétaire a rebloqué la même somme
+        pour un nouveau chauffagiste (#45), payé sur preuve. Bilan&nbsp;: 1,15 bloqué au total, 1,00 payé aux artisans,
+        0,15 rendu. Le propriétaire a payé exactement le prix d’une piscine finie, et l’artisan défaillant n’a rien
+        touché. #45 vient avant #44 dans le récit parce que les numéros suivent l’ordre de création, et le récit
+        l’ordre du chantier.
+      </p>
+      <p>
+        Chaque rôle a son propre portefeuille de test&nbsp;: le propriétaire verrouille, un signataire distinct
+        approuve chaque étape, chaque artisan reçoit sur sa propre adresse. Les approbations ne viennent donc jamais de
+        celui qui paie, et la version finale des contrats l’impose. Le même chantier avait d’abord été joué le
+        16&nbsp;novembre sur la version précédente (escrows 180 à 185)&nbsp;; il a été rejoué ici après la revue de sécurité.
+      </p>
+
+      <h2 id="architecture">Comment l’argent circule</h2>
+      <ol>
+        <li>Le client verrouille le budget dans le contrat d’escrow, fixe une échéance et désigne le signataire.</li>
+        <li>À la livraison, le signataire produit une preuve signée selon EIP-712, un format standard qui montre en
+          clair ce qu’on signe. Le contrat la vérifie on-chain.</li>
+        <li>Sur Reactive Network, le contrat réactif voit l’événement de preuve sur Ethereum et rappelle l’escrow, qui
+          paie le prestataire.</li>
+        <li>Le même contrat reçoit aussi un signal d’horloge périodique, un CRON. Si l’échéance passe sans preuve, il
+          déclenche le remboursement du client.</li>
+      </ol>
+      <figure class="etats" aria-label="États d’un escrow">
+        <div class="etats-ligne"><span class="etats-chemin">Chemin réactif</span><span class="etat">LOCKED</span><span class="etat-fleche">→</span><span class="etat is-ok">RELEASED</span></div>
+        <div class="etats-ligne"><span class="etats-chemin">Secours</span><span class="etat">LOCKED</span><span class="etat-fleche">→</span><span class="etat is-option">VERIFIED</span><span class="etat-fleche">→</span><span class="etat is-ok">RELEASED</span></div>
+        <div class="etats-ligne"><span class="etats-chemin">Échéance</span><span class="etat">LOCKED</span><span class="etat-fleche">→</span><span class="etat is-retour">REFUNDED</span></div>
+        <figcaption>Les états d’un escrow. Le rappel réactif fait en général passer l’escrow directement de LOCKED à RELEASED&nbsp;; VERIFIED apparaît quand la preuve a été enregistrée dans l’escrow avant le rappel, notamment pour le secours. Aucun retour en arrière. <code>MilestoneVerified</code>, plus bas dans les transactions, est l’événement du vérificateur de preuves, pas un état de l’escrow.</figcaption>
+      </figure>
+      <p>Choisissez un cas d’usage&nbsp;: la planche rejoue le trajet des messages entre les contrats, et l’état de l’escrow évolue en direct.</p>
+    </article>
+
+    <section class="archi" id="archi-omni" aria-label="Architecture animée par cas d’usage">
+      <div class="archi-barre">
+        <div class="archi-onglets" role="tablist" aria-label="Cas d’usage"></div>
+        <div class="archi-commandes">
+          <button type="button" class="btn btn-ghost archi-lecture" aria-pressed="false">Pause</button>
+          <button type="button" class="btn btn-ghost archi-rejouer">Rejouer</button>
+        </div>
+      </div>
+      <p class="archi-legende" id="archi-legende" aria-live="polite"></p>
+      <div class="archi-scene"></div>
+      <ol class="archi-etapes"></ol>
+    </section>
+
+    <article class="project-detail prose">
+      <h2 id="deux-chaines">Deux chaînes, une boucle</h2>
+      <p>
+        Ethereum Sepolia garde l’argent&nbsp;: l’escrow (<code>DAOEscrow</code>) et le vérificateur de preuves
+        (<code>ProofVerifier</code>). Reactive Lasna fait la surveillance&nbsp;: le contrat réactif
+        (<code>EscrowReactiveRelay</code>) ne détient jamais d’argent, il envoie des ordres. Il ne parle pas
+        directement à l’escrow&nbsp;: il dépose une demande de rappel, et le <em>Callback Proxy</em>, contrat officiel de
+        Reactive sur Sepolia, exécute l’appel. L’escrow n’accepte paiements et remboursements que de ce proxy, et
+        seulement s’ils viennent de <em>mon</em> contrat réactif&nbsp;: c’est le réseau qui inscrit son adresse dans le
+        premier argument, et personne ne peut la falsifier.
+      </p>
+      <p>
+        L’horloge passe tous les 100 blocs Lasna, soit environ 1&nbsp;min&nbsp;47&nbsp;s. À chaque ronde, le contrat réactif
+        examine jusqu’à 50 escrows ouverts et ordonne le remboursement de ceux qui ont expiré sans preuve. Une ronde
+        est facturée même quand il n’y a rien à faire&nbsp;: il ne s’abonne donc à l’horloge que tant qu’un escrow est
+        ouvert, et un projet au repos ne coûte rien.
+      </p>
+      <p>
+        Les deux chaînes n’ont pas exactement la même horloge, et un ordre peut arriver en retard ou deux fois.
+        L’escrow ne croit donc jamais le contrat réactif sur parole&nbsp;: à chaque ordre, il revérifie l’état,
+        l’échéance et la preuve. Un ordre de trop est ignoré (<code>CallbackSkipped</code>) sans faire échouer la
+        transaction&nbsp;; un remboursement arrivé avant l’échéance, selon l’horloge de Sepolia, est retenté à la ronde
+        suivante.
+      </p>
+
+      <h2 id="scenarios">Quatre des onze scénarios, du cas nominal à la panne</h2>
+      <p>
+        Le cockpit rejoue onze scénarios, cinq scénarios nominaux et six cas limites. On peut les simuler hors ligne,
+        rejouer mes passages sur le réseau de test, ou les lancer avec son propre portefeuille.
+      </p>
+      <figure class="shot">
+        <img src="./assets/omni-escrow/01-accueil.jpg" width="1800" height="1125" loading="lazy" alt="Accueil du cockpit Omni-Escrow : la piscine payée à la tâche ou en continu, les preuves à vérifier soi-même et « Plan your own »" />
+        <figcaption>Le cockpit&nbsp;: la piscine payée à la tâche ou en continu, trois clics vers une vraie transaction, et «&nbsp;Plan your own&nbsp;».</figcaption>
+      </figure>
+      <ul>
+        <li><strong>Cas nominal</strong>&nbsp;: la livraison est validée et le paiement part seul. Sur 101&nbsp;paiements réactifs mesurés, le paiement est arrivé 12&nbsp;s après la preuve en médiane, et en 24&nbsp;s au plus dans 90&nbsp;% des cas, sur réseau de test.</li>
+        <li><strong>Quelqu’un triche</strong>&nbsp;: une preuve signée par une autre clé ou arrivée après l’échéance
+          est rejetée. Sur le réseau de test, 6&nbsp;tentatives falsifiées sur 6 ont été rejetées.</li>
+        <li><strong>Personne ne livre</strong>&nbsp;: à l’échéance, l’horloge déclenche le remboursement. Sur 237
+          remboursements, 230 sont partis du CRON, environ 2&nbsp;min&nbsp;30&nbsp;s après l’échéance en médiane.</li>
+        <li><strong>Le réseau réactif tombe</strong>&nbsp;: n’importe qui peut enregistrer la preuve signée dans l’escrow, qui passe en VERIFIED&nbsp;; le prestataire retire les fonds après un délai (300&nbsp;s sur le réseau de test). Si le rappel arrive
+          ensuite, il est ignoré&nbsp;: aucun paiement ne part deux fois.</li>
+      </ul>
+      <div class="galerie-shots">
+        <figure class="shot">
+          <img src="./assets/omni-escrow/02-paiement-sur-preuve.jpg" width="1800" height="1125" loading="lazy" alt="Scénario S1 : la preuve est vérifiée et les fonds sont libérés au prestataire" />
+          <figcaption><span class="pastille">S1</span> Paiement sur preuve.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="./assets/omni-escrow/05-remboursement-echeance.jpg" width="1800" height="1125" loading="lazy" alt="Scénario S2 : sans preuve à l’échéance, le CRON déclenche le remboursement" />
+          <figcaption><span class="pastille">S2</span> Remboursement automatique à l’échéance.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="./assets/omni-escrow/03-preuve-falsifiee.jpg" width="1800" height="1125" loading="lazy" alt="Scénario E6 : une signature falsifiée est rejetée, puis la vraie preuve libère les fonds" />
+          <figcaption><span class="pastille is-erreur">E6</span> La fraude est rejetée, puis le paiement passe.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="./assets/omni-escrow/04-reactive-en-panne.jpg" width="1800" height="1125" loading="lazy" alt="Scénario E1 : Reactive reste muet, le prestataire est payé par le chemin de secours" />
+          <figcaption><span class="pastille is-erreur">E1</span> Reactive en panne, le paiement passe par le secours.</figcaption>
+        </figure>
+      </div>
+
+      <h2 id="cockpit">Le cockpit et la page 3D</h2>
+      <p>
+        Les contrats sont invisibles&nbsp;: des lignes sur une blockchain. Le cockpit les rend visibles&nbsp;: un graphe
+        des contrats où une impulsion lumineuse parcourt chaque arête quand l’événement correspondant arrive. Il
+        montre, il ne décide jamais&nbsp;; les règles restent dans les contrats. Quatre modes, quatre niveaux de
+        preuve&nbsp;:
+      </p>
+      <ul>
+        <li><strong>Simuler</strong>&nbsp;: ce qui <em>doit</em> se passer, sans réseau ni clé.</li>
+        <li><strong>Real run</strong>&nbsp;: ce qui <em>s’est</em> passé, relu depuis mes passages sur le réseau de test
+          via The Graph. L’écran regarde, il n’envoie jamais de transaction.</li>
+        <li><strong>Votre portefeuille</strong>&nbsp;: le faire soi-même sur Sepolia, chaque transaction signée par le
+          visiteur, plafonnée à 1&nbsp;USDC de test qui revient. Le plan de la piscine est pré-rempli avec une échéance
+          courte sur le chauffage, pour voir l’horloge le rembourser, et l’on peut aussi <a href="#planifier">planifier
+          son propre chantier</a>.</li>
+        <li><strong>Prouver</strong>&nbsp;: le test Foundry qui garantit le scénario.</li>
+      </ul>
+      <p>
+        Une valeur manquante s’affiche comme telle, jamais comme un faux&nbsp;: une transaction non enregistrée apparaît
+        «&nbsp;preuve manquante&nbsp;».
+      </p>
+      <p>
+        Une page à part rejoue le chantier du 20 novembre en 3D&nbsp;: le terrain, la maison, la pelleteuse et le camion,
+        le bassin creusé puis rempli, le coffre et ses 20&nbsp;lingots qui partent vers chaque artisan au paiement, et les
+        téléphones du propriétaire et des artisans (validation, portefeuille crédité, remboursement, re-blocage). Elle
+        s’ouvre sur le plan technique de la piscine et une question&nbsp;: «&nbsp;Comment la construire&nbsp;?&nbsp;». Une
+        politique de sécurité stricte interdit tout script extérieur&nbsp;: three.js est servi avec la page.
+      </p>
+
+      <p class="cta-row">
+        <a class="btn btn-primary" href="#demo">Essayer la démo ↓</a>
+        <a class="btn btn-ghost" href="/demo/omni-escrow/pool-3d.html" target="_blank" rel="noopener">La piscine en 3D ↗</a>
+      </p>
+      
+      <h2 id="sous-le-capot">Sous le capot</h2>
+      <p>
+        Cinq contrats Solidity, testés avec Foundry&nbsp;: un vérificateur de preuves, un escrow et son contrat
+        réactif, puis le paiement à la seconde (<code>StreamEscrow</code>) et son propre contrat réactif. L’escrow s’appelle DAOEscrow parce que le client type est une organisation qui verrouille un
+        budget&nbsp;; il gère un seul jeton, fixé au déploiement, et un jalon par escrow. Les mêmes scénarios tournent
+        en simulation locale et en mode réel scripté.
+      </p>
+      <p>
+        Les contrats ont fait l’objet d’une revue de sécurité, avec modèle de menace, fuzzing et invariants, puis d’une seconde revue sur la resynchronisation. Une revue croisée des contrats, des scripts et du cockpit a suivi les 18 et 19&nbsp;novembre. Ses corrections (conservation des fonds vérifiée, signataire distinct du payeur, prolongations bornées, montant minimum contre le spam, garantie bornée) sont dans la troisième version des contrats, déployée le 20&nbsp;novembre, sur laquelle tous les passages ont été rejoués&nbsp;; les remarques mineures sont acceptées ou reportées avec une justification écrite. Une remarque moyenne ne concerne que la future version cross-chain.
+      </p>
+      <div class="stack">
+        <section class="stack-groupe">
+          <h3>Contrats</h3>
+          <ul class="stack-liste">
+            <li><span class="stack-ico" style="--ico: url('/blog/assets/icones/solidity.svg')" aria-hidden="true"></span><span class="stack-nom">Solidity</span><span class="stack-role">Escrow, vérificateur de preuves, contrat réactif</span></li>
+            <li><span class="stack-ico is-generique" style="--ico: url('/blog/assets/icones/module.svg')" aria-hidden="true"></span><span class="stack-nom">Foundry</span><span class="stack-role">Tests des trois contrats</span></li>
+            <li><span class="stack-ico" style="--ico: url('/blog/assets/icones/ethereum.svg')" aria-hidden="true"></span><span class="stack-nom">Ethereum · Sepolia</span><span class="stack-role">Réseau de test où vivent l’escrow et les preuves</span></li>
+            <li><span class="stack-ico is-generique" style="--ico: url('/blog/assets/icones/api.svg')" aria-hidden="true"></span><span class="stack-nom">Reactive Network</span><span class="stack-role">Contrat réactif sur Lasna, rappels et horloge</span></li>
+          </ul>
+        </section>
+        <section class="stack-groupe">
+          <h3>Cockpit et outils</h3>
+          <ul class="stack-liste">
+            <li><span class="stack-ico" style="--ico: url('/blog/assets/icones/react.svg')" aria-hidden="true"></span><span class="stack-nom">React</span><span class="stack-role">Cockpit des onze scénarios</span></li>
+            <li><span class="stack-ico" style="--ico: url('/blog/assets/icones/vite.svg')" aria-hidden="true"></span><span class="stack-nom">Vite</span><span class="stack-role">Construction du cockpit</span></li>
+            <li><span class="stack-ico is-generique" style="--ico: url('/blog/assets/icones/module.svg')" aria-hidden="true"></span><span class="stack-nom">React Flow</span><span class="stack-role">Graphe animé des contrats</span></li>
+            <li><span class="stack-ico is-generique" style="--ico: url('/blog/assets/icones/api.svg')" aria-hidden="true"></span><span class="stack-nom">The Graph</span><span class="stack-role">Lecture indexée des événements</span></li>
+            <li><span class="stack-ico" style="--ico: url('/blog/assets/icones/ethers.svg')" aria-hidden="true"></span><span class="stack-nom">ethers.js</span><span class="stack-role">Notifications et script de preuve</span></li>
+            <li><span class="stack-ico" style="--ico: url('/blog/assets/icones/nodedotjs.svg')" aria-hidden="true"></span><span class="stack-nom">Node.js</span><span class="stack-role">Scripts de mesure, de rejeu et d’alerte</span></li>
+            <li><span class="stack-ico is-generique" style="--ico: url('/blog/assets/icones/api.svg')" aria-hidden="true"></span><span class="stack-nom">Push Protocol</span><span class="stack-role">Notifications d’alerte, testées en simulation</span></li>
+            <li><span class="stack-ico is-generique" style="--ico: url('/blog/assets/icones/module.svg')" aria-hidden="true"></span><span class="stack-nom">three.js</span><span class="stack-role">Page 3D du chantier, servie avec le site</span></li>
+          </ul>
+        </section>
+      </div>
+      <p>Le code, les tests, les déploiements et les revues de sécurité sont publics&nbsp;: <a href="https://github.com/FredericAtlan/omni-escrow" target="_blank" rel="noopener noreferrer">dépôt <code>FredericAtlan/omni-escrow</code> sur GitHub ↗</a>.</p>
+
+      <h2 id="paiement-continu">Payer à la seconde</h2>
+      <p>
+        Les jalons conviennent aux livrables nets&nbsp;: «&nbsp;le liner est posé&nbsp;» se vérifie. D’autres travaux ont une
+        durée incertaine, comme le terrassement (rocher, eau) ou le paysagisme&nbsp;; on les paie à la journée. Un second
+        contrat, <code>StreamEscrow</code>, paie l’artisan à la seconde, comme un taximètre qui tourne tant que le
+        chantier avance. Il vit à côté de l’escrow, qui reste intact.
+      </p>
+      <p>
+        Le client bloque tout le plafond, un acompte part tout de suite, puis le compteur tourne. Sans pointage de
+        l’artisan dans la fenêtre prévue (24&nbsp;h par exemple), le compteur s’arrête, même si Reactive ne vient
+        jamais&nbsp;: c’est la formule qui protège l’argent, pas le contrat réactif. Une retenue de garantie est libérée
+        en fin de garantie, et la somme est conservée au wei près&nbsp;: payé à l’artisan, plus rendu au client, plus
+        retenu, égale le montant bloqué.
+      </p>
+      <p>
+        Le contrat est déployé sur Sepolia et surveillé par son propre contrat réactif sur Lasna. Les deux limites
+        relevées avant le déploiement sont réglées&nbsp;: atteindre le plafond par le seul temps ne vaut plus réception
+        (l’artisan obtient une <em>réception tacite</em> seulement sept jours plus tard), et la retenue est calculée au
+        prorata de ce qui a été gagné, puis versée à l’artisan en fin de garantie. La fenêtre de pointage ne peut pas
+        descendre sous 60&nbsp;s, et la garantie est bornée à deux ans.
+      </p>
+      <p>
+        Le second scénario de la piscine, «&nbsp;j’achète le kit et j’engage les artisans&nbsp;», a été joué sur le réseau
+        de test le 20&nbsp;novembre&nbsp;: huit étapes, dont le terrassement et le paysagisme payés à la seconde, les six autres
+        sur preuve (escrows 46 à 51). Le paysagiste <a href="https://sepolia.etherscan.io/tx/0x00fbd11ea01e1ed5b20cb8250d44d8656366e801a535e6e43b7c1a5dff22cdef">commence</a>, pointe une fois puis se tait&nbsp;: Reactive met
+        son flux en pause, le propriétaire l’arrête (0,066 payés, 0,034 rendus), et un nouveau paysagiste termine pour
+        les 0,034 restants. Le cockpit et la page 3D rejouent ce passage réel.
+      </p>
+
+      <h2 id="planifier">Livré le 2 décembre&nbsp;: planifier son propre chantier</h2>
+      <p>
+        «&nbsp;Plan your own&nbsp;», dans le cockpit, construit son propre plan (étapes, montants, artisans, échéances) et
+        verrouille toutes les étapes avec son portefeuille&nbsp;: une seule confirmation si le portefeuille sait grouper
+        les appels, sinon une par appel. Par défaut, on approuve soi-même chaque étape terminée.
+      </p>
+      <p>
+        Pour garder le test simple, un seul portefeuille joue le propriétaire et l’artisan. Or le contrat refuse une
+        approbation venant de celui qui paie&nbsp;: une clé créée dans l’onglet du navigateur signe l’approbation, et le
+        portefeuille l’envoie (l’onglet doit rester ouvert jusqu’à l’approbation&nbsp;: un rechargement efface cette
+        clé). En option, un tiers de confiance, un architecte ou un maître d’œuvre, approuve depuis son propre
+        portefeuille. La page de suivi dit, étape par étape, quoi faire maintenant, quel compte connecter, et ce qui
+        tourne seul pendant ce temps.
+      </p>
+      <p>
+        Joué sur le réseau de test le 2&nbsp;décembre depuis le cockpit&nbsp;: l’escrow n°&nbsp;90 approuvé depuis l’onglet et
+        payé par Reactive, le n°&nbsp;89 approuvé par un tiers et payé par Reactive, les n°&nbsp;86 à 88 jamais approuvés et
+        remboursés par l’horloge à leur échéance. Les projets restent dans le navigateur pendant 30&nbsp;jours et se
+        téléchargent en JSON pour un audit.
+      </p>
+      <figure class="shot">
+        <img src="./assets/omni-escrow/06-plan-your-own.jpg" width="1800" height="760" loading="lazy" alt="Plan your own : nom du projet, les trois portefeuilles (qui paie, qui est payé, qui approuve) et les étapes avec montant, échéance et adresse de l’artisan" />
+        <figcaption>«&nbsp;Plan your own&nbsp;»&nbsp;: les trois portefeuilles, puis les étapes, chacune avec son montant, son échéance et l’adresse de l’artisan.</figcaption>
+      </figure>
+
+      <h2 id="preuves">Vérifier par soi-même&nbsp;: contrats et transactions</h2>
+      <p>Tout est consultable sur les explorateurs publics. Voici les contrats de la version finale, déployés le 20&nbsp;novembre&nbsp;:</p>
+      <div class="table-defile"><table class="preuves">
+        <thead><tr><th>Contrat</th><th>Réseau</th><th>Adresse</th></tr></thead>
+        <tbody>
+          <tr><td>ProofVerifier</td><td>Ethereum Sepolia</td><td><a href="https://sepolia.etherscan.io/address/0x6F3ABfa7ca696b09ab6437B7e43C2Ea816fC64a5"><code>0x6F3A…64a5</code></a></td></tr>
+          <tr><td>DAOEscrow</td><td>Ethereum Sepolia</td><td><a href="https://sepolia.etherscan.io/address/0x4625d07fD20c4325D80E54A8d38E4De93915c6De"><code>0x4625…c6De</code></a></td></tr>
+          <tr><td>EscrowReactiveRelay</td><td>Reactive Lasna</td><td><a href="https://lasna.reactscan.net/address/0xb4B2Fe9dDd0232284FACcb1FA17Fe38D233dC0e9"><code>0xb4B2…C0e9</code></a></td></tr>
+          <tr><td>StreamEscrow</td><td>Ethereum Sepolia</td><td><a href="https://sepolia.etherscan.io/address/0x953a298a36a97bd11068de8514e033ef3872750d"><code>0x953a…750d</code></a></td></tr>
+          <tr><td>StreamReactiveRelay</td><td>Reactive Lasna</td><td><a href="https://lasna.reactscan.net/address/0xd470363297223dad59b5bc8e96a5b0ac76b9af22"><code>0xd470…af22</code></a></td></tr>
+        </tbody>
+      </table></div>
+      <p>Et les deux premières boucles, de l’événement de départ jusqu’au rappel&nbsp;: le paiement de l’escrow n°&nbsp;54, puis le remboursement de l’escrow n°&nbsp;55&nbsp;:</p>
+      <div class="table-defile"><table class="preuves">
+        <thead><tr><th>Étape</th><th>Réseau</th><th>Transaction</th></tr></thead>
+        <tbody>
+          <tr><td>n°&nbsp;54 · Verrouillage (<code>FundsLocked</code>)</td><td>Sepolia</td><td><a href="https://sepolia.etherscan.io/tx/0x2cd9fb4ebc5424b042f22ef58994bf903dd1121d6b914ea4b4c366a1e22a5f9f"><code>0x2cd9…5f9f</code></a></td></tr>
+          <tr><td>n°&nbsp;54 · Preuve vérifiée (<code>MilestoneVerified</code>)</td><td>Sepolia</td><td><a href="https://sepolia.etherscan.io/tx/0x88f0898809970b37ba721588eeba9a84910b31e6706e44e7d74fba5583f5e11c"><code>0x88f0…e11c</code></a></td></tr>
+          <tr><td>n°&nbsp;54 · Réaction du contrat réactif</td><td>Lasna</td><td><a href="https://lasna.reactscan.net/tx/0xa4121258784f5e1a731bea8abb93bba8a40e4b702a259e3a13054f738e320680"><code>0xa412…0680</code></a></td></tr>
+          <tr><td>n°&nbsp;54 · Paiement (<code>FundsReleased</code>)</td><td>Sepolia</td><td><a href="https://sepolia.etherscan.io/tx/0x270ee895764f43fe02a6e39b4c166c3ee9024610943f8f2ce95ad09fb8eb76ea"><code>0x270e…76ea</code></a></td></tr>
+          <tr><td>n°&nbsp;55 · Verrouillage (<code>FundsLocked</code>)</td><td>Sepolia</td><td><a href="https://sepolia.etherscan.io/tx/0xecb6e243a4f303c60fbc4038f0c39e412308e612b0309f8f6245dca94223448a"><code>0xecb6…448a</code></a></td></tr>
+          <tr><td>n°&nbsp;55 · Ronde de l’horloge, remboursement demandé</td><td>Lasna</td><td><a href="https://lasna.reactscan.net/tx/0xc9d95b50390cc21c98aa21bef72792bffe10f4d5e89c72d4d562857b5c4ce886"><code>0xc9d9…e886</code></a></td></tr>
+          <tr><td>n°&nbsp;55 · Remboursement (<code>FundsRefunded</code>)</td><td>Sepolia</td><td><a href="https://sepolia.etherscan.io/tx/0xa6fffb37ffe2f7f5461620958cde39f80197cce0b5433644582e99dfdd017cc7"><code>0xa6ff…7cc7</code></a></td></tr>
+        </tbody>
+      </table></div>
+      <p>
+        Des exemples de remboursements par l’horloge et de fraudes rejetées sont listés dans le dépôt, avec leurs
+        transactions.
+      </p>
+
+      <h2 id="limites">Limites et suite</h2>
+      <p>
+        Tout tourne sur des réseaux de test. Un escrow porte un seul jalon et un seul jeton&nbsp;; un chantier en plusieurs
+        étapes est donc un plan de plusieurs escrows verrouillés ensemble. Le signataire reste un point de
+        confiance&nbsp;: s’il approuve une mauvaise livraison, le contrat paie, et les contestations ne sont pas encore
+        prises en charge. Sans rappel réactif, le paiement dépend du retrait de secours, qui demande une action du
+        prestataire après le délai, et le contrat réactif doit rester alimenté pour que l’horloge tourne.
+      </p>
+      <p>
+        La suite commence par le cross-chain, avec l’approbation sur une chaîne et les fonds sur une autre. Viendront
+        ensuite plusieurs jalons par escrow, le remplacement du signataire pendant le verrouillage, et une fenêtre de
+        contestation avec un arbitrage simple. À terme, Omni-Escrow veut être la dernière étape des chaînes de
+        livraison automatisées&nbsp;: livrer, valider, être payé.
+      </p>
+    </article>
+
+
+    <section class="section demo-fin prose" id="demo" aria-labelledby="demo-titre">
+      <h2 id="demo-titre">Essayer la démo</h2>
+      <p class="demo-avertissement">
+        <strong>Réseau de test.</strong> Le cockpit s’ouvre sans portefeuille&nbsp;: «&nbsp;Simuler&nbsp;» tourne hors
+        ligne, «&nbsp;Real run&nbsp;» relit mes passages sur Sepolia et Lasna. Le mode «&nbsp;Votre portefeuille&nbsp;»
+        demande un portefeuille Sepolia et de l’USDC de test&nbsp;; il s’utilise mieux dans un onglet à part.
+      </p>
+      <p>
+        Pour commencer&nbsp;: «&nbsp;Watch the pool project&nbsp;» rejoue le chantier de la piscine, puis
+        «&nbsp;See it in 3D&nbsp;» ouvre la page 3D. «&nbsp;Plan your own&nbsp;» construit et verrouille son propre chantier.
+      </p>
+      <figure class="demo-embed" id="demo-live">
+        <div class="demo-embed__bar">
+          <p class="demo-embed__title">Démo</p>
+          <div class="demo-embed__actions">
+            <a class="btn btn-ghost demo-embed__btn" href="/demo/omni-escrow/" target="_blank" rel="noopener">Nouvel onglet ↗</a>
+            <button type="button" class="btn btn-ghost demo-embed__btn" id="demo-expand" aria-pressed="false">Agrandir</button>
+          </div>
+        </div>
+        <div class="demo-embed__stage">
+          <iframe
+            id="demo-frame"
+            title="Démo interactive Omni-Escrow"
+            src="/demo/omni-escrow/"
+            loading="lazy"
+            allow="clipboard-write; fullscreen"
+          ></iframe>
+        </div>
+        <figcaption>Le cockpit Omni-Escrow, interface en anglais, comme la soumission au hackathon.</figcaption>
+      </figure>
+      <p class="cta-row">
+        <a class="btn btn-primary" href="/demo/omni-escrow/" target="_blank" rel="noopener">Ouvrir la démo ↗</a>
+        <a class="btn btn-ghost" href="/demo/omni-escrow/#/scenario/P1/real-run" target="_blank" rel="noopener">Rejouer la piscine ↗</a>
+        <a class="btn btn-ghost" href="/demo/omni-escrow/pool-3d.html" target="_blank" rel="noopener">La piscine en 3D ↗</a>
+      </p>
+    </section>
+    
+    <section class="section demo-fin prose" id="resultat" aria-labelledby="resultat-titre">
+      <h2 id="resultat-titre">Résultat</h2>
+      <p>Projet soumis au Reactive Omni Buildathon (DoraHacks), clos le 5&nbsp;décembre 2026. La décision du jury sera ajoutée ici dès son annonce.</p>
+      <p class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/FredericAtlan/omni-escrow" target="_blank" rel="noopener noreferrer">Code source ↗</a>
+        <a class="btn btn-ghost" href="https://youtu.be/zZdmzXBV6yY" target="_blank" rel="noopener noreferrer">Vidéo de démonstration ↗</a>
+        <a class="btn btn-ghost" href="#architecture">Revoir l’architecture ↑</a>
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© <span id="y"></span> Frédéric Atlan · <a href="/">Accueil</a></p>
+  </footer>
+  <div class="lightbox" id="lightbox" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="Aperçu image">
+    <div class="lightbox__inner">
+      <button type="button" class="lightbox__close" id="lightbox-close" aria-label="Fermer">×</button>
+      <img id="lightbox-img" src="" alt="" />
+      <p class="lightbox__caption" id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("y").textContent = new Date().getFullYear();
+
+    (function () {
+      var lb = document.getElementById("lightbox");
+      var lbImg = document.getElementById("lightbox-img");
+      var lbCap = document.getElementById("lightbox-caption");
+      var lbClose = document.getElementById("lightbox-close");
+      if (!lb || !lbImg) return;
+
+      function openLightbox(src, alt, caption) {
+        lbImg.src = src;
+        lbImg.alt = alt || "";
+        lbCap.textContent = caption || "";
+        document.body.appendChild(lb);
+        lb.hidden = false;
+        lb.style.cssText =
+          "position:fixed;inset:0;z-index:4000;display:flex;align-items:center;justify-content:center;padding:1.25rem;margin:0;background:rgba(4,8,16,0.92);";
+        lb.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+        lbClose.focus();
+      }
+
+      function closeLightbox() {
+        lb.hidden = true;
+        lb.style.cssText = "";
+        lb.setAttribute("aria-hidden", "true");
+        lbImg.removeAttribute("src");
+        document.body.style.overflow = "";
+      }
+
+      document.querySelectorAll("figure.shot").forEach(function (fig) {
+        var img = fig.querySelector("img");
+        if (!img || img.closest("button.shot-zoom")) return;
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "shot-zoom";
+        btn.setAttribute(
+          "aria-label",
+          "Agrandir : " + (img.getAttribute("alt") || "figure")
+        );
+        img.replaceWith(btn);
+        btn.appendChild(img);
+        btn.addEventListener("click", function () {
+          var cap = fig.querySelector("figcaption");
+          openLightbox(
+            img.currentSrc || img.src,
+            img.alt,
+            cap ? cap.textContent.trim() : ""
+          );
+        });
+      });
+
+      lbClose.addEventListener("click", closeLightbox);
+      lb.addEventListener("click", function (e) {
+        if (e.target === lb || e.target === lbImg) closeLightbox();
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && !lb.hidden) closeLightbox();
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var embed = document.getElementById("demo-live");
+      var btn = document.getElementById("demo-expand");
+      if (!embed || !btn) return;
+      function setExpanded(on) {
+        embed.classList.toggle("is-expanded", on);
+        document.body.classList.toggle("demo-expanded", on);
+        btn.setAttribute("aria-pressed", on ? "true" : "false");
+        btn.textContent = on ? "Réduire" : "Agrandir";
+        if (on) btn.focus();
+      }
+      btn.addEventListener("click", function () {
+        setExpanded(!embed.classList.contains("is-expanded"));
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && embed.classList.contains("is-expanded")) setExpanded(false);
+      });
+    })();
+  </script>
+  <script src="./assets/omni-escrow/archi.js" defer></script>
+</body>
+</html>

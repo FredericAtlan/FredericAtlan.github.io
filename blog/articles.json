@@ -8,12 +8,25 @@
   },
   "articles": [
     {
+      "id": "omni-escrow",
+      "title": "Omni-Escrow — payer automatiquement une livraison validée",
+      "path": "./omni-escrow.html",
+      "date": "2026-12-03",
+      "summary": "Un escrow réactif : une livraison validée est payée sans intervention, sinon le budget revient à l’échéance. Reactive Omni Buildathon.",
+      "tags": [
+        "projet"
+      ],
+      "thumbnail": "./assets/omni-escrow/vignette.jpg"
+    },
+    {
       "id": "sttns-decision-os",
       "title": "STTNS — partir des besoins des personas pour décider ce qu’on code",
       "path": "./sttns-decision-os.html",
       "date": "2026-11-15",
       "summary": "L’outil open source que j’ai construit chez Data Refiners : chaque story remonte à la douleur d’un persona, le Produit chiffre la valeur, les experts le coût, l’outil fait la division.",
-      "tags": ["projet"],
+      "tags": [
+        "projet"
+      ],
       "thumbnail": "./assets/sttns/vignette.jpg"
     },
     {
@@ -22,7 +35,9 @@
       "path": "./cyclegen-architecture-pipeline.html",
       "date": "2026-10-27",
       "summary": "D’un trajet carte à un profil de vitesse et de forces aux roues. Démo embarquée dans la page.",
-      "tags": ["projet"],
+      "tags": [
+        "projet"
+      ],
       "demo": "https://fredericatlan.github.io/CycleGen/",
       "thumbnail": "./assets/cyclegen/vignette.jpg"
     }
