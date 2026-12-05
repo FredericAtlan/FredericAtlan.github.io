@@ -1,6 +1,8 @@
 /* Article EMP : schéma des trois étages, tableaux, bloc de code. Jetons de gemini.css (--ink, --line, --accent…). */
 .emp-fig { margin: 1.6rem 0; padding: 0.75rem 0.5rem 0.25rem; border: 1px solid var(--line); border-radius: var(--radius, 14px); background: var(--surface); }
-.emp-fig svg { display: block; width: 100%; height: auto; }
+.emp-fig { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.emp-fig svg { display: block; width: 100%; min-width: 600px; height: auto; }
+.emp-fig figcaption { position: sticky; left: 0; }
 .emp-fig figcaption { padding: 0.5rem 0.75rem 0.7rem; font-size: 0.84rem; color: var(--muted); }
 
 .emp-zone { fill: rgba(148, 163, 184, 0.05); stroke: var(--line-strong); stroke-dasharray: 5 4; }
@@ -88,3 +90,6 @@ code.emp-inline, .emp-table code, .emp-defs code { font-family: var(--mono); fon
 .emp-sim-legende-couleurs li { display: inline-flex; align-items: center; gap: 0.4rem; margin: 0; }
 .emp-sim-legende-couleurs i { width: 0.7rem; height: 0.7rem; border-radius: 3px; display: inline-block; }
 @media (prefers-reduced-motion: reduce) { .emp-sim-noeud.is-pulse .emp-sim-boite { animation: none; } }
+
+.emp-sim-astuce { display: none; margin: 0.5rem 0 0; font-size: 0.8rem; color: var(--faint); }
+@media (max-width: 720px) { .emp-sim-astuce { display: block; } }

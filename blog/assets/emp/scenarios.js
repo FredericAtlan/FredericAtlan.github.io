@@ -320,6 +320,16 @@
     if (e.ch && !e.echec) pulser(cible(e.ch));
   }
 
+  // Sur écran étroit, la scène défile : on la recentre sur l'échange en cours.
+  function suivre(e) {
+    if (!e.ch || scene.scrollWidth <= scene.clientWidth + 4) return;
+    var p = chemins[e.ch], L = p.getTotalLength();
+    var a = p.getPointAtLength(0), b = p.getPointAtLength(L);
+    var px = ((a.x + b.x) / 2) / 1000 * svg.getBoundingClientRect().width;
+    var gauche = Math.max(0, px - scene.clientWidth / 2);
+    if (scene.scrollTo) scene.scrollTo({ left: gauche, behavior: reduit ? "auto" : "smooth" }); else scene.scrollLeft = gauche;
+  }
+
   function suivante() {
     var cas = CAS[courant];
     etape++;
@@ -331,6 +341,7 @@
     }
     marquerListe();
     var e = cas.etapes[etape];
+    suivre(e);
     if (!e.ch) { appliquer(e); forcer = false; minuteur = setTimeout(continuer, 3000); majBoutons(); return; }
     animer(e, function () { appliquer(e); forcer = false; minuteur = setTimeout(continuer, 1500); majBoutons(); });
   }
