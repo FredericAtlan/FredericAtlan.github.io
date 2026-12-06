@@ -15,7 +15,7 @@
 
   /* ---------- Nature des échanges ---------- */
   var MOYENS = {
-    web:   [T("recherche web", "web"),       T("HTTPS · pages web, flux et API publiques", "HTTPS · web pages, feeds and public APIs")],
+    web:   ["HTTPS",       T("HTTPS · pages web, flux et API publiques", "HTTPS · web pages, feeds and public APIs")],
     rest:  ["REST",                           T("HTTPS · REST (PostgREST), au nom du membre connecté", "HTTPS · REST (PostgREST), on behalf of the signed-in member")],
     rpc:   ["RPC",                            T("HTTPS · appel d’une fonction SQL (RPC), au nom du membre", "HTTPS · call to a SQL function (RPC), on behalf of the member")],
     sql:   ["SQL",                            T("SQL sur TLS · connexion directe à Postgres (schéma cp)", "SQL over TLS · direct Postgres connection (cp schema)")],
@@ -512,9 +512,14 @@
     etiqTxt.setAttribute("fill", e.c);
     etiquette.setAttribute("opacity", 1);
     var mid = p.getPointAtLength(L * 0.5);
-    var ex = Math.min(1000 - largeur / 2 - 8, Math.max(largeur / 2 + 8, mid.x));
-    etiqRect.setAttribute("x", ex - largeur / 2); etiqRect.setAttribute("y", mid.y - 36);
-    etiqTxt.setAttribute("x", ex); etiqTxt.setAttribute("y", mid.y - 17);
+    // Chemin court et vertical : l'étiquette se place à côté, pour ne pas cacher les nœuds.
+    var d0 = p.getPointAtLength(0), d1 = p.getPointAtLength(L);
+    var vertical = Math.abs(d1.x - d0.x) < 20 && Math.abs(d1.y - d0.y) > 20;
+    var ex = vertical ? mid.x + largeur / 2 + 14 : mid.x;
+    ex = Math.min(1000 - largeur / 2 - 8, Math.max(largeur / 2 + 8, ex));
+    var ey = vertical ? mid.y - 14 : mid.y - 36;
+    etiqRect.setAttribute("x", ex - largeur / 2); etiqRect.setAttribute("y", ey);
+    etiqTxt.setAttribute("x", ex); etiqTxt.setAttribute("y", ey + 19);
     var avance = 0;
     function pas(t) {
       if (enPause && !forcer) { t0 = null; anim = requestAnimationFrame(pas); return; }
