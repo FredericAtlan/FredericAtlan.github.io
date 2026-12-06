@@ -794,3 +794,7 @@ body.art .page-shell > .article-main.page-projects.article { width: 100%; max-wi
 
 /* Tableaux sans cadre défilant : ils défilent eux-mêmes sur petit écran */
 @media (max-width: 720px) { body.art .article-main table:not(.preuves) { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; } }
+
+/* Tags d'un article : pastilles liées au filtre de l'accueil */
+body.art a.meta-kicker { text-decoration: none; transition: border-color 0.15s, color 0.15s; }
+body.art a.meta-kicker:hover { border-color: var(--accent); color: var(--text); }

@@ -165,5 +165,5 @@
 .gx-chips li { margin: 0; }
 .gx-chip { display: inline-block; padding: 0.12rem 0.55rem; border: 1px solid var(--line-strong); border-radius: 999px; font-family: var(--mono); font-size: 0.7rem; line-height: 1.5; color: var(--muted); text-decoration: none; transition: color 0.15s, border-color 0.15s; }
 .gx-chip:hover { color: var(--paper); border-color: var(--accent); }
-.gx-chip[data-tag="architecture"] { color: var(--purple); border-color: rgba(167, 139, 250, 0.4); }
+.gx-chip.is-on { color: var(--paper); border-color: var(--accent); background: var(--accent-soft); }
 .gx-schema-v { max-width: 360px; margin-left: auto; margin-right: auto; }

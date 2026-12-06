@@ -42,7 +42,12 @@
     var ds = (c.dataset.domain || "").split(" ");
     return actifs.some(function (a) { return ds.indexOf(a) !== -1; });
   }
+  var puces = document.querySelectorAll(".gx-chip");
+  function marquerPuces() {
+    puces.forEach(function (a) { a.classList.toggle("is-on", actifs.indexOf(a.dataset.tag) !== -1); });
+  }
   function memoriser() {
+    marquerPuces();
     try { localStorage.setItem(CLE, actifs.join(",")); } catch (e) {}
     try {
       var u = new URL(window.location.href);
@@ -131,6 +136,14 @@
       else if (actifs.indexOf(k) !== -1) actifs = actifs.filter(function (x) { return x !== k; });
       else actifs = actifs.concat(k);
       appliquer(b);
+    });
+  });
+  // Une pastille de tag, sur une carte, active le filtre du même nom.
+  puces.forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      e.preventDefault();
+      actifs = [a.dataset.tag];
+      appliquer(null);
     });
   });
   // Au chargement : on retrouve la sélection précédente (adresse ou mémoire du navigateur), sans animation.

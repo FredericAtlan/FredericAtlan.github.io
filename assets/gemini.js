@@ -72,7 +72,7 @@
       { g: T("Projets", "Projects"), l: "CycleGen — " + T("cycles de conduite", "driving cycles"), m: "article", k: "cyclegen python vehicule simulation", a: aller(base + "blog/cyclegen-architecture-pipeline.html") }
     ];
     if (typeof window.gxFiltrer === "function") {
-      liste.push(filtre("all", "tous", "all"), filtre("web3", "Web3", "Web3"), filtre("security", "Sécurité", "Security"), filtre("ia", "IA", "AI"), filtre("data", "Données", "Data"), filtre("architecture", "Architecture", "Architecture"), filtre("map", "Map", "Map"), filtre("physics", "modélisation 0D/1D/3D", "0D/1D/3D modelling"));
+      liste.push(filtre("all", "tous", "all"), filtre("web3", "Web3", "Web3"), filtre("security", "Sécurité", "Security"), filtre("ia", "IA", "AI"), filtre("data", "Données", "Data"), filtre("architecture", "Architecture", "Architecture"), filtre("produit", "Produit", "Product"), filtre("map", "Map", "Map"), filtre("physics", "modélisation 0D/1D/3D", "0D/1D/3D modelling"));
     }
     var autre = document.querySelector(".nav-lang a:not([aria-current])");
     liste.push({ g: "Actions", l: T("Accueil", "Home"), m: base, k: "accueil home", a: aller(base) });

@@ -1,13 +1,37 @@
 {
   "version": 1,
   "tags": {
-    "projet": {
-      "label": "projet",
-      "description": "Articles centrés sur un livrable / produit."
+    "web3": {
+      "label": "Web3",
+      "description": ""
+    },
+    "security": {
+      "label": "Sécurité",
+      "description": ""
+    },
+    "ia": {
+      "label": "IA",
+      "description": ""
+    },
+    "data": {
+      "label": "Données",
+      "description": ""
     },
     "architecture": {
-      "label": "architecture",
-      "description": "Articles centrés sur un découpage d’architecture : flux de données, arbitrages et limites."
+      "label": "Architecture",
+      "description": ""
+    },
+    "produit": {
+      "label": "Produit",
+      "description": ""
+    },
+    "map": {
+      "label": "Map",
+      "description": ""
+    },
+    "physics": {
+      "label": "Modélisation",
+      "description": ""
     }
   },
   "articles": [
@@ -19,7 +43,8 @@
       "summary": "Des machines font de la veille sur Internet pour alimenter un bot de trading ou des stratégies marketing, sans serveur à héberger : le code circule par git (branche, staging, main), l’état de l’équipe par une base Postgres minimale, les gros documents par un dépôt privé. Qui appelle quoi, par quel moyen, et neuf scénarios animés.",
       "tags": [
         "architecture",
-        "projet"
+        "ia",
+        "data"
       ]
     },
     {
@@ -29,7 +54,9 @@
       "date": "2026-12-03",
       "summary": "Un séquestre programmable pour régler une prestation sur preuve de livraison. Le client bloque le budget une seule fois ; quand le valideur signe l’étape, le prestataire est payé sans que personne n’appuie sur « payer », et ce qui n’est pas livré à l’échéance revient au client. Les fonds, les règles et l’horloge vivent dans des contrats vérifiables, sur Ethereum Sepolia et Reactive Network. Trois façons de payer : au forfait par jalon, à la seconde, ou sur un plan signé avec pénalités de retard plafonnées.",
       "tags": [
-        "projet"
+        "web3",
+        "security",
+        "architecture"
       ],
       "thumbnail": "./assets/omni-escrow/vignette-v2.jpg"
     },
@@ -40,7 +67,8 @@
       "date": "2026-11-15",
       "summary": "L’outil open source que j’ai construit chez Data Refiners pour décider quoi coder : chaque story remonte à la douleur d’un persona, le Produit chiffre la valeur, les experts le coût, et l’outil fait la division. Règle d’or : pas de douleur, pas de produit ; pas de validation, pas de code. Les règles vivent dans PostgreSQL, avec une démonstration sur un projet fictif (Panier Local) et le code public.",
       "tags": [
-        "projet"
+        "data",
+        "produit"
       ],
       "thumbnail": "./assets/sttns/vignette.jpg"
     },
@@ -51,7 +79,9 @@
       "date": "2026-10-27",
       "summary": "Un trajet tracé sur une carte devient un cycle de conduite complet : vitesse, temps et pente à la seconde, puis forces, couple et puissance aux roues. L’itinéraire, l’altitude, les feux et les limitations viennent de services cartographiques ; un conducteur simulé (modèle IDM, profils Eco, Normal ou Sportif) conduit sur cette route. Démo embarquée dans la page, sur un trajet de montagne, le Pico Veleta.",
       "tags": [
-        "projet"
+        "physics",
+        "map",
+        "data"
       ],
       "demo": "https://fredericatlan.github.io/CycleGen/",
       "thumbnail": "./assets/cyclegen/vignette.jpg"
