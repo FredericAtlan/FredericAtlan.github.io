@@ -39,7 +39,7 @@
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="/styles.css" />
   <link rel="stylesheet" href="/assets/gemini.css?v=6fd29095" />
-  <link rel="stylesheet" href="/assets/gemini-home.css?v=10e73eee" />
+  <link rel="stylesheet" href="/assets/gemini-home.css?v=02c46cce" />
 
   <script type="application/ld+json">
   {
@@ -136,7 +136,7 @@
 
     <section id="projets" aria-label="Projects and work">
       <div class="gx-toolbar">
-        <div class="gx-filters" role="group" aria-label="Filter by domain"><button class="gx-filter is-active" data-filter="all" type="button" aria-pressed="true">All</button><button class="gx-filter" data-filter="web3" type="button" aria-pressed="false">Web3</button><button class="gx-filter" data-filter="security" type="button" aria-pressed="false">Security</button><button class="gx-filter" data-filter="ia" type="button" aria-pressed="false">AI</button><button class="gx-filter" data-filter="data" type="button" aria-pressed="false">Data</button><button class="gx-filter" data-filter="map" type="button" aria-pressed="false">Map</button><button class="gx-filter" data-filter="physics" type="button" aria-pressed="false">0D/1D/3D modelling</button></div>
+        <div class="gx-filters" role="group" aria-label="Filter by domain"><button class="gx-filter is-active" data-filter="all" type="button" aria-pressed="true">All</button><button class="gx-filter" data-filter="web3" type="button" aria-pressed="false">Web3</button><button class="gx-filter" data-filter="security" type="button" aria-pressed="false">Security</button><button class="gx-filter" data-filter="ia" type="button" aria-pressed="false">AI</button><button class="gx-filter" data-filter="data" type="button" aria-pressed="false">Data</button><button class="gx-filter" data-filter="architecture" type="button" aria-pressed="false">Architecture</button><button class="gx-filter" data-filter="map" type="button" aria-pressed="false">Map</button><button class="gx-filter" data-filter="physics" type="button" aria-pressed="false">0D/1D/3D modelling</button></div>
         <div class="gx-hint">Tip: press <kbd class="gx-kbd">⌘K</kbd> or <kbd class="gx-kbd">Ctrl+K</kbd> to navigate</div>
       </div>
 
@@ -149,6 +149,7 @@
               <span class="gx-date">Dec. 2026</span>
             </div>
             <h2>Omni-Escrow — automating financial settlement on proof of delivery</h2>
+            <ul class="gx-chips" aria-label="Tags"><li><a class="gx-chip" data-tag="projet" href="/en/blog/tags/projet.html">project</a></li></ul>
             <p>A programmable escrow that settles a job on proof of delivery. The client locks the budget once; when the approver signs off a step, the provider is paid with nobody pressing “pay”, and whatever is not delivered by the deadline goes back to the client. Funds, rules and clock live in verifiable contracts, on Ethereum Sepolia and Reactive Network. Three ways to pay: fixed price per milestone, by the second, or on a signed plan with capped late penalties.</p>
             <svg class="gx-schema" viewBox="0 0 600 92" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Omni-Escrow flow, from Sepolia to Reactive">
               <rect x="10" y="18" width="145" height="56" rx="8" fill="rgba(56,189,248,0.08)" stroke="rgba(56,189,248,0.45)" />
@@ -174,15 +175,16 @@
           </div>
         </article>
         
-        <article class="gx-card gx-span-4" data-domain="data ia" data-id="application-locale-a-plusieurs">
+        <article class="gx-card gx-span-4" data-domain="data ia architecture" data-id="application-locale-a-plusieurs">
           <div>
             <div class="gx-card-head">
               <span class="gx-badge gx-badge-lab"><span class="gx-dot"></span>Architecture</span>
               <span class="gx-date">Dec. 2026</span>
             </div>
             <h2>A locally run team application: coordinating research machines without deploying it</h2>
+            <ul class="gx-chips" aria-label="Tags"><li><a class="gx-chip" data-tag="architecture" href="/en/blog/tags/architecture.html">architecture</a></li><li><a class="gx-chip" data-tag="projet" href="/en/blog/tags/projet.html">project</a></li></ul>
             <p>Machines research the Internet to feed a trading bot or marketing strategies, with no server to host: code travels through git (branch, <em>staging</em>, <em>main</em>), team state through a minimal Postgres database, large documents through a private repository. Who calls what, by which means, and nine animated scenarios.</p>
-            <svg class="gx-schema" viewBox="0 0 300 184" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three channels: code through git, state through Postgres, detail in a private repository">
+            <svg class="gx-schema gx-schema-v" viewBox="0 0 300 184" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three channels: code through git, state through Postgres, detail in a private repository">
               <rect class="gx-node gx-n1" x="10" y="4" width="280" height="52" rx="8" fill="rgba(251,191,36,0.08)" stroke="rgba(251,191,36,0.5)" />
               <text x="150" y="26" text-anchor="middle" fill="#f1f5f9" font-family="monospace" font-size="12" font-weight="700">Code · git</text>
               <text x="150" y="43" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="10">branch → staging → main</text>
@@ -210,6 +212,7 @@
               <span class="gx-date">Nov. 2026</span>
             </div>
             <h2>STTNS — starting from persona needs to decide what gets coded</h2>
+            <ul class="gx-chips" aria-label="Tags"><li><a class="gx-chip" data-tag="projet" href="/en/blog/tags/projet.html">project</a></li></ul>
             <p>The open-source tool I built at Data Refiners to decide what gets coded: every story traces back to a persona’s pain, Product scores the value, experts estimate the cost, and the tool does the division. Golden rule: no pain, no product; no validation, no code. The rules live in PostgreSQL, with a walkthrough on a fictional project (Panier Local) and public code.</p>
             <svg class="gx-schema" viewBox="0 0 600 92" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="STTNS chain: from the persona’s pain to the priority, through value divided by cost">
               <rect class="gx-node gx-n1" x="10" y="18" width="130" height="56" rx="8" fill="rgba(251,191,36,0.08)" stroke="rgba(251,191,36,0.5)" />
@@ -245,6 +248,7 @@
               <span class="gx-date">Oct. 2026</span>
             </div>
             <h2>CycleGen — driving cycles from a map</h2>
+            <ul class="gx-chips" aria-label="Tags"><li><a class="gx-chip" data-tag="projet" href="/en/blog/tags/projet.html">project</a></li></ul>
             <p>A route drawn on a map becomes a full driving cycle: speed, time and slope at one-second steps, then wheel forces, torque and power. Route, elevation, traffic lights and speed limits come from mapping services; a simulated driver (IDM model, Eco, Normal or Sporty profiles) drives that road. Live demo embedded in the page, on a mountain route, the Pico Veleta.</p>
             <svg class="gx-schema" viewBox="0 0 600 92" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Driving-cycle curves: speed and slope over time">
               <text x="16" y="13" fill="#94a3b8" font-family="monospace" font-size="9">map → road → IDM driver → cycle (t, v, slope)</text>
@@ -273,7 +277,7 @@
       </div>
     </footer>
   </main>
-  <script src="/assets/gemini.js?v=6a3ef84b" defer></script>
+  <script src="/assets/gemini.js?v=856a7b76" defer></script>
   <script src="/assets/gemini-home.js?v=0e292325" defer></script>
 </body>
 </html>
