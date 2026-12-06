@@ -3,36 +3,37 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Evidence Mining Platform — coordinating a locally run application across a team, without deploying it | Blog Frédéric Atlan</title>
-  <meta name="description" content="An application nobody deploys: everyone runs it locally, modifies it and shares it. Code travels through git (branches, staging, main), team state through a minimal Postgres database, large documents through a private repository, and a revision counter avoids pointless re-reads." />
+  <title>A locally run team application: coordinating research machines without deploying it | Blog Frédéric Atlan</title>
+  <meta name="description" content="Machines that research the Internet to feed a trading bot or marketing strategies, with no server to host: code goes through git (branch, staging, main), team state through a minimal Postgres database, large documents through a private repository. Who calls what, by which means, and nine animated scenarios." />
   <meta name="robots" content="index, follow" />
   <meta name="author" content="Frédéric Atlan" />
-  <link rel="canonical" href="https://fredericatlan.github.io/en/blog/emp-architecture-controle-minimal.html" />
-  <link rel="alternate" hreflang="fr" href="https://fredericatlan.github.io/blog/emp-architecture-controle-minimal.html" />
-  <link rel="alternate" hreflang="en" href="https://fredericatlan.github.io/en/blog/emp-architecture-controle-minimal.html" />
-  <link rel="alternate" hreflang="x-default" href="https://fredericatlan.github.io/blog/emp-architecture-controle-minimal.html" />
+  <link rel="canonical" href="https://fredericatlan.github.io/en/blog/application-locale-a-plusieurs.html" />
+  <link rel="alternate" hreflang="fr" href="https://fredericatlan.github.io/blog/application-locale-a-plusieurs.html" />
+  <link rel="alternate" hreflang="en" href="https://fredericatlan.github.io/en/blog/application-locale-a-plusieurs.html" />
+  <link rel="alternate" hreflang="x-default" href="https://fredericatlan.github.io/blog/application-locale-a-plusieurs.html" />
   <meta name="theme-color" content="#070b14" />
 
   <meta property="og:site_name" content="FredericAtlan Lab" />
   <meta property="og:locale" content="en_US" />
-  <meta property="og:title" content="Evidence Mining Platform — coordinating a locally run application across a team, without deploying it" />
-  <meta property="og:description" content="Git for code, a minimal Postgres database for state, a private repository for large exchanges: three kinds of data, three channels." />
+  <meta property="og:title" content="A locally run team application: coordinating research machines without deploying it" />
+  <meta property="og:description" content="Internet research feeding a trading bot or marketing strategies: git for code, a minimal Postgres database for state, a private repository for large exchanges." />
   <meta property="og:type" content="article" />
-  <meta property="og:url" content="https://fredericatlan.github.io/en/blog/emp-architecture-controle-minimal.html" />
+  <meta property="og:url" content="https://fredericatlan.github.io/en/blog/application-locale-a-plusieurs.html" />
   <meta property="article:published_time" content="2026-12-06" />
   <meta property="article:modified_time" content="2026-12-06" />
   <meta property="article:author" content="Frédéric Atlan" />
+  <meta property="article:tag" content="architecture" />
   <meta property="article:tag" content="project" />
   <meta name="keywords" content="architecture, git, staging, Supabase, Postgres, SQLite, multi-machine coordination, egress, change feed, project" />
 
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Evidence Mining Platform — coordinating a locally run application across a team, without deploying it" />
-  <meta name="twitter:description" content="Git for code, a minimal Postgres database for state, a private repository for large exchanges: three kinds of data, three channels." />
+  <meta name="twitter:title" content="A locally run team application: coordinating research machines without deploying it" />
+  <meta name="twitter:description" content="Internet research feeding a trading bot or marketing strategies: git for code, a minimal Postgres database for state, a private repository for large exchanges." />
 
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="/styles.css?v=20261115a" />
   <link rel="stylesheet" href="/blog/assets/article.css" />
-  <link rel="stylesheet" href="/blog/assets/emp/emp.css?v=e3a8abdc" />
+  <link rel="stylesheet" href="/blog/assets/architecture-locale/arch.css?v=445b08df" />
   <link rel="stylesheet" href="/assets/gemini.css?v=6fd29095" />
   <link rel="stylesheet" href="/assets/article-gemini.css?v=4626598b" />
 
@@ -40,7 +41,7 @@
   {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
-    "headline": "Evidence Mining Platform — coordinating a locally run application across a team, without deploying it",
+    "headline": "A locally run team application: coordinating research machines without deploying it",
     "datePublished": "2026-12-06",
     "dateModified": "2026-12-06",
     "author": {
@@ -52,8 +53,8 @@
       "@type": "Person",
       "name": "Frédéric Atlan"
     },
-    "mainEntityOfPage": "https://fredericatlan.github.io/en/blog/emp-architecture-controle-minimal.html",
-    "description": "Git for code, a minimal Postgres database for state, a private repository for large exchanges: three kinds of data, three channels.",
+    "mainEntityOfPage": "https://fredericatlan.github.io/en/blog/application-locale-a-plusieurs.html",
+    "description": "Internet research feeding a trading bot or marketing strategies: git for code, a minimal Postgres database for state, a private repository for large exchanges.",
     "keywords": ["project", "architecture", "git", "Supabase", "SQLite", "multi-machine coordination"],
     "articleSection": "project"
   }
@@ -62,10 +63,10 @@
 <body class="art">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
     <defs>
-      <marker id="emp-tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="emp-tip" /></marker>
-      <marker id="emp-tip-gh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="emp-tip-gh" /></marker>
-      <marker id="emp-tip-sb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="emp-tip-sb" /></marker>
-      <marker id="emp-tip-git" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="emp-tip-git" /></marker>
+      <marker id="eq-tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="eq-tip" /></marker>
+      <marker id="eq-tip-gh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="eq-tip-gh" /></marker>
+      <marker id="eq-tip-sb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="eq-tip-sb" /></marker>
+      <marker id="eq-tip-git" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="eq-tip-git" /></marker>
     </defs>
   </svg>
   <div class="read-progress" id="readProgress" aria-hidden="true"></div>
@@ -80,27 +81,29 @@
       <button class="cmd-trigger" id="openCmdBtn" type="button" aria-label="Command palette"><span>Search</span><kbd class="gx-kbd">⌘K</kbd></button>
       <span class="nav-sep" aria-hidden="true"></span>
       <span class="nav-cluster nav-lang" role="group" aria-label="Language">
-        <a href="/blog/emp-architecture-controle-minimal.html" hreflang="fr" lang="fr">FR</a>
-        <a href="/en/blog/emp-architecture-controle-minimal.html" hreflang="en" lang="en" aria-current="true">EN</a>
+        <a href="/blog/application-locale-a-plusieurs.html" hreflang="fr" lang="fr">FR</a>
+        <a href="/en/blog/application-locale-a-plusieurs.html" hreflang="en" lang="en" aria-current="true">EN</a>
       </span>
     </nav>
   </header>
 
   <section class="hero-wrap" id="top">
     <div class="meta-row">
-      <span class="meta-kicker">architecture</span>
+      <a class="meta-kicker" href="/en/blog/tags/architecture.html">architecture</a>
       <span class="meta-date">December 6, 2026</span>
     </div>
 
-    <h1>Evidence Mining Platform — coordinating a locally run application across a team, without deploying it</h1>
+    <h1>A locally run team application: coordinating research machines without deploying it</h1>
 
     <div class="hero-leads">
-      <p>Nobody deploys Evidence Mining Platform: everyone runs it on their own machine, modifies it and shares
-        their improvements. Code travels through git, following a simple circuit (branches, a
-        <code class="emp-inline">staging</code> queue, and a <code class="emp-inline">main</code> branch that
+      <p>Picture a research application: several machines look things up on the Internet to feed a trading
+        bot or marketing strategies. Nobody deploys it: everyone runs it on their own machine, modifies it and
+        shares their improvements. Code travels through git, following a simple circuit (branches, a
+        <code class="eq-inline">staging</code> queue, and a <code class="eq-inline">main</code> branch that
         everyone runs). Team state goes through a Postgres database cut down to the bare minimum, and large
-        documents through a private repository. This article describes that split, the git strategy that holds
-        it together, and what had to change when the shared database started to saturate.</p>
+        documents through a private repository. This article describes that split, who calls what and by which
+        means, the git strategy that holds it together, and what had to change when the shared database of an
+        application like this started to saturate.</p>
     </div>
 
     <ul class="tags" aria-label="Technologies"><li>git</li><li>Python</li><li>SQLite</li><li>PostgreSQL</li><li>Supabase</li><li>GitHub</li><li>Next.js</li></ul>
@@ -112,16 +115,16 @@
 
     <div class="bento-brief" aria-label="At a glance">
       <div class="spot-card brief-card span-4">
-        <span class="brief-label">01 · The context</span>
-        <p>Agents looking for evidence, three people, three machines, no server to host.</p>
+        <span class="brief-label">01 · The use case</span>
+        <p>Machines that research the Internet to feed a trading bot or marketing strategies. No server to host.</p>
       </div>
       <div class="spot-card brief-card span-4">
         <span class="brief-label">02 · The git strategy</span>
-        <p>Branch, then <code class="emp-inline">staging</code>, then <code class="emp-inline">main</code>: everyone runs <code class="emp-inline">main</code> and tests their own change on a copy of <code class="emp-inline">staging</code> before sharing it.</p>
+        <p>Branch, then <code class="eq-inline">staging</code>, then <code class="eq-inline">main</code>: everyone runs <code class="eq-inline">main</code> and tests their own change on a copy of <code class="eq-inline">staging</code> before sharing it.</p>
       </div>
       <div class="spot-card brief-card span-4">
-        <span class="brief-label">03 · The data</span>
-        <p>Three kinds of data, three channels: git, a minimal Postgres database, a private repository. No demo and no public repository.</p>
+        <span class="brief-label">03 · The exchanges</span>
+        <p>Who calls what, and by which means: every flow is typed (REST, SQL, GitHub API, consumer API). No demo and no public repository.</p>
       </div>
     </div>
   </section>
@@ -149,27 +152,35 @@
 
       <section id="contexte" data-spy="true" class="visible">
         <div class="sec-kicker">Section 01</div>
-        <h2>The context: agents looking for evidence, on three machines</h2>
+        <h2>The use case: machines that research the Internet</h2>
 
         <p>
-          Evidence Mining Platform (EMP) is an application where AI agents look for evidence on prediction
-          markets, write drafts and submit them to a competition. It has two parts: a <strong>Python
-          engine</strong> (market selection, research, verification, drafting, submission) that exposes a local
-          API, and a <strong>web console</strong> (Next.js) that only talks to that engine.
+          Take a concrete case. Several people each run, on their own machine, agents that look for information
+          on the Internet: news and data to feed a trading bot, or market signals to steer marketing
+          strategies. A <em>market</em> here is a followed topic: an asset for the bot, a segment for a campaign.
+          The application has two parts: a <strong>Python engine</strong> (market selection, research, source
+          verification, analysis draft, delivery) that exposes a local API, and a <strong>web console</strong>
+          (Next.js) that only talks to that engine.
         </p>
         <p>
           A team of three uses it, each on their own machine, with their own AI quotas and their own time zone.
           One principle structures the whole thing: <strong>the AI proposes, the code decides</strong>. A
           deterministic gatekeeper applies the rules, every quoted excerpt must be found word for word on the
-          page that was read, and nothing leaves until an explicit setting opens the real mode. By default, it is
-          a dry run.
+          page that was read, and nothing is delivered to the consumer (the bot, the marketing tool) until an
+          explicit setting opens the real mode. By default, it is a simulation.
         </p>
         <p>
-          This context imposes two constraints. We have to <strong>coordinate</strong> three machines (who is
-          working on which market, who holds a lock, what has already been sent). And we have to <strong>change
-          the code fast</strong>, as a team, while the application is running, without breaking what the others
-          are running.
+          This case imposes two constraints. We have to <strong>coordinate</strong> three machines (who is
+          working on which market, who holds a lock, what has already been delivered). And we have to
+          <strong>change the code fast</strong>, as a team, while the application is running, without breaking
+          what the others are running.
         </p>
+        <div class="callout">
+          <strong>A note for what follows: who calls.</strong> It is always the Python engines that call the
+          outside world. The browser only talks to the local API of its own machine, never to Supabase, GitHub or
+          the consumer. The diagrams therefore show, for every exchange, <em>who</em> initiates it and <em>by
+          which means</em>.
+        </div>
       </section>
 
       <section id="probleme" data-spy="true">
@@ -187,7 +198,7 @@
           The inventory we ran on December 2, read-only, shows the gap:
         </p>
         <div class="table-defile">
-          <table class="emp-table">
+          <table class="eq-table">
             <caption>Size of a few tables in the shared database, measured on December 2, 2026</caption>
             <thead><tr><th scope="col">Table</th><th scope="col">Role</th><th scope="col" class="num">Rows</th><th scope="col" class="num">Size</th></tr></thead>
             <tbody>
@@ -203,7 +214,7 @@
           for it to live in the database everyone queries to find out <em>who is doing what</em>.
         </p>
         <p>
-          There is a second trap: <strong>size does not tell you traffic</strong>. The submissions table
+          There is a second trap: <strong>size does not tell you traffic</strong>. The deliveries table
           (71 rows, 328&nbsp;kB) is small, yet its frequent reads long dominated the data leaving the database
           (<em>egress</em>). A small table read every second costs more than a large table read once a day. We
           needed a rule on what we store <em>and</em> a rule on what we re-read. On December 2, the free-tier
@@ -217,24 +228,23 @@
         <h2>Three kinds of data, three channels</h2>
 
         <p>
-          Before deciding where to store what, you have to know what kind of data you are dealing with. In EMP,
-          everything falls into one of these families, and each has its own channel.
+          Before deciding where to store what, you have to know what kind of data you are dealing with. Here, everything falls into one of these families, and each has its own channel.
         </p>
         <div class="table-defile">
-          <table class="emp-table">
+          <table class="eq-table">
             <caption>Four families of data and the channel for each</caption>
             <thead><tr><th scope="col">Kind of data</th><th scope="col">Examples</th><th scope="col">Channel</th><th scope="col">Who decides</th></tr></thead>
             <tbody>
               <tr><th scope="row">Code and method</th><td>prompts, workflow declarations, gatekeeper thresholds, source catalogue</td><td>git</td><td>the integration circuit; the owner for protected zones</td></tr>
-              <tr><th scope="row">Team state</th><td>market reservations, category allocation, presence, send slots</td><td>Postgres database (Supabase)</td><td>the Team page, the lead</td></tr>
+              <tr><th scope="row">Team state</th><td>market reservations, category allocation, presence, delivery slots</td><td>Postgres database (Supabase)</td><td>the Team page, the lead</td></tr>
               <tr><th scope="row">Large working documents</th><td>full drafts, probes, research dossiers</td><td>local SQLite, then private repository</td><td>each member, for their own share</td></tr>
-              <tr><th scope="row">Submissions</th><td>submitted evidence, quotas, verdicts</td><td>the competition’s API</td><td>the owner, who authorises each member</td></tr>
+              <tr><th scope="row">Deliveries</th><td>signals delivered to the consumer, quotas, feedback</td><td>the consumer’s API (bot, marketing tool)</td><td>the owner, who authorises each member</td></tr>
             </tbody>
           </table>
         </div>
         <p>
           What belongs to a single machine goes through none of these channels: environment files
-          (<code class="emp-inline">.env</code>), local registries, the AI model chosen for an agent. They are
+          (<code class="eq-inline">.env</code>), local registries, the AI model chosen for an agent. They are
           excluded from git.
         </p>
         <div class="callout">
@@ -250,7 +260,7 @@
         <h2>No deployment: everyone runs their own copy</h2>
 
         <p>
-          EMP is not hosted anywhere. Each member runs the engine (a local API) and the web console at home, and
+          The application is not hosted anywhere. Each member runs the engine (a local API) and the web console at home, and
           changes the code as they see fit. To coordinate, machines share only two things: the git repository and
           the Postgres database.
         </p>
@@ -270,68 +280,68 @@
 
       <section id="git" data-spy="true">
         <div class="sec-kicker">Section 05</div>
-        <h2>The git strategy: branch, <code class="emp-inline">staging</code>, <code class="emp-inline">main</code></h2>
+        <h2>The git strategy: branch, <code class="eq-inline">staging</code>, <code class="eq-inline">main</code></h2>
 
         <p>
           The principle is that of a protected production line fed by a waiting queue.
-          <strong><code class="emp-inline">main</code> is the reference version</strong>, the one everyone runs.
-          <strong><code class="emp-inline">staging</code> is the integration queue</strong>, where what will become
+          <strong><code class="eq-inline">main</code> is the reference version</strong>, the one everyone runs.
+          <strong><code class="eq-inline">staging</code> is the integration queue</strong>, where what will become
           the next version arrives. Each improvement is born on its own branch.
         </p>
 
-        <figure class="emp-fig" id="schema-git">
+        <figure class="eq-fig" id="schema-git">
           <svg viewBox="0 0 760 290" role="img" aria-labelledby="git-titre git-desc">
-            <title id="git-titre">The EMP git circuit</title>
+            <title id="git-titre">The git circuit</title>
             <desc id="git-desc">A personal branch, started from staging, goes back into staging through a pull request linked to an issue. Staging is promoted to main after a check. If the check fails, the faulty merge is undone on staging by a revert. Everyone runs main; everyone also tests a copy of staging with their local change, in dry-run mode.</desc>
 
-            <rect class="emp-box emp-box--local" x="16" y="34" width="210" height="84" rx="10" />
-            <text class="emp-t1" x="32" y="64">Branch</text>
-            <text class="emp-t2" x="32" y="86">name/topic</text>
-            <text class="emp-t2" x="32" y="104">one change at a time</text>
+            <rect class="eq-box eq-box--local" x="16" y="34" width="210" height="84" rx="10" />
+            <text class="eq-t1" x="32" y="64">Branch</text>
+            <text class="eq-t2" x="32" y="86">name/topic</text>
+            <text class="eq-t2" x="32" y="104">one change at a time</text>
 
-            <rect class="emp-box emp-box--git" x="276" y="34" width="210" height="84" rx="10" />
-            <text class="emp-t1" x="292" y="64">staging</text>
-            <text class="emp-t2" x="292" y="86">integration queue</text>
-            <text class="emp-t2" x="292" y="104">the upcoming version</text>
+            <rect class="eq-box eq-box--git" x="276" y="34" width="210" height="84" rx="10" />
+            <text class="eq-t1" x="292" y="64">staging</text>
+            <text class="eq-t2" x="292" y="86">integration queue</text>
+            <text class="eq-t2" x="292" y="104">the upcoming version</text>
 
-            <rect class="emp-box emp-box--main" x="536" y="34" width="210" height="84" rx="10" />
-            <text class="emp-t1" x="552" y="64">main</text>
-            <text class="emp-t2" x="552" y="86">reference version</text>
-            <text class="emp-t2" x="552" y="104">tag on every merge</text>
+            <rect class="eq-box eq-box--main" x="536" y="34" width="210" height="84" rx="10" />
+            <text class="eq-t1" x="552" y="64">main</text>
+            <text class="eq-t2" x="552" y="86">reference version</text>
+            <text class="eq-t2" x="552" y="104">tag on every merge</text>
 
-            <path class="emp-arrow" d="M226 76 L274 76" />
-            <text class="emp-lab" x="228" y="28">PR + issue</text>
-            <path class="emp-arrow emp-arrow--git" d="M486 76 L534 76" />
-            <text class="emp-lab" x="488" y="28">promotion</text>
+            <path class="eq-arrow" d="M226 76 L274 76" />
+            <text class="eq-lab" x="228" y="28">PR + issue · GitHub</text>
+            <path class="eq-arrow eq-arrow--git" d="M486 76 L534 76" />
+            <text class="eq-lab" x="488" y="28">promotion · git merge + push</text>
 
-            <path class="emp-arrow emp-arrow--git emp-arrow--ptr" d="M381 160 L381 122" />
-            <text class="emp-lab" x="292" y="178">if red: git revert -m 1</text>
+            <path class="eq-arrow eq-arrow--git eq-arrow--ptr" d="M381 160 L381 122" />
+            <text class="eq-lab" x="292" y="178">if red: git revert -m 1</text>
 
-            <path class="emp-sep" d="M16 204 L746 204" />
-            <text class="emp-tz" x="16" y="226">Who runs it</text>
-            <text class="emp-t2" x="16" y="250">my machine, in dry run,</text>
-            <text class="emp-t2" x="16" y="268">to test my change</text>
-            <text class="emp-t2" x="276" y="250">my machine too, to try the</text>
-            <text class="emp-t2" x="276" y="268">upcoming version before sharing</text>
-            <text class="emp-t2" x="536" y="250">everyone, throughout</text>
-            <text class="emp-t2" x="536" y="268">the competition</text>
+            <path class="eq-sep" d="M16 204 L746 204" />
+            <text class="eq-tz" x="16" y="226">Who runs it</text>
+            <text class="eq-t2" x="16" y="250">my machine, in dry run,</text>
+            <text class="eq-t2" x="16" y="268">to test my change</text>
+            <text class="eq-t2" x="276" y="250">my machine too, to try the</text>
+            <text class="eq-t2" x="276" y="268">upcoming version before sharing</text>
+            <text class="eq-t2" x="536" y="250">everyone,</text>
+            <text class="eq-t2" x="536" y="268">at all times</text>
           </svg>
-          <figcaption>An improvement goes from a branch to <code class="emp-inline">staging</code>, then to <code class="emp-inline">main</code>. Everyone runs <code class="emp-inline">main</code> and tests what comes before it on their own copy.</figcaption>
+          <figcaption>An improvement goes from a branch to <code class="eq-inline">staging</code>, then to <code class="eq-inline">main</code>. Everyone runs <code class="eq-inline">main</code> and tests what comes before it on their own copy.</figcaption>
         </figure>
 
         <h3>The life of an improvement</h3>
-        <ol class="emp-etapes">
-          <li><strong>One issue, one branch.</strong> A feature maps to an issue. The branch starts from the latest <code class="emp-inline">staging</code> and is named <code class="emp-inline">name/topic</code>.</li>
+        <ol class="eq-etapes">
+          <li><strong>One issue, one branch.</strong> A feature maps to an issue. The branch starts from the latest <code class="eq-inline">staging</code> and is named <code class="eq-inline">name/topic</code>.</li>
           <li><strong>One change only.</strong> A prompt, a threshold, a source or a flow: never two at once.</li>
-          <li><strong>Test at home.</strong> The tests pass on the author’s machine, then a dry run: a real research on a market, a draft reviewed, and nothing leaves.</li>
-          <li><strong>A PR to <code class="emp-inline">staging</code>,</strong> linked to the issue. The author merges it themselves once the tests are green.</li>
-          <li><strong>Promotion to <code class="emp-inline">main</code></strong> happens after an integration check. The author never integrates their own PR.</li>
+          <li><strong>Test at home.</strong> The tests pass on the author’s machine, then a dry run: a real research on a market, a draft reviewed, and nothing is delivered.</li>
+          <li><strong>A PR to <code class="eq-inline">staging</code>,</strong> linked to the issue. The author merges it themselves once the tests are green.</li>
+          <li><strong>Promotion to <code class="eq-inline">main</code></strong> happens after an integration check. The author never integrates their own PR.</li>
         </ol>
 
         <h3>Two copies on every machine: the reference and the trial</h3>
         <p>
-          Everyone runs <code class="emp-inline">main</code>, the validated version, to do their work. But
-          everyone also has, alongside, a copy of <code class="emp-inline">staging</code> on which they apply their
+          Everyone runs <code class="eq-inline">main</code>, the validated version, to do their work. But
+          everyone also has, alongside, a copy of <code class="eq-inline">staging</code> on which they apply their
           local changes. That is where an idea is tried, in dry run, before being shared. A change therefore
           reaches the branch everyone runs only after going through two filters: its author’s trials, then the
           integration check.
@@ -343,32 +353,32 @@
 
         <h3>The integration check</h3>
         <p>
-          Before a version enters <code class="emp-inline">main</code>, a scripted check runs five verifications,
+          Before a version enters <code class="eq-inline">main</code>, a scripted check runs five verifications,
           in this order:
         </p>
-        <ol class="emp-etapes">
+        <ol class="eq-etapes">
           <li><strong>Separation of roles and pace:</strong> the author is not the integrator, no more than five integrations a day, and none in the two hours before the deadline of a market in progress.</li>
           <li><strong>Protected zones.</strong> If one is touched, the check stops and waits for the owner, merging and undoing nothing.</li>
-          <li><strong>The full tests,</strong> engine then interface, in a temporary worktree of <code class="emp-inline">staging</code>.</li>
-          <li><strong>Replay:</strong> past drafts and verdicts go back through the gatekeeper. No rightly rejected draft may become sendable, and a category’s success rate must not drop.</li>
+          <li><strong>The full tests,</strong> engine then interface, in a temporary worktree of <code class="eq-inline">staging</code>.</li>
+          <li><strong>Replay:</strong> past drafts and their feedback go back through the gatekeeper. No rightly rejected draft may become deliverable, and a category’s success rate must not drop.</li>
           <li><strong>The publication check,</strong> which looks for secrets among other things.</li>
         </ol>
         <p>
-          All green: <code class="emp-inline">git merge --no-ff</code> of <code class="emp-inline">staging</code> into
-          <code class="emp-inline">main</code> and a tag. Any red point: the faulty merge is undone <strong>on
-          <code class="emp-inline">staging</code></strong> with <code class="emp-inline">git revert -m 1</code>, never with
-          <code class="emp-inline">reset</code> or <code class="emp-inline">push --force</code>, so the history and
+          All green: <code class="eq-inline">git merge --no-ff</code> of <code class="eq-inline">staging</code> into
+          <code class="eq-inline">main</code> and a tag. Any red point: the faulty merge is undone <strong>on
+          <code class="eq-inline">staging</code></strong> with <code class="eq-inline">git revert -m 1</code>, never with
+          <code class="eq-inline">reset</code> or <code class="eq-inline">push --force</code>, so the history and
           other people’s work stay intact. Pushing to the remote stays a human decision, taken by the owner from
           their own machine.
         </p>
 
         <h3>Why only one change at a time</h3>
         <p>
-          An agent’s improvements are judged on competition verdicts, which arrive slowly. If two changes touch
-          the same agent before those verdicts are in, it becomes impossible to tell which one moved the results
-          up or down. The rule is therefore to wait for three measured verdicts before integrating a second
+          An agent’s improvements are judged on measured feedback from the consumer (the bot’s results, campaign performance), which arrives slowly. If two changes touch
+          the same agent before that feedback is in, it becomes impossible to tell which one moved the results
+          up or down. The rule is therefore to wait for three measured pieces of feedback before integrating a second
           change on the same agent. Prompts carry a version fingerprint computed automatically, and the tag on
-          <code class="emp-inline">main</code> freezes the exact state of every file: going back to an earlier
+          <code class="eq-inline">main</code> freezes the exact state of every file: going back to an earlier
           version takes a single command.
         </p>
 
@@ -376,7 +386,7 @@
         <div class="regles-dures">
           <p class="regles-titre">Never without the owner</p>
           <ul>
-            <li>The submission path to the competition, idempotency and the opening of the real mode.</li>
+            <li>The delivery path to the consumer, idempotency and the opening of the real mode.</li>
             <li>The gatekeeper’s official rules and their source excerpts.</li>
             <li>Keys, environment files, the shared database schema and its row-level rights.</li>
             <li>The CI configuration, the publication check and the file holding these rules.</li>
@@ -390,7 +400,7 @@
         <p>
           Each member works with a coding assistant, so the rules are written for it as much as for them: read
           the guides before changing an agent or a flow, never read or display an environment file, never push to
-          <code class="emp-inline">main</code>, never open the real mode, never touch a protected zone. To keep it
+          <code class="eq-inline">main</code>, never open the real mode, never touch a protected zone. To keep it
           simple, <strong>each step of a flow describes itself</strong> in a declaration file: a step added by a
           PR shows up in the interface and in the live graph without changing the console.
         </p>
@@ -406,56 +416,56 @@
           detail.</strong> Everything else found its own tier.
         </p>
         <div class="table-defile">
-          <table class="emp-table">
+          <table class="eq-table">
             <caption>What each tier carries, and what it never carries</caption>
             <thead><tr><th scope="col">Tier</th><th scope="col">It carries</th><th scope="col">It never carries</th><th scope="col">Cadence</th></tr></thead>
             <tbody>
               <tr><th scope="row">Supabase<br /><code>cp.*</code></th><td>presence, current state per market, pointers to artifacts, revision counters</td><td>large texts, histories, full probes, drafts</td><td>counters at most every 30&nbsp;s; writes only when the state changes</td></tr>
               <tr><th scope="row">Local SQLite</th><td>drafts, journal, research dossiers, archives, caches</td><td>nothing leaves as is: never read remotely</td><td>immediate, on every action</td></tr>
-              <tr><th scope="row">GitHub<br />(private repo)</th><td>filtered JSON artifacts: probes, evidence, full drafts, dossiers</td><td>secrets, local paths, tight polling</td><td>in batches, every 30&nbsp;minutes by default</td></tr>
+              <tr><th scope="row">GitHub<br />(private repo)</th><td>filtered JSON artifacts: probes, sources read, full drafts, dossiers</td><td>secrets, local paths, tight polling</td><td>in batches, every 30&nbsp;minutes by default</td></tr>
             </tbody>
           </table>
         </div>
 
-        <figure class="emp-fig" id="schema-etages">
+        <figure class="eq-fig" id="schema-etages">
           <svg viewBox="0 0 760 340" role="img" aria-labelledby="schema-titre schema-desc">
-            <title id="schema-titre">The three storage tiers of EMP</title>
+            <title id="schema-titre">The three storage tiers</title>
             <desc id="schema-desc">A machine holds a local SQLite database and filtered JSON artifacts. The artifacts leave in batches for a private GitHub repository. The machine sends a short state to Supabase and reads its revision counters. Supabase holds pointers to the artifacts in GitHub.</desc>
 
-            <rect class="emp-zone" x="14" y="20" width="262" height="300" rx="14" />
-            <text class="emp-tz" x="30" y="44">Each machine</text>
-            <rect class="emp-box emp-box--local" x="34" y="66" width="222" height="82" rx="10" />
-            <text class="emp-t1" x="50" y="96">Local SQLite</text>
-            <text class="emp-t2" x="50" y="118">drafts, journal, dossiers</text>
-            <text class="emp-t2" x="50" y="136">working source</text>
-            <rect class="emp-box emp-box--local" x="34" y="176" width="222" height="82" rx="10" />
-            <text class="emp-t1" x="50" y="206">Filtered JSON artifacts</text>
-            <text class="emp-t2" x="50" y="228">secrets and paths removed</text>
-            <text class="emp-t2" x="50" y="246">before any write</text>
-            <path class="emp-arrow" d="M145 148 L145 174" />
+            <rect class="eq-zone" x="14" y="20" width="262" height="300" rx="14" />
+            <text class="eq-tz" x="30" y="44">Each machine</text>
+            <rect class="eq-box eq-box--local" x="34" y="66" width="222" height="82" rx="10" />
+            <text class="eq-t1" x="50" y="96">Local SQLite</text>
+            <text class="eq-t2" x="50" y="118">drafts, journal, dossiers</text>
+            <text class="eq-t2" x="50" y="136">working source</text>
+            <rect class="eq-box eq-box--local" x="34" y="176" width="222" height="82" rx="10" />
+            <text class="eq-t1" x="50" y="206">Filtered JSON artifacts</text>
+            <text class="eq-t2" x="50" y="228">secrets and paths removed</text>
+            <text class="eq-t2" x="50" y="246">before any write</text>
+            <path class="eq-arrow" d="M145 148 L145 174" />
 
-            <rect class="emp-box emp-box--gh" x="440" y="30" width="306" height="86" rx="10" />
-            <text class="emp-t1" x="458" y="62">GitHub · private repository</text>
-            <text class="emp-t2" x="458" y="84">large shared artifacts, per market and date</text>
-            <text class="emp-t2" x="458" y="102">never queried in a loop</text>
+            <rect class="eq-box eq-box--gh" x="440" y="30" width="306" height="86" rx="10" />
+            <text class="eq-t1" x="458" y="62">GitHub · private repository</text>
+            <text class="eq-t2" x="458" y="84">large shared artifacts, per market and date</text>
+            <text class="eq-t2" x="458" y="102">never queried in a loop</text>
 
-            <rect class="emp-box emp-box--sb" x="440" y="224" width="306" height="96" rx="10" />
-            <text class="emp-t1" x="458" y="256">Supabase · cp schema</text>
-            <text class="emp-t2" x="458" y="278">presence · state per market</text>
-            <text class="emp-t2" x="458" y="296">pointers · revision counters</text>
+            <rect class="eq-box eq-box--sb" x="440" y="224" width="306" height="96" rx="10" />
+            <text class="eq-t1" x="458" y="256">Supabase · cp schema</text>
+            <text class="eq-t2" x="458" y="278">presence · state per market</text>
+            <text class="eq-t2" x="458" y="296">pointers · revision counters</text>
 
-            <path class="emp-arrow emp-arrow--gh" d="M256 200 C 350 200, 350 74, 438 74" />
-            <text class="emp-lab" x="300" y="150">in batches</text>
-            <text class="emp-lab" x="300" y="166">30 min</text>
+            <path class="eq-arrow eq-arrow--gh" d="M256 200 C 350 200, 350 74, 438 74" />
+            <text class="eq-lab" x="300" y="150">in batches · 30 min</text>
+            <text class="eq-lab" x="300" y="166">GitHub API (engine)</text>
 
-            <path class="emp-arrow emp-arrow--sb" d="M256 262 L438 252" />
-            <text class="emp-lab" x="272" y="246">short state</text>
-            <path class="emp-arrow emp-arrow--sb" d="M438 298 L256 298" />
-            <text class="emp-lab" x="272" y="316">counters · 30 s</text>
+            <path class="eq-arrow eq-arrow--sb" d="M256 262 L438 252" />
+            <text class="eq-lab" x="272" y="246">short state · SQL</text>
+            <path class="eq-arrow eq-arrow--sb" d="M438 298 L256 298" />
+            <text class="eq-lab" x="272" y="316">counters · 30 s · SQL</text>
 
-            <path class="emp-arrow emp-arrow--gh emp-arrow--ptr" d="M650 222 L650 118" />
-            <text class="emp-lab" x="662" y="160">pointer</text>
-            <text class="emp-lab" x="662" y="176">github:…@sha:path</text>
+            <path class="eq-arrow eq-arrow--gh eq-arrow--ptr" d="M650 222 L650 118" />
+            <text class="eq-lab" x="662" y="160">pointer</text>
+            <text class="eq-lab" x="662" y="176">github:…@sha:path</text>
           </svg>
           <figcaption>The detail is written locally first, then shared in batches; Supabase only receives a short state and a pointer.</figcaption>
         </figure>
@@ -484,27 +494,45 @@
           exchange, the label says what is travelling, and the list underneath tells each step. <strong>Pause</strong>,
           <strong>Next</strong> and <strong>Replay</strong> let you take it apart.
         </p>
-        <div class="emp-sim" id="emp-sim" aria-label="Animated simulator of EMP scenarios">
+        <div class="eq-sim" id="eq-sim" aria-label="Animated simulator of the scenarios">
           <noscript><p>The animated simulator needs JavaScript. The same rules are described in the sections of this article.</p></noscript>
-          <div class="emp-sim-barre">
-            <div class="emp-sim-onglets" role="tablist" aria-label="Scenarios"></div>
-            <div class="emp-sim-commandes">
-              <button type="button" class="emp-sim-cmd emp-sim-lecture" aria-pressed="false">Pause</button>
-              <button type="button" class="emp-sim-cmd emp-sim-suivant" disabled>Next</button>
-              <button type="button" class="emp-sim-cmd emp-sim-rejouer">Replay</button>
+          <div class="eq-sim-barre">
+            <div class="eq-sim-onglets" role="tablist" aria-label="Scenarios"></div>
+            <div class="eq-sim-commandes">
+              <button type="button" class="eq-sim-cmd eq-sim-lecture" aria-pressed="false">Pause</button>
+              <button type="button" class="eq-sim-cmd eq-sim-suivant" disabled>Next</button>
+              <button type="button" class="eq-sim-cmd eq-sim-rejouer">Replay</button>
             </div>
           </div>
-          <p class="emp-sim-legende" aria-live="polite"></p>
-          <div class="emp-sim-scene"></div>
-          <p class="emp-sim-astuce">On a phone, swipe the diagram sideways: it follows the exchange in progress.</p>
-          <ol class="emp-sim-etapes"></ol>
-          <ul class="emp-sim-legende-couleurs" aria-label="Colour legend">
+          <p class="eq-sim-legende" aria-live="polite"></p>
+          <div class="eq-sim-scene"></div>
+          <dl class="eq-sim-fiche is-vide" aria-live="polite"></dl>
+          <p class="eq-sim-astuce">On a phone, swipe the diagram sideways: it follows the exchange in progress.</p>
+          <ol class="eq-sim-etapes"></ol>
+          <ul class="eq-sim-legende-couleurs" aria-label="Colour legend">
             <li><i style="background:#34d399"></i>shared state, reference version</li>
             <li><i style="background:#a78bfa"></i>large exchanges, check</li>
             <li><i style="background:#38bdf8"></i>machine, reading</li>
             <li><i style="background:#fbbf24"></i>decision, reservation</li>
             <li><i style="background:#fb7185"></i>failure</li>
           </ul>
+        </div>
+        <h3>Who calls what, and by which means</h3>
+        <div class="table-defile">
+          <table class="eq-table">
+            <caption>The eight kinds of exchange in the application</caption>
+            <thead><tr><th scope="col">Caller</th><th scope="col">Target</th><th scope="col">Means</th><th scope="col">What travels</th><th scope="col">How often</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Browser</th><td>Local engine on the same machine</td><td>Local HTTP, never to the outside</td><td>interface actions and reads</td><td>on every click</td></tr>
+              <tr><th scope="row">Engine</th><td>Internet</td><td>HTTPS</td><td>web pages, feeds, public APIs</td><td>during the research</td></tr>
+              <tr><th scope="row">Engine</th><td>Supabase, shared tables</td><td>HTTPS · REST (PostgREST), on behalf of the member</td><td>reservations, requests, slots, team</td><td>on demand, behind a 120&nbsp;s cache and the counters</td></tr>
+              <tr><th scope="row">Engine</th><td>Supabase, <code>cp</code> schema</td><td>SQL over TLS, direct connection</td><td>presence, state per market, pointers, counters</td><td>heartbeat; counters at most every 30&nbsp;s</td></tr>
+              <tr><th scope="row">Engine</th><td>GitHub (private repo)</td><td>HTTPS · REST API, token limited to the repo</td><td>filtered artifacts, past drafts</td><td>in batches, every 30&nbsp;minutes</td></tr>
+              <tr><th scope="row">Engine</th><td>Consumer (bot, marketing tool)</td><td>HTTPS · secret key and idempotency key</td><td>signals delivered</td><td>at delivery</td></tr>
+              <tr><th scope="row">Human or coding assistant</th><td>GitHub</td><td>git over HTTPS, pull requests</td><td>code</td><td>on every improvement</td></tr>
+              <tr><th scope="row">Integration check</th><td>Local repository</td><td>local command, no network</td><td>tests, replay, merge</td><td>on every promotion</td></tr>
+              </tbody>
+          </table>
         </div>
         <p>Three things to take away from these scenarios:</p>
         <ul>
@@ -519,10 +547,10 @@
         <h2>The control plane: four tables, strict bounds</h2>
 
         <p>
-          The control plane is a <code class="emp-inline">cp</code> schema with four tables. Each has one row
+          The control plane is a <code class="eq-inline">cp</code> schema with four tables. Each has one row
           per tracked object, never a history.
         </p>
-        <dl class="emp-defs">
+        <dl class="eq-defs">
           <div><dt>cp.presence</dt><dd>One row per member: status (<code>idle</code>, <code>active</code>, <code>paused</code>, <code>offline</code>), current market, current action in at most 120&nbsp;characters. Updated on heartbeat or state change.</dd></div>
           <div><dt>cp.market_state</dt><dd>One row per market: state (from <code>watching</code> to <code>submitted</code>), owner, last signal summarised in at most 280&nbsp;characters, pointer to the relevant artifact.</dd></div>
           <div><dt>cp.artifact_refs</dt><dd>The pointers, without content: market, artifact type, storage (<code>github</code> or <code>local</code>), reference, short summary.</dd></div>
@@ -535,7 +563,7 @@
         <div class="regles-dures">
           <p class="regles-titre">Forbidden in <code>cp.*</code></p>
           <ul>
-            <li>The full text of a draft, a probe, a piece of evidence or a detailed reply.</li>
+            <li>The full text of a draft, a probe, a source read or a detailed reply.</li>
             <li>An attachment, a blob, a large JSON document.</li>
             <li>A secret, a token or an absolute machine path.</li>
           </ul>
@@ -546,10 +574,10 @@
           artifact in the private repository, frozen at a precise commit; or a row in the local database of the
           machine that produced it.
         </p>
-<pre class="emp-code"><code>github:&lt;organisation&gt;/&lt;private-repo&gt;@&lt;commit&gt;:markets/&lt;market&gt;/&lt;type&gt;/&lt;date&gt;/&lt;id&gt;.json
+<pre class="eq-code"><code>github:&lt;organisation&gt;/&lt;private-repo&gt;@&lt;commit&gt;:markets/&lt;market&gt;/&lt;type&gt;/&lt;date&gt;/&lt;id&gt;.json
 local:&lt;table&gt;:&lt;id&gt;</code></pre>
         <h3>The order of writes</h3>
-        <ol class="emp-etapes">
+        <ol class="eq-etapes">
           <li><strong>The detail first</strong>, in SQLite and in a filtered artifact file.</li>
           <li><strong>Sharing next</strong>, if sharing is enabled: the file goes to the private repository.</li>
           <li><strong>The control plane last</strong>: current state, pointer and short summary.</li>
@@ -559,7 +587,7 @@ local:&lt;table&gt;:&lt;id&gt;</code></pre>
           be replayable: a pointer is identified by (market, type, reference) and inserted only once, a more
           recent summary updates the existing row, and a connection dropped by the database pooler (sleep,
           network cut) is reopened and the operation retried once. A null character, accepted by SQLite but
-          rejected by PostgreSQL, is replaced before sending without touching the local content.
+          rejected by PostgreSQL, is replaced before writing without touching the local content.
         </p>
       </section>
 
@@ -569,7 +597,7 @@ local:&lt;table&gt;:&lt;id&gt;</code></pre>
 
         <p>
           On each machine, a local SQLite database is the working source. It holds thirteen tables prefixed
-          <code class="emp-inline">local_</code>: drafts, probes, research dossiers, journal, deep-research
+          <code class="eq-inline">local_</code>: drafts, probes, research dossiers, journal, deep-research
           archives, events, watch states, decisions, and others. It is never read remotely.
         </p>
         <p>
@@ -588,9 +616,8 @@ local:&lt;table&gt;:&lt;id&gt;</code></pre>
           <li><strong>No exception bubbles up</strong>: a failure does not interrupt the work in progress, the next attempt picks up.</li>
         </ul>
         <p>
-          Once the file is pushed, the pointer <code class="emp-inline">github:…@commit:path</code> is recorded
-          in <code class="emp-inline">cp.artifact_refs</code>. In local pilot mode, the heavy fields of
-          submissions (text, detailed reply, lesson) no longer go through Supabase at all: they live in a
+          Once the file is pushed, the pointer <code class="eq-inline">github:…@commit:path</code> is recorded
+          in <code class="eq-inline">cp.artifact_refs</code>. In local pilot mode, the heavy fields of deliveries (text, detailed reply, lesson) no longer go through Supabase at all: they live in a
           filtered local artifact, and the database only keeps light metadata.
         </p>
       </section>
@@ -602,9 +629,9 @@ local:&lt;table&gt;:&lt;id&gt;</code></pre>
         <p>
           Reducing what we store is not enough, we also have to reduce what we re-read. A time-to-live (TTL)
           cache lowers the throughput but cannot tell “nothing changed” from “the cache expired”: it re-reads
-          for nothing. Hence the change feed <code class="emp-inline">cp.revision</code>.
+          for nothing. Hence the change feed <code class="eq-inline">cp.revision</code>.
         </p>
-        <ol class="emp-etapes">
+        <ol class="eq-etapes">
           <li>Each shared table has a counter. <strong>A successful write increments it.</strong></li>
           <li>A machine reads <strong>all the counters in a single small request</strong>, at most every 30&nbsp;seconds.</li>
           <li>As long as a table’s counter has not moved, <strong>its cache is served without querying Supabase</strong>, even after the TTL has expired.</li>
@@ -621,7 +648,7 @@ local:&lt;table&gt;:&lt;id&gt;</code></pre>
           <strong>Intended degradation.</strong> If the counters table does not exist yet, or reading it fails,
           the mechanism disables itself and the TTL caches take over. A business write never fails because the
           change feed is missing: the increment is best-effort and blocks nothing. Rolling back is a single
-          command, <code class="emp-inline">drop table cp.revision</code>.
+          command, <code class="eq-inline">drop table cp.revision</code>.
         </div>
 
         <h3>The measurement</h3>
@@ -633,7 +660,7 @@ local:&lt;table&gt;:&lt;id&gt;</code></pre>
           <li><strong>104</strong> requests</li><li><strong>~13</strong> per minute</li><li><strong>292&nbsp;kB</strong> in total</li><li><strong>~36.5&nbsp;kB</strong> per minute</li>
         </ul>
         <div class="table-defile">
-          <table class="emp-table">
+          <table class="eq-table">
             <caption>Monthly egress projection from this measurement, by number of machines</caption>
             <thead><tr><th scope="col">Machines</th><th scope="col" class="num">Projected egress</th><th scope="col" class="num">Target</th></tr></thead>
             <tbody>
@@ -644,14 +671,13 @@ local:&lt;table&gt;:&lt;id&gt;</code></pre>
           </table>
         </div>
         <p>
-          The three biggest items in the measurement are cold loads after a restart (submissions, research
-          dossiers, watch states). The revision counters prevent them from repeating as long as the table does
+          The three biggest items in the measurement are cold loads after a restart (deliveries, research dossiers, watch states). The revision counters prevent them from repeating as long as the table does
           not change: the projection is therefore rather conservative.
         </p>
         <p>
           <strong>What this measurement does not say.</strong> It is eight minutes, on one machine, with a
           linear projection. The egress counter only sees REST calls: direct traffic to the
-          <code class="emp-inline">cp</code> schema does not appear in it (it is judged small, twelve counters
+          <code class="eq-inline">cp</code> schema does not appear in it (it is judged small, twelve counters
           and short pointers). And it assumes that <em>all</em> machines run the new code.
         </p>
       </section>
@@ -663,7 +689,7 @@ local:&lt;table&gt;:&lt;id&gt;</code></pre>
         <ul>
           <li><strong>No secrets in artifacts or in the shared database.</strong> The same filter applies before any artifact is written; it removes sensitive keys, recognised tokens and machine paths.</li>
           <li><strong>The shared database is protected.</strong> Any change to its schema requires the owner’s explicit approval, a versioned migration, a verified rollback and a prior test.</li>
-          <li><strong>We test locally first.</strong> A local Supabase instance (Docker) carries the same <code class="emp-inline">cp</code> schema. Exchanges between people are validated there, then the same migration is applied to the shared database.</li>
+          <li><strong>We test locally first.</strong> A local Supabase instance (Docker) carries the same <code class="eq-inline">cp</code> schema. Exchanges between people are validated there, then the same migration is applied to the shared database.</li>
           <li><strong>No big bang.</strong> The chosen principle is an incremental switch, table by table: write to both the old and the new place first, read the old one then the new one, and remove the old one only after measuring.</li>
         </ul>
         <p>
@@ -695,12 +721,12 @@ local:&lt;table&gt;:&lt;id&gt;</code></pre>
         <h2>Reusing the principle in your own system</h2>
 
         <p class="demo-avertissement">
-          <strong>No demo and no public repository.</strong> The EMP code is private. The principle itself does
+          <strong>No demo and no public repository.</strong> This application’s code is private. The principle itself does
           not depend on any of its particulars and carries over to any application that several people run
           locally.
         </p>
-        <ol class="emp-etapes">
-          <li><strong>Classify every piece of data by kind</strong>: code and method, team state, large working documents, submissions. Choose its channel by who reads it, how fast, and whether history matters.</li>
+        <ol class="eq-etapes">
+          <li><strong>Classify every piece of data by kind</strong>: code and method, team state, large working documents, deliveries. Choose its channel by who reads it, how fast, and whether history matters.</li>
           <li><strong>One reference branch that everyone runs, with a trial queue in front of it.</strong> Each change is born on its own branch, is tested on a local copy of the queue, then goes through a PR before reaching the reference.</li>
           <li><strong>Give the shared database a size contract</strong>: one row per object, short fields, and a list of what never goes in.</li>
           <li><strong>Replace the content with a pointer</strong>, and write the detail before the pointer.</li>
@@ -751,8 +777,8 @@ local:&lt;table&gt;:&lt;id&gt;</code></pre>
   <script>
     document.getElementById("y").textContent = new Date().getFullYear();
   </script>
-  <script src="/blog/assets/emp/scenarios.js?v=a569bd7b" defer></script>
-  <script src="/assets/gemini.js?v=83268093" defer></script>
+  <script src="/blog/assets/architecture-locale/scenarios.js?v=44b37d32" defer></script>
+  <script src="/assets/gemini.js?v=6a3ef84b" defer></script>
   <script src="/assets/article-gemini.js?v=12282583" defer></script>
 </body>
 </html>

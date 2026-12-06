@@ -1,0 +1,103 @@
+/* Article « application locale à plusieurs » : schéma des trois étages, tableaux, bloc de code. Jetons de gemini.css (--ink, --line, --accent…). */
+.eq-fig { margin: 1.6rem 0; padding: 0.75rem 0.5rem 0.25rem; border: 1px solid var(--line); border-radius: var(--radius, 14px); background: var(--surface); }
+.eq-fig { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.eq-fig svg { display: block; width: 100%; min-width: 600px; height: auto; }
+.eq-fig figcaption { position: sticky; left: 0; }
+.eq-fig figcaption { padding: 0.5rem 0.75rem 0.7rem; font-size: 0.84rem; color: var(--muted); }
+
+.eq-zone { fill: rgba(148, 163, 184, 0.05); stroke: var(--line-strong); stroke-dasharray: 5 4; }
+.eq-box { fill: var(--ink-2); stroke: var(--line-strong); stroke-width: 1; }
+.eq-box--local { stroke: var(--accent); }
+.eq-box--gh { stroke: var(--purple); }
+.eq-box--sb { stroke: var(--emerald); }
+.eq-t1 { fill: var(--paper); font-family: var(--display); font-size: 15px; font-weight: 600; }
+.eq-t2 { fill: var(--muted); font-family: var(--body); font-size: 12px; }
+.eq-tz { fill: var(--faint); font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; }
+.eq-lab { fill: var(--fog); font-family: var(--mono); font-size: 11px; }
+.eq-arrow { fill: none; stroke: var(--accent); stroke-width: 1.6; marker-end: url(#eq-tip); }
+.eq-arrow--gh { stroke: var(--purple); marker-end: url(#eq-tip-gh); }
+.eq-arrow--sb { stroke: var(--emerald); marker-end: url(#eq-tip-sb); }
+.eq-arrow--ptr { stroke-dasharray: 4 4; }
+.eq-tip { fill: var(--accent); }
+.eq-tip-gh { fill: var(--purple); }
+.eq-tip-sb { fill: var(--emerald); }
+
+.table-defile { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 1.1rem 0; }
+.eq-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+.eq-table caption { padding: 0 0 0.5rem; text-align: left; font-size: 0.84rem; color: var(--muted); caption-side: top; }
+.eq-table th, .eq-table td { padding: 0.5rem 0.6rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+.eq-table thead th { font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--faint); border-bottom-color: var(--line-strong); }
+.eq-table tbody th { font-weight: 600; color: var(--paper); }
+.eq-table td.num, .eq-table th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.eq-table .is-petit td, .eq-table .is-petit th { color: var(--emerald); }
+.eq-table .is-gros td, .eq-table .is-gros th { color: var(--amber); }
+
+pre.eq-code { margin: 1.1rem 0; padding: 0.9rem 1.1rem; overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--ink-2); color: var(--fog); font-family: var(--mono); font-size: 0.82rem; line-height: 1.55; }
+code.eq-inline, .eq-table code, .eq-defs code { font-family: var(--mono); font-size: 0.88em; color: var(--accent); }
+
+.eq-defs { display: grid; gap: 0.7rem; margin: 1.2rem 0; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.eq-defs > div { padding: 0.85rem 1rem; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.eq-defs dt { margin: 0 0 0.25rem; font-family: var(--mono); font-size: 0.86rem; color: var(--accent); }
+.eq-defs dd { margin: 0; font-size: 0.9rem; color: var(--muted); }
+
+.eq-etapes { list-style: none; margin: 1.2rem 0; padding: 0; display: grid; gap: 0.6rem; counter-reset: emp; }
+.eq-etapes li { counter-increment: emp; position: relative; padding: 0.7rem 0.9rem 0.7rem 2.9rem; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); font-size: 0.93rem; color: var(--muted); }
+.eq-etapes li::before { content: counter(emp); position: absolute; left: 0.8rem; top: 0.7rem; width: 1.6rem; height: 1.6rem; display: flex; align-items: center; justify-content: center; border-radius: 7px; background: var(--accent-soft); color: var(--accent); font-family: var(--mono); font-size: 0.8rem; font-weight: 700; }
+.eq-etapes strong { color: var(--paper); }
+
+/* Schéma de la stratégie git */
+.eq-box--git { stroke: var(--amber); }
+.eq-box--main { stroke: var(--emerald); stroke-width: 1.6; }
+.eq-arrow--git { stroke: var(--amber); marker-end: url(#eq-tip-git); }
+.eq-tip-git { fill: var(--amber); }
+.eq-sep { stroke: var(--line); stroke-dasharray: 3 4; fill: none; }
+
+/* ===== Simulateur animé (scenarios.js) ===== */
+.eq-sim { margin: 1.6rem 0 2rem; padding: 1rem 1rem 1.25rem; border: 1px solid var(--line); border-radius: 18px; background: linear-gradient(180deg, rgba(19, 26, 46, 0.85), rgba(7, 11, 20, 0.9)); }
+.eq-sim-barre { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.75rem; }
+.eq-sim-onglets { display: flex; flex-wrap: wrap; gap: 0.4rem; flex: 1 1 28rem; }
+.eq-sim-onglet, .eq-sim-cmd { cursor: pointer; font: inherit; font-size: 0.82rem; line-height: 1.2; padding: 0.38rem 0.8rem; border: 1px solid var(--line-strong); border-radius: 999px; background: transparent; color: var(--muted); transition: color 0.15s, border-color 0.15s, background 0.15s; }
+.eq-sim-onglet:hover, .eq-sim-cmd:hover { color: var(--paper); border-color: var(--accent); }
+.eq-sim-onglet.is-active { color: var(--paper); border-color: var(--accent); background: var(--accent-soft); }
+.eq-sim-onglet:focus-visible, .eq-sim-cmd:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.eq-sim-cmd:disabled { opacity: 0.4; cursor: default; }
+.eq-sim-cmd:disabled:hover { color: var(--muted); border-color: var(--line-strong); }
+.eq-sim-commandes { display: flex; gap: 0.4rem; }
+.eq-sim-legende { margin: 0 0 0.75rem; min-height: 2.8em; color: var(--fog); font-size: 0.95rem; }
+.eq-sim-scene { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.eq-sim-svg { display: block; width: 100%; min-width: 640px; height: auto; font-family: var(--body); }
+
+.eq-sim-boite { fill: #0f1729; stroke: rgba(232, 236, 244, 0.18); }
+.eq-sim-titre-noeud { fill: var(--paper); font-size: 17px; font-weight: 600; }
+.eq-sim-sous { fill: var(--muted); font-size: 12.5px; }
+.eq-sim-noeud { transition: opacity 0.4s; }
+.eq-sim-noeud.is-muet { opacity: 0.32; }
+.eq-sim-noeud.is-pulse .eq-sim-boite { animation: eq-sim-pulse 0.9s ease-out; }
+@keyframes eq-sim-pulse { 0% { stroke: #fff; stroke-width: 3; } 100% { stroke: rgba(232, 236, 244, 0.18); stroke-width: 1; } }
+.eq-sim-chemin { fill: none; stroke: rgba(232, 236, 244, 0.13); stroke-width: 2; stroke-dasharray: 5 7; transition: stroke 0.4s; }
+.eq-sim-chemin.is-actif { stroke-width: 2.5; stroke-dasharray: none; stroke-opacity: 0.55; }
+.eq-sim-fleche { pointer-events: none; }
+.eq-sim-trace { stroke-width: 3.5; stroke-linecap: round; }
+.eq-sim-etiq { font-family: var(--mono); font-size: 12.5px; font-weight: 500; }
+.eq-sim-badge { font-family: var(--mono); font-size: 12px; font-weight: 600; }
+
+.eq-sim-etapes { margin: 1rem 0 0; padding-left: 1.4rem; color: var(--muted); font-size: 0.93rem; }
+.eq-sim-etapes li { margin: 0.4rem 0; transition: color 0.3s; }
+.eq-sim-etapes li.is-done { color: var(--fog); }
+.eq-sim-etapes li.is-current { color: var(--paper); font-weight: 600; }
+.eq-sim-etapes li.is-current::marker { color: var(--accent); }
+.eq-sim-legende-couleurs { display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem; margin: 0.9rem 0 0; padding: 0; list-style: none; font-size: 0.82rem; color: var(--muted); }
+.eq-sim-legende-couleurs li { display: inline-flex; align-items: center; gap: 0.4rem; margin: 0; }
+.eq-sim-legende-couleurs i { width: 0.7rem; height: 0.7rem; border-radius: 3px; display: inline-block; }
+@media (prefers-reduced-motion: reduce) { .eq-sim-noeud.is-pulse .eq-sim-boite { animation: none; } }
+
+.eq-sim-astuce { display: none; margin: 0.5rem 0 0; font-size: 0.8rem; color: var(--faint); }
+@media (max-width: 720px) { .eq-sim-astuce { display: block; } }
+
+/* Fiche de l'échange (qui appelle, moyen, contenu, cadence) */
+.eq-sim-fiche { --eq-fiche: #38bdf8; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0.6rem; margin: 0.9rem 0 0; padding: 0.8rem 0.9rem; border: 1px solid var(--line); border-left: 3px solid var(--eq-fiche); border-radius: 12px; background: rgba(13, 19, 34, 0.7); }
+.eq-sim-fiche.is-vide { display: block; border-left-color: var(--line-strong); }
+.eq-sim-fiche.is-vide p { margin: 0; font-size: 0.86rem; color: var(--faint); }
+.eq-sim-fiche div { min-width: 0; }
+.eq-sim-fiche dt { margin: 0 0 0.15rem; font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint); }
+.eq-sim-fiche dd { margin: 0; font-size: 0.88rem; line-height: 1.4; color: var(--fog); overflow-wrap: anywhere; }

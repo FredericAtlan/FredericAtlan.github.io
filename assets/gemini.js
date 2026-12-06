@@ -67,7 +67,7 @@
     var liste = [
       { g: T("Projets", "Projects"), l: T("Omni-Escrow — étude d’architecture", "Omni-Escrow — architecture study"), m: "article", k: "escrow web3 solidity reactive sepolia", a: aller(base + "blog/omni-escrow.html") },
       { g: T("Projets", "Projects"), l: T("Omni-Escrow — code et revues de sécurité", "Omni-Escrow — code and security reviews"), m: "GitHub ↗", k: "code foundry github audit", a: externe("https://github.com/FredericAtlan/omni-escrow") },
-      { g: T("Projets", "Projects"), l: "EMP — " + T("application locale à plusieurs", "locally run team application"), m: "article", k: "emp evidence mining git staging postgres supabase architecture scenarios", a: aller(base + "blog/emp-architecture-controle-minimal.html") },
+      { g: T("Projets", "Projects"), l: T("Application locale à plusieurs", "Locally run team application"), m: "article", k: "veille git staging postgres supabase architecture scenarios trading marketing", a: aller(base + "blog/application-locale-a-plusieurs.html") },
       { g: T("Projets", "Projects"), l: "STTNS — " + T("décider ce qu’on code", "deciding what gets coded"), m: "article", k: "sttns persona produit decision", a: aller(base + "blog/sttns-decision-os.html") },
       { g: T("Projets", "Projects"), l: "CycleGen — " + T("cycles de conduite", "driving cycles"), m: "article", k: "cyclegen python vehicule simulation", a: aller(base + "blog/cyclegen-architecture-pipeline.html") }
     ];

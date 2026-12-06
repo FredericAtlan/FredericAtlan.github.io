@@ -4,16 +4,21 @@
     "projet": {
       "label": "projet",
       "description": "Articles centrés sur un livrable / produit."
+    },
+    "architecture": {
+      "label": "architecture",
+      "description": "Articles centrés sur un découpage d’architecture : flux de données, arbitrages et limites."
     }
   },
   "articles": [
     {
-      "id": "emp-architecture-controle-minimal",
-      "title": "Evidence Mining Platform — coordonner une application locale à plusieurs, sans la déployer",
-      "path": "./emp-architecture-controle-minimal.html",
+      "id": "application-locale-a-plusieurs",
+      "title": "Une application locale à plusieurs : coordonner des machines de veille sans la déployer",
+      "path": "./application-locale-a-plusieurs.html",
       "date": "2026-12-06",
-      "summary": "Une application que personne ne déploie : chacun la fait tourner en local, la modifie et la partage. Le code passe par git (branche, staging, main — chacun exécute main et teste sa modification sur une copie de staging), l’état de l’équipe par une base Postgres minimale, les gros documents par un dépôt privé. Neuf scénarios animés (demande de marché, passage de témoin, reprise, panne, contribution au code), une mesure et des limites par priorité.",
+      "summary": "Des machines font de la veille sur Internet pour alimenter un bot de trading ou des stratégies marketing, sans serveur à héberger : le code circule par git (branche, staging, main), l’état de l’équipe par une base Postgres minimale, les gros documents par un dépôt privé. Qui appelle quoi, par quel moyen, et neuf scénarios animés.",
       "tags": [
+        "architecture",
         "projet"
       ]
     },

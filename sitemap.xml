@@ -67,15 +67,27 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://fredericatlan.github.io/blog/emp-architecture-controle-minimal.html</loc>
+    <loc>https://fredericatlan.github.io/blog/application-locale-a-plusieurs.html</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://fredericatlan.github.io/en/blog/emp-architecture-controle-minimal.html</loc>
+    <loc>https://fredericatlan.github.io/en/blog/application-locale-a-plusieurs.html</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://fredericatlan.github.io/blog/tags/architecture.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://fredericatlan.github.io/en/blog/tags/architecture.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
   </url>
 </urlset>
