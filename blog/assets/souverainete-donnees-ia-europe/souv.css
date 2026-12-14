@@ -21,7 +21,7 @@ code.sv-code { font-family: var(--mono); font-size: 0.88em; color: var(--accent)
 .sv-auteur { border-left-color: var(--amber); }
 .sv-auteur strong:first-child { color: var(--amber); }
 
-.sv-chiffres { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.7rem; margin: 1.3rem 0; padding: 0; list-style: none; }
+.sv-chiffres { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); gap: 0.7rem; margin: 1.3rem 0; padding: 0; list-style: none; }
 .sv-chiffres li { padding: 0.85rem 1rem; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
 .sv-chiffres strong { display: block; font-family: var(--display); font-size: 1.55rem; line-height: 1.15; color: var(--paper); font-variant-numeric: tabular-nums; }
 .sv-chiffres span { display: block; margin-top: 0.3rem; font-size: 0.84rem; color: var(--muted); }
@@ -50,7 +50,7 @@ code.sv-code { font-family: var(--mono); font-size: 0.88em; color: var(--accent)
 .sv-etapes li::before { content: counter(svn); position: absolute; left: 0.8rem; top: 0.7rem; width: 1.6rem; height: 1.6rem; display: flex; align-items: center; justify-content: center; border-radius: 7px; background: var(--accent-soft); color: var(--accent); font-family: var(--mono); font-size: 0.8rem; font-weight: 600; }
 .sv-etapes strong { color: var(--paper); }
 
-.sv-defs { display: grid; gap: 0.7rem; margin: 1.2rem 0; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.sv-defs { display: grid; gap: 0.7rem; margin: 1.2rem 0; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); }
 .sv-defs > div { padding: 0.85rem 1rem; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
 .sv-defs dt { margin: 0 0 0.25rem; font-family: var(--mono); font-size: 0.86rem; color: var(--accent); }
 .sv-defs dd { margin: 0; font-size: 0.9rem; color: var(--muted); }
@@ -75,7 +75,7 @@ code.sv-code { font-family: var(--mono); font-size: 0.88em; color: var(--accent)
 .sv-sim { margin: 1.6rem 0 2rem; padding: 1rem 1rem 1.25rem; border: 1px solid var(--line); border-radius: 18px; background: linear-gradient(180deg, rgba(19, 26, 46, 0.85), rgba(7, 11, 20, 0.9)); }
 .sv-sim h3 { margin-top: 0; }
 .sv-sim-note { margin: 0 0 0.9rem; font-size: 0.86rem; color: var(--muted); }
-.sv-sim-grille { display: grid; gap: 1rem 1.4rem; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); align-items: start; }
+.sv-sim-grille { display: grid; gap: 1rem 1.4rem; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); align-items: start; }
 .sv-sim-barre { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.9rem; }
 .sv-btn { cursor: pointer; font: inherit; font-size: 0.82rem; line-height: 1.2; padding: 0.38rem 0.8rem; border: 1px solid var(--line-strong); border-radius: 999px; background: transparent; color: var(--muted); }
 .sv-btn:hover { color: var(--paper); border-color: var(--accent); }
@@ -190,7 +190,7 @@ body.art .article-main section > ul > li + li { margin-top: 0.3rem; }
 .sv-c-ochre-clair { fill: #f3e3bb; }
 
 .sv-abbr { text-decoration: underline dotted; text-underline-offset: 2px; cursor: help; }
-.sv-defs--sigles { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+.sv-defs--sigles { grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr)); }
 
 /* Renvois vers les lectures de référence (annexe) : icône de livre ouvert */
 .sv-renvoi { margin: 0.2rem 0 1.1rem; font-size: 0.88rem; color: var(--muted, #5b6470); }
