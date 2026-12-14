@@ -232,11 +232,11 @@
 }
 @media (hover: none), (prefers-reduced-motion: reduce) { .gx-card--une:hover > .gx-card-visuel img { transform: none; } }
 
-/* Fond de l'accueil : un portrait de groupe réduit à ses contours, très atténué, qui s'efface vers le bas et vers la gauche.
+/* Fond de l'accueil : un portrait de groupe réduit à ses contours, ancré en bas de l'écran, qui s'efface vers le haut et vers la gauche.
    Le conteneur coupe ce qui dépasse : aucun défilement horizontal. */
-.gx-fond { position: absolute; z-index: 0; top: 2.5rem; left: 0; right: 0; height: min(643px, 46vw); overflow: hidden; pointer-events: none; }
-.gx-fond::before { content: ""; position: absolute; top: 0; right: -4vw; width: min(1500px, 108vw); aspect-ratio: 1500 / 643; background: url("/assets/fond-groupe.webp") no-repeat right top / contain; opacity: 0.34;
-  -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 48%, transparent 96%), linear-gradient(to right, transparent 0, #000 28%); -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(to bottom, #000 0, #000 48%, transparent 96%), linear-gradient(to right, transparent 0, #000 28%); mask-composite: intersect; }
-@media (max-width: 900px) { .gx-fond { top: 4.5rem; height: 70vw; } .gx-fond::before { right: -30vw; width: 150vw; opacity: 0.16; } }
+.gx-fond { position: fixed; z-index: 0; left: 0; right: 0; bottom: 0; height: min(643px, 46vw); overflow: hidden; pointer-events: none; }
+.gx-fond::before { content: ""; position: absolute; bottom: 0; right: -4vw; width: min(1500px, 108vw); aspect-ratio: 1500 / 643; background: url("/assets/fond-groupe.webp") no-repeat right bottom / contain; opacity: 0.62;
+  -webkit-mask-image: linear-gradient(to top, #000 0, #000 55%, transparent 100%), linear-gradient(to right, transparent 0, #000 26%); -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to top, #000 0, #000 55%, transparent 100%), linear-gradient(to right, transparent 0, #000 26%); mask-composite: intersect; }
+@media (max-width: 900px) { .gx-fond { height: 80vw; } .gx-fond::before { right: -30vw; width: 150vw; opacity: 0.4; } }
 @media print { .gx-fond { display: none; } }
