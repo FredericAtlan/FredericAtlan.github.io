@@ -497,3 +497,9 @@ body.art.sv-hbr .article-main section > p.sv-etiq { text-indent: 0 !important; }
 body.art.sv-hbr .article-main section > p.sv-etiq > strong:first-child { font-family: var(--sans); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #333; margin-right: 0.4em; }
 body.art.sv-hbr .article-main section > p.sv-surcas { border-left: 3px solid var(--accent, #a3262a); padding-left: 1rem; }
 body.art.sv-hbr .article-main section > p.sv-surcas > strong:first-child { color: var(--accent, #a3262a); }
+
+/* Simulateur de diagnostic (clair) : veto, cas frontière, fiche */
+body.art.sv-hbr .sv-veto { color: #333; font-size: 0.85rem; }
+body.art.sv-hbr .sv-verdict .sv-alerte { border-left-color: #a3262a; color: #222; }
+body.art.sv-hbr .sv-fiche summary { color: #555; }
+body.art.sv-hbr .sv-fiche textarea { background: #fff; color: #222; border: 1px solid var(--line-strong); border-radius: 2px; }

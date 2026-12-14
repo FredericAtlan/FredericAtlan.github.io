@@ -75,12 +75,18 @@
       return { cur: cur, tgt: tgt, crit: crit, bc: bc, bt: bt };
     });
 
+    var vetoBox = el("input", { type: "checkbox", id: "sv-veto" });
+    gauche.appendChild(el("label", { "class": "sv-veto", "for": "sv-veto" }, [vetoBox, document.createTextNode(t("Veto extraterritorial actif : un composant essentiel peut être suspendu sur décision d’un État étranger, sans repli éprouvé", "Extraterritorial veto active: an essential component can be suspended by a foreign state’s decision, with no proven fallback"))]));
+    vetoBox.addEventListener("change", maj);
+
     var radar = svg("svg", { viewBox: "0 0 340 250", role: "img", "aria-label": t("Radar des six dimensions : niveau actuel et niveau cible", "Radar of the six dimensions: current level and target level") });
     var verdict = el("div", { "class": "sv-verdict", "aria-live": "polite" });
     var mesures = el("ul", { "class": "sv-mesures" });
-    var copier = el("button", { type: "button", "class": "sv-btn", text: t("Copier la synthèse", "Copy summary") });
+    var copier = el("button", { type: "button", "class": "sv-btn", text: t("Copier la fiche pour le comité exécutif", "Copy the executive-committee sheet") });
+    var zoneFiche = el("textarea", { readonly: "readonly", rows: "11", "aria-label": t("Fiche pour le comité exécutif, en Markdown", "Executive-committee sheet, in Markdown") });
     droite.appendChild(radar); droite.appendChild(mesures); droite.appendChild(verdict);
     droite.appendChild(el("div", { style: "margin-top:.7rem" }, [copier]));
+    droite.appendChild(el("details", { "class": "sv-fiche" }, [el("summary", { text: t("Voir la fiche (Markdown)", "View the sheet (Markdown)") }), zoneFiche]));
 
     var boutons = {};
     Object.keys(PRESETS).forEach(function (k) {
@@ -95,11 +101,13 @@
       st.s = lignes.map(function (l) { return +l.cur.value; });
       st.c = lignes.map(function (l) { return +l.tgt.value; });
       st.k = lignes.map(function (l) { return l.crit.checked; });
+      st.veto = vetoBox.checked;
     }
     function charger(k) {
       var p = PRESETS[k];
       a1[1].value = String(p.biz); a2[1].value = String(p.reg); a3[1].value = String(p.rep);
       lignes.forEach(function (l, i) { l.cur.value = String(p.s[i]); l.tgt.value = String(p.c[i]); l.crit.checked = true; });
+      vetoBox.checked = false;
       Object.keys(boutons).forEach(function (b) { boutons[b].classList.toggle("is-active", b === k); });
       maj();
     }
@@ -131,53 +139,110 @@
       radar.appendChild(svg("line", { x1: 170, y1: 236, x2: 186, y2: 236, "class": "sv-s-emerald", "stroke-width": 2, "stroke-dasharray": "4 3" }));
       radar.appendChild(svg("text", { x: 192, y: 240, "class": "sv-t2", text: t("Niveau cible", "Target level") }));
     }
-    function trajectoire(gap, ecarts) {
+    var PAS = {
+      ok: t("Garder le socle actuel, avec une revue régulière.", "Keep the current platform, with a regular review."),
+      stab: t("Désactiver par défaut le routage de l’inférence hors de l’UE et faire écrire le périmètre du zéro rétention.", "Disable by default the routing of inference outside the EU and have the scope of zero retention written down."),
+      all: t("Mettre en place une passerelle entre les applications et les modèles, qui interdit tout identifiant de modèle codé en dur et garde un repli testé ; passer aux formats ouverts (Apache Iceberg, Parquet) ; faire un test d’export chaque année.", "Set up a gateway between applications and models that forbids any hard-coded model identifier and keeps a tested fallback; move to open formats (Apache Iceberg, Parquet); run an export test every year."),
+      rec: t("Isoler le noyau qui doit être souverain, puis migrer par vagues.", "Isolate the core that must be sovereign, then migrate in waves."),
+      nd: t("La décision revient au responsable métier : rassembler les preuves avant de trancher.", "The decision rests with the business owner: gather the evidence before deciding.")
+    };
+    function trajectoireDe(sc, k, c, biz, rep) {
       // Règle indicative de la section 08 : stabiliser si l’écart est faible ou si le prestataire n’est pas substituable ;
       // reconfigurer si un écart d’au moins 2 touche une dimension critique d’une application très exposée ;
-      // alléger si les écarts portent sur la technologie et la résilience.
+      // alléger si les écarts portent sur la technologie et la résilience. Le quatrième élément est la clé de la trajectoire.
+      var ecarts = sc.map(function (v, i) { return Math.max(0, c[i] - v); });
+      var gap = Math.max.apply(null, ecarts);
       var tr = [4, 5]; // indices de Technologie et de Résilience
       var seulementTechRes = ecarts.every(function (e, i) { return e === 0 || tr.indexOf(i) >= 0; });
-      var ecartCritique = ecarts.some(function (e, i) { return e >= 2 && st.k[i]; });
-      if (gap === 0) return ["is-ok", t("Écart nul : maintenir et surveiller", "No gap: maintain and monitor"), t("La cible est atteinte sur les six dimensions : rien à renforcer. Garder le socle actuel, avec une revue régulière.", "The target is met on all six dimensions: nothing to strengthen. Keep the current platform, with a regular review.")];
-      if (gap <= 1 || st.rep === 3) return ["", t("Stabiliser", "Stabilise"), t("L’écart est faible ou aucun substitut n’existe à court terme : garder le fournisseur actuel et réduire le risque par l’audit, la transparence sur la localisation et les sous-traitants, et la notification des changements.", "The gap is small or no substitute exists in the short term: keep the current provider and reduce risk through audit, transparency on location and subprocessors, and notification of changes.")];
-      if (st.biz === 3 && ecartCritique) return ["is-bad", t("Reconfigurer", "Reconfigure"), t("Application très exposée et écart d’au moins deux niveaux sur une dimension critique : migrer par vagues vers une alternative souveraine, attendue à deux à quatre ans, en isolant d’abord le noyau critique.", "Highly exposed application and a gap of at least two levels on a critical dimension: migrate in waves to a sovereign alternative, expected in two to four years, isolating the critical core first.")];
-      if (seulementTechRes) return ["is-warn", t("Alléger", "Lighten"), t("Les écarts portent sur la technologie et la résilience : redonner une liberté de sortie sans encore sortir, avec des formats standard, des couches séparées et une portabilité testée.", "The gaps concern technology and resilience: restore freedom of exit without yet leaving, with standard formats, separated layers and tested portability.")];
-      return ["", t("La règle ne tranche pas", "The rule does not decide"), t("Écart d’au moins deux niveaux, mais application peu exposée et écarts qui ne se limitent pas à la technologie et à la résilience : la règle indicative ne conclut pas, la décision revient au responsable métier.", "A gap of at least two levels, but a less exposed application and gaps that go beyond technology and resilience: the indicative rule does not conclude, and the decision rests with the business owner.")];
+      var ecartCritique = ecarts.some(function (e, i) { return e >= 2 && k[i]; });
+      if (gap === 0) return ["is-ok", t("Écart nul : maintenir et surveiller", "No gap: maintain and monitor"), t("La cible est atteinte sur les six dimensions : rien à renforcer. Garder le socle actuel, avec une revue régulière.", "The target is met on all six dimensions: nothing to strengthen. Keep the current platform, with a regular review."), "ok"];
+      if (gap <= 1 || rep === 3) return ["", t("Stabiliser", "Stabilise"), t("L’écart est faible ou aucun substitut n’existe à court terme : garder le fournisseur actuel et réduire le risque par l’audit, la transparence sur la localisation et les sous-traitants, et la notification des changements.", "The gap is small or no substitute exists in the short term: keep the current provider and reduce risk through audit, transparency on location and subprocessors, and notification of changes."), "stab"];
+      if (biz === 3 && ecartCritique) return ["is-bad", t("Reconfigurer", "Reconfigure"), t("Application très exposée et écart d’au moins deux niveaux sur une dimension critique : migrer par vagues vers une alternative souveraine, attendue à deux à quatre ans, en isolant d’abord le noyau critique.", "Highly exposed application and a gap of at least two levels on a critical dimension: migrate in waves to a sovereign alternative, expected in two to four years, isolating the critical core first."), "rec"];
+      if (seulementTechRes) return ["is-warn", t("Alléger", "Lighten"), t("Les écarts portent sur la technologie et la résilience : redonner une liberté de sortie sans encore sortir, avec des formats standard, des couches séparées et une portabilité testée.", "The gaps concern technology and resilience: restore freedom of exit without yet leaving, with standard formats, separated layers and tested portability."), "all"];
+      return ["", t("La règle ne tranche pas", "The rule does not decide"), t("Écart d’au moins deux niveaux, mais application peu exposée et écarts qui ne se limitent pas à la technologie et à la résilience : la règle indicative ne conclut pas, la décision revient au responsable métier.", "A gap of at least two levels, but a less exposed application and gaps that go beyond technology and resilience: the indicative rule does not conclude, and the decision rests with the business owner."), "nd"];
+    }
+    // Cas frontière : une seule note qui bouge d’un point change-t-elle la trajectoire ? (passer de « maintenir » à « stabiliser » n’est pas signalé)
+    function frontiere(traj) {
+      var trouves = [];
+      DIMS.forEach(function (nom, i) {
+        [-1, 1].forEach(function (d) {
+          var v = st.s[i] + d;
+          if (v < 0 || v > 4) return;
+          var s2 = st.s.slice(); s2[i] = v;
+          var t2 = trajectoireDe(s2, st.k, st.c, st.biz, st.rep);
+          var banal = (traj[3] === "ok" || traj[3] === "stab") && (t2[3] === "ok" || t2[3] === "stab");
+          if (t2[3] !== traj[3] && !banal) trouves.push({ nom: nom, d: d, vers: t2[1] });
+        });
+      });
+      return trouves;
+    }
+    function fiche(i) {
+      var actif = root.querySelector(".sv-btn.is-active");
+      var L = [];
+      L.push(t("# Fiche d’arbitrage · diagnostic de souveraineté", "# Arbitration sheet · sovereignty diagnostic"));
+      L.push("");
+      L.push("- **" + t("Application", "Application") + t(" :** ", ":** ") + (actif ? actif.textContent : t("cas libre", "free case")));
+      L.push("- **" + t("Niveau effectif", "Effective level") + t(" :** ", ":** ") + i.eff + " / 4" + (i.plafonne ? t(" (plafonné par le veto extraterritorial)", " (capped by the extraterritorial veto)") : "") + " · **" + t("Écart maximal", "Maximum gap") + t(" :** ", ":** ") + i.gap + " · **" + t("Moyenne", "Mean") + t(" :** ", ":** ") + fr(i.moy, 2) + " / 4 " + t("(indicative)", "(indicative)"));
+      L.push("- **" + t("Trajectoire indicative", "Indicative trajectory") + t(" :** ", ":** ") + i.traj[1]);
+      L.push("");
+      L.push(i.traj[2]);
+      L.push("");
+      L.push("| " + t("Dimension | Actuel | Cible | Écart | Critique", "Dimension | Current | Target | Gap | Critical") + " |");
+      L.push("|---|---|---|---|---|");
+      DIMS.forEach(function (nom, j) { L.push("| " + nom + " | " + st.s[j] + " | " + st.c[j] + " | " + i.ecarts[j] + " | " + (st.k[j] ? t("oui", "yes") : t("non", "no")) + " |"); });
+      L.push("");
+      L.push("- **" + t("Triage (1 à 3)", "Triage (1 to 3)") + t(" :** exposition ", ":** business exposure ") + st.biz + t(", réglementation ", ", regulatory pressure ") + st.reg + t(", repli ", ", fallback difficulty ") + st.rep);
+      if (st.veto) L.push("- **" + t("Veto extraterritorial actif", "Extraterritorial veto active") + t(" :** niveau effectif plafonné à 1 tant qu’un composant essentiel peut être suspendu par un État étranger sans repli éprouvé.", ":** effective level capped at 1 as long as an essential component can be suspended by a foreign state with no proven fallback."));
+      if (i.front.length) L.push("- **" + t("Cas frontière", "Borderline case") + t(" :** ", ":** ") + i.frontTxt);
+      L.push("");
+      L.push("## " + t("Premiers pas indicatifs", "Indicative first steps"));
+      L.push("- " + PAS[i.traj[3]]);
+      if (st.veto) L.push("- " + t("Lever ou contourner le veto en priorité : aucune autre amélioration ne relève un niveau plafonné.", "Lift or work around the veto first: no other improvement raises a capped level."));
+      L.push("");
+      L.push("## " + t("Réserves", "Caveats"));
+      L.push(t("Règle indicative proposée par les auteurs (section 08), non éprouvée sur des cas réels. Les notes sont à faire valider par deux évaluations indépendantes. Ne remplace ni l’analyse juridique ni la décision du responsable métier.", "Indicative rule proposed by the authors (section 08), not tested on real cases. The scores should be validated by two independent assessments. It replaces neither legal analysis nor the business owner’s decision."));
+      L.push(t("Source : ", "Source: ") + location.origin + location.pathname);
+      return L.join("\n");
     }
     function maj() {
       lire();
       lignes.forEach(function (l, i) { l.bc.textContent = st.s[i]; l.bt.textContent = st.c[i]; });
       var crit = st.s.filter(function (_, i) { return st.k[i]; });
-      var eff = crit.length ? Math.min.apply(null, crit) : Math.min.apply(null, st.s);
+      var effBase = crit.length ? Math.min.apply(null, crit) : Math.min.apply(null, st.s);
+      var eff = st.veto ? Math.min(effBase, 1) : effBase;
+      var plafonne = st.veto && effBase > 1;
       var moy = st.s.reduce(function (a, b) { return a + b; }, 0) / 6;
       var ecarts = st.s.map(function (v, i) { return Math.max(0, st.c[i] - v); });
       var gap = Math.max.apply(null, ecarts);
-      var bloq = DIMS.filter(function (_, i) { return st.k[i] && st.s[i] === eff; });
+      var bloq = DIMS.filter(function (_, i) { return st.k[i] && st.s[i] === effBase; });
       var gapDims = DIMS.filter(function (_, i) { return gap > 0 && ecarts[i] === gap; }).map(function (n, _) { return n; });
       mesures.innerHTML = "";
-      [[t("Niveau effectif", "Effective level"), eff + " / 4"], [t("Moyenne", "Mean"), fr(moy, 2) + " / 4"], [t("Écart maximal", "Maximum gap"), gap === 0 ? "0" : String(gap)]].forEach(function (m) {
+      [[t("Niveau effectif", "Effective level"), eff + " / 4" + (plafonne ? t(" (plafonné par le veto)", " (capped by the veto)") : "")], [t("Moyenne", "Mean"), fr(moy, 2) + " / 4"], [t("Écart maximal", "Maximum gap"), gap === 0 ? "0" : String(gap)]].forEach(function (m) {
         mesures.appendChild(el("li", {}, [document.createTextNode(m[0] + t(" : ", ": ")), el("strong", { text: m[1] })]));
       });
-      var traj = trajectoire(gap, ecarts);
+      var traj = trajectoireDe(st.s, st.k, st.c, st.biz, st.rep);
       verdict.className = "sv-verdict " + traj[0];
       verdict.innerHTML = "";
       verdict.appendChild(el("p", { "class": "sv-verdict-titre", text: traj[1] }));
       verdict.appendChild(el("p", { text: traj[2] }));
       verdict.appendChild(el("p", { text: t("Dimension(s) qui fixent le niveau effectif : ", "Dimension(s) setting the effective level: ") + (bloq.join(", ") || t("aucune", "none")) + (gap > 0 ? t(". Plus grand écart à la cible : ", ". Largest gap to target: ") + gapDims.join(", ") + "." : ".") }));
+      if (st.veto) verdict.appendChild(el("p", { "class": "sv-alerte", text: t("Veto extraterritorial actif : tant qu’un composant essentiel peut être suspendu sur décision d’un État étranger sans repli éprouvé, nous plafonnons le niveau effectif à 1, quelles que soient les autres notes (épisode de la directive américaine sur deux modèles d’IA, section 04). Lever ou contourner le veto passe avant toute autre amélioration.", "Extraterritorial veto active: as long as an essential component can be suspended by a foreign state’s decision with no proven fallback, we cap the effective level at 1, whatever the other scores (episode of the US directive on two AI models, section 04). Lifting or working around the veto comes before any other improvement.") }));
+      var front = frontiere(traj);
+      var frontTxt = "";
+      if (front.length) {
+        frontTxt = front.slice(0, 2).map(function (f) { return t("si « " + f.nom + " » " + (f.d < 0 ? "baisse" : "monte") + " d’un point, la règle indique « " + f.vers + " »", "if “" + f.nom + "” " + (f.d < 0 ? "drops" : "rises") + " by one point, the rule indicates “" + f.vers + "”"); }).join(t(" ; ", "; ")) + t(". Deux évaluateurs indépendants peuvent différer d’un point : arbitrer sur les preuves, non sur le calcul.", ". Two independent assessors can differ by one point: decide on the evidence, not on the calculation.");
+        verdict.appendChild(el("p", { "class": "sv-alerte", text: t("Cas frontière : ", "Borderline case: ") + frontTxt }));
+      }
+      zoneFiche.value = fiche({ eff: eff, plafonne: plafonne, gap: gap, moy: moy, traj: traj, ecarts: ecarts, front: front, frontTxt: frontTxt });
       verdict.appendChild(el("p", { "class": "sv-champ-t", style: "color:var(--faint);font-size:.78rem", text: t("Règle indicative de la section 08, que nous proposons : elle oriente la discussion, elle ne la remplace pas.", "Indicative rule of section 08, which we propose: it guides the discussion, it does not replace it.") }));
       dessin();
     }
     copier.addEventListener("click", function () {
-      var txt = [t("Diagnostic de souveraineté · ", "Sovereignty diagnostic · ") + (root.querySelector(".sv-btn.is-active") ? root.querySelector(".sv-btn.is-active").textContent : t("cas libre", "free case")),
-        t("Triage (1 à 3) : exposition " + st.biz + ", réglementation " + st.reg + ", repli " + st.rep,
-          "Triage (1 to 3): business exposure " + st.biz + ", regulatory requirement " + st.reg + ", fallback difficulty " + st.rep),
-        t("Dimensions (actuel/cible) : ", "Dimensions (current/target): ") + DIMS.map(function (n, i) { return n + " " + st.s[i] + "/" + st.c[i]; }).join(", "),
-        mesuresTexte()].join("\n");
+      var txt = zoneFiche.value;
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(txt).then(function () { copier.textContent = t("Synthèse copiée", "Summary copied"); setTimeout(function () { copier.textContent = t("Copier la synthèse", "Copy summary"); }, 1800); }, function () {});
-      }
+        navigator.clipboard.writeText(txt).then(function () { copier.textContent = t("Fiche copiée", "Sheet copied"); setTimeout(function () { copier.textContent = t("Copier la fiche pour le comité exécutif", "Copy the executive-committee sheet"); }, 1800); }, function () { zoneFiche.closest("details").open = true; zoneFiche.select(); });
+      } else { zoneFiche.closest("details").open = true; zoneFiche.select(); }
     });
-    function mesuresTexte() { return Array.prototype.map.call(mesures.children, function (li) { return li.textContent; }).join(" | "); }
     charger("sante");
   }
 

@@ -218,3 +218,11 @@ li > .sv-renvoi::before { display: none; }
 .sv-fig figcaption .sv-fig-titre { font-weight: 700; margin-left: 0.5em; font-size: 1.02em; }
 .sv-fig figcaption .sv-fig-titre::before { content: "— "; font-weight: 400; color: #999; }
 a.sv-figref { text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
+
+/* Simulateur de diagnostic : veto extraterritorial, cas frontière, fiche pour le comité exécutif */
+.sv-veto { display: flex; align-items: flex-start; gap: 0.5rem; margin-top: 0.8rem; font-size: 0.84rem; line-height: 1.4; color: var(--fog); cursor: pointer; }
+.sv-veto input { margin-top: 0.2rem; }
+.sv-verdict .sv-alerte { padding-left: 0.6rem; border-left: 3px solid var(--amber); }
+.sv-fiche { margin-top: 0.7rem; font-size: 0.84rem; }
+.sv-fiche summary { cursor: pointer; color: var(--muted); }
+.sv-fiche textarea { box-sizing: border-box; width: 100%; margin-top: 0.4rem; padding: 0.6rem; border: 1px solid var(--line); border-radius: 8px; background: var(--ink-2); color: var(--fog); font: 0.76rem/1.45 var(--mono); resize: vertical; }
