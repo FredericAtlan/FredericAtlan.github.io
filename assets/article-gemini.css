@@ -798,3 +798,9 @@ body.art .page-shell > .article-main.page-projects.article { width: 100%; max-wi
 /* Tags d'un article : pastilles liées au filtre de l'accueil */
 body.art a.meta-kicker { text-decoration: none; transition: border-color 0.15s, color 0.15s; }
 body.art a.meta-kicker:hover { border-color: var(--accent); color: var(--text); }
+
+/* Impression des articles (hors étude « souveraineté », qui a sa propre feuille) : l'adresse de contact de l'auteur sur la première page et en pied de page. */
+@media print {
+  @page { @bottom-center { content: "Frédéric Atlan · frederic.atlan@datarefiners.com"; font: 600 7pt "Helvetica Neue", Arial, sans-serif; color: #555; } }
+  body.art:not(.sv-hbr) .hero-wrap::after { content: "Frédéric Atlan · frederic.atlan@datarefiners.com"; display: block; grid-column: 1 / -1; margin-top: 0.6rem; font: 600 10pt "Helvetica Neue", Arial, sans-serif; color: #7b8799; }
+}

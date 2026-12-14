@@ -65,6 +65,7 @@
   }
   function commandes() {
     var liste = [
+      { g: T("Projets", "Projects"), l: T("Souveraineté des données et de l’IA en Europe", "Data and AI sovereignty in Europe"), m: "article", k: "souverainete souveraineté sovereignty cloud data act dora ai act secnumcloud resilience europe ia données", a: aller(base + "blog/souverainete-donnees-ia-europe.html") },
       { g: T("Projets", "Projects"), l: T("Omni-Escrow — étude d’architecture", "Omni-Escrow — architecture study"), m: "article", k: "escrow web3 solidity reactive sepolia", a: aller(base + "blog/omni-escrow.html") },
       { g: T("Projets", "Projects"), l: T("Omni-Escrow — code et revues de sécurité", "Omni-Escrow — code and security reviews"), m: "GitHub ↗", k: "code foundry github audit", a: externe("https://github.com/FredericAtlan/omni-escrow") },
       { g: T("Projets", "Projects"), l: T("Application locale à plusieurs", "Locally run team application"), m: "article", k: "veille git staging postgres supabase architecture scenarios trading marketing", a: aller(base + "blog/application-locale-a-plusieurs.html") },

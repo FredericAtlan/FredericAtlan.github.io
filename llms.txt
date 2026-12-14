@@ -34,6 +34,7 @@ French · English · Spanish
 ## Personal projects (open source)
 - Blog (home page; projects are tagged by theme: Web3, Security, AI, Data, Architecture, Product, Map, Modeling): https://fredericatlan.github.io/
 - CycleGen — synthetic driving cycles from real routes (one blog post, embedded demo): https://fredericatlan.github.io/blog/cyclegen-architecture-pipeline.html
+- Data and AI sovereignty in Europe — what official statistics measure, what the texts in force say, what the 2025–2026 episodes establish, then a per-application diagnostic method with its limits; every fact links to a primary source (one blog post, four interactive tools): https://fredericatlan.github.io/blog/souverainete-donnees-ia-europe.html
 - Locally run team application — architecture of research machines coordinated without deploying anything: git for code (branch, staging, main), a minimal Postgres control plane for state, a private repository for large documents; nine animated scenarios (one blog post, code is private): https://fredericatlan.github.io/blog/application-locale-a-plusieurs.html
 - STTNS — open-source product steering tool where every story traces back to a persona's pain (one blog post, code on GitHub: https://github.com/FredericAtlan/STTNS): https://fredericatlan.github.io/blog/sttns-decision-os.html
 

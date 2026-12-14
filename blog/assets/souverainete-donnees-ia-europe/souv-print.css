@@ -1,0 +1,76 @@
+/* Impression / export PDF de l'article (chargé uniquement en média « print »). */
+@page { size: A4; margin: 21mm 16mm 22mm;
+  @top-left { content: "SOUVERAINETÉ DES DONNÉES ET DE L’IA EN EUROPE"; font: 600 6.8pt "Helvetica Neue", Arial, sans-serif; letter-spacing: 0.09em; color: #555; vertical-align: bottom; padding-bottom: 3.5mm; }
+  @top-center { content: ""; border-bottom: 0.4pt solid #b9b9b9; }
+  @top-right { content: "ÉTUDE · 12 DÉCEMBRE 2026"; font: 600 6.8pt "Helvetica Neue", Arial, sans-serif; letter-spacing: 0.09em; color: #555; vertical-align: bottom; padding-bottom: 3.5mm; }
+  @bottom-left { width: 32%; white-space: nowrap; content: "frederic.atlan@datarefiners.com"; font: 600 6.8pt "Helvetica Neue", Arial, sans-serif; letter-spacing: 0.09em; color: #555; vertical-align: top; padding-top: 3.5mm; }
+  @bottom-center { width: 40%; content: "fredericatlan.github.io/blog/souverainete-donnees-ia-europe"; font: 600 6.8pt "Helvetica Neue", Arial, sans-serif; letter-spacing: 0.09em; color: #555; letter-spacing: 0.03em; vertical-align: top; padding-top: 3.5mm; }
+  @bottom-right { content: counter(page) " / " counter(pages); font: 600 6.8pt "Helvetica Neue", Arial, sans-serif; letter-spacing: 0.09em; color: #555; vertical-align: top; padding-top: 3.5mm; } }
+@page :first { @top-left { content: none; } @top-center { content: none; border: 0; } @top-right { content: none; } }
+body.art.sv-hbr .sv-byline { display: block; margin: 0.15rem 0 0.7rem; font: 600 9pt "Helvetica Neue", Arial, sans-serif; letter-spacing: 0.06em; text-transform: uppercase; color: #444; }
+body.art.sv-hbr .sv-byline::after { content: " · frederic.atlan@datarefiners.com"; text-transform: none; letter-spacing: 0.02em; font-weight: 500; }
+html, body { background: #fff !important; }
+body.art.sv-hbr { font-size: 10.5pt; line-height: 1.45; color: #111; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.site-header, .read-progress, .atmosphere, .toc-sidebar, .toc-mobile, .gx-footer, .cmd-backdrop, .gx-toast, .actions, .hero-wrap .tags, .js-export-pdf { display: none !important; }
+
+body.art.sv-hbr .page-shell, body.art.sv-hbr .hero-wrap { display: block; max-width: none; padding: 0; margin: 0; }
+body.art.sv-hbr .article-main { max-width: none; }
+body.art.sv-hbr .hero-wrap > * { max-width: none; }
+body.art.sv-hbr .hero-wrap h1 { font-size: 24pt; line-height: 1.1; max-width: none; margin: 0 0 0.5rem; }
+body.art.sv-hbr .hero-leads p { font-size: 11pt; text-align: left; }
+body.art.sv-hbr .hero-wrap > .sv-illu--hero { margin: 0.8rem 0 1.2rem; }
+body.art.sv-hbr .sv-illu img { display: block; width: 100%; height: auto; }
+body.art.sv-hbr .sv-illu:not(.sv-illu--hero) img { width: 74%; margin: 0 auto; }
+
+body.art.sv-hbr .article-main section { margin-top: 1.6rem; opacity: 1 !important; transform: none !important; }
+body.art.sv-hbr .article-main h2 { font-size: 17pt; break-after: avoid; }
+body.art.sv-hbr .article-main h3 { font-size: 12.5pt; break-after: avoid; }
+body.art.sv-hbr .article-main p, body.art.sv-hbr .article-main li { orphans: 3; widows: 3; }
+body.art.sv-hbr #sources { break-before: page; }
+
+/* Bulles et tableaux repliés : tout déplier */
+details > summary { list-style: none; }
+details > summary::marker, details > summary::-webkit-details-marker { display: none; }
+details::details-content { display: block !important; content-visibility: visible !important; height: auto !important; }
+body.art.sv-hbr .sv-bulle, body.art.sv-hbr .sv-details { border: 0; border-left: 2px solid #111; padding: 0 0 0 0.7rem; background: none; }
+body.art.sv-hbr .sv-bulle > summary, body.art.sv-hbr .sv-details > summary { font-weight: 700; padding: 0 0 0.2rem; }
+body.art.sv-hbr .sv-bulle > summary::before, body.art.sv-hbr .sv-details > summary::before { display: none; }
+
+/* Figures, tableaux, encadrés */
+.sv-fig, .sv-illu, .sv-resume, .callout, .sv-chiffres, .sv-def-sources li, figure { break-inside: avoid; }
+.sv-fig, .sv-fig--def { overflow: visible; }
+.sv-fig svg, .sv-def-img { min-width: 0 !important; }
+.table-defile { overflow: visible; }
+.sv-table { font-size: 8.5pt; }
+.sv-table tr { break-inside: avoid; }
+.sv-table thead { display: table-header-group; }
+a { color: inherit; text-decoration: none; }
+.sv-ref { font-size: 7.5pt; }
+
+/* Outils interactifs : non reproduits */
+.sv-sim > :not(h3):not(.sv-sim-kicker) { display: none !important; }
+.sv-sim::after { content: "Outil interactif : disponible sur la version en ligne de l’article."; display: block; font: italic 9pt -apple-system, "Helvetica Neue", Arial, sans-serif; color: #555; }
+
+/* Bibliographie : afficher les adresses */
+.sv-biblio a[href^="http"]::after { content: " " attr(href); font: 7.5pt/1.3 "SF Mono", Menlo, monospace; color: #555; word-break: break-all; }
+body.art.sv-hbr .sec-kicker { break-after: avoid; }
+body.art.sv-hbr .article-main h2 + .sv-illu { break-before: avoid; }
+
+/* Bibliographie imprimée : outils masqués, tout déplié */
+.sv-bib-outils, .sv-bib-piliers, .sv-bib-g-n { display: none !important; }
+.sv-bib-groupe > summary { font-size: 12pt; }
+.sv-bib-groupe > summary::before, .sv-src summary::before { display: none; }
+.sv-src { break-inside: avoid; }
+.sv-src-corps { font-size: 8.5pt; }
+
+.sv-fin-article { display: none !important; }
+
+/* Graphiques HTML : rendu fixe à l'impression (pas d'animation, couleurs conservées) */
+.sv-hb-fill, .sv-hs-seg { transform: none !important; transition: none !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.sv-hb-row { break-inside: avoid; background: none !important; }
+.sv-tip, .sv-cross, .sv-hit, .sv-fr-filtres { display: none !important; }
+.sv-fr-row[hidden] { display: grid !important; }
+.sv-fr-row { break-inside: avoid; background: none !important; }
+.sv-fr-pt, .sv-hb-fill { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+aside.sv-cas { break-inside: avoid; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.sv-voie, .sv-ab-ligne, .sv-fl-etape { break-inside: avoid; -webkit-print-color-adjust: exact; print-color-adjust: exact; }

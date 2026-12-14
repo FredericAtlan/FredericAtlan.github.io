@@ -36,6 +36,17 @@
   },
   "articles": [
     {
+      "id": "souverainete-donnees-ia-europe",
+      "title": "Souveraineté des données et de l’IA en Europe : les faits, les textes, et comment décider",
+      "path": "./souverainete-donnees-ia-europe.html",
+      "date": "2026-12-12",
+      "summary": "Votre organisation est-elle « souveraine » ? Pas parce qu’elle le déclare : parce qu’elle peut le démontrer, application par application. Ce que disent les chiffres, les textes et les épisodes de 2025 et 2026, puis une méthode pour décider, illustrée par le cas d’un fabricant d’équipements médicaux. Quatre outils interactifs : diagnostic, modèle de coût, point mort GPU ou API, checklist contractuelle.",
+      "tags": [
+        "ia",
+        "data"
+      ]
+    },
+    {
       "id": "application-locale-a-plusieurs",
       "title": "Une application locale à plusieurs : coordonner des machines de veille sans la déployer",
       "path": "./application-locale-a-plusieurs.html",
