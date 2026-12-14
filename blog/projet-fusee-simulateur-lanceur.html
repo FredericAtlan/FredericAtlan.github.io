@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Décoller, retourner, se poser : un Falcon 9 complet dans votre navigateur | Blog Frédéric Atlan</title>
+  <meta name="description" content="Un Falcon 9 et un micro-lanceur, du décollage à la pose du premier étage, calculés en direct dans un onglet : 31 physiques couplées, un banc pour régler le pilote automatique, plus de 120 épreuves recalculables, aucun serveur." />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Frédéric Atlan" />
+  <link rel="canonical" href="https://fredericatlan.github.io/blog/projet-fusee-simulateur-lanceur.html" />
+  <link rel="alternate" hreflang="fr" href="https://fredericatlan.github.io/blog/projet-fusee-simulateur-lanceur.html" />
+  <link rel="alternate" hreflang="en" href="https://fredericatlan.github.io/en/blog/projet-fusee-simulateur-lanceur.html" />
+  <link rel="alternate" hreflang="x-default" href="https://fredericatlan.github.io/blog/projet-fusee-simulateur-lanceur.html" />
+  <meta name="theme-color" content="#070b14" />
+
+  <meta property="og:site_name" content="FredericAtlan Lab" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:title" content="Décoller, retourner, se poser : un Falcon 9 complet dans votre navigateur" />
+  <meta property="og:description" content="31 physiques couplées, deux lanceurs, un banc de réglage et plus de 120 épreuves recalculables, le tout dans un onglet de navigateur." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://fredericatlan.github.io/blog/projet-fusee-simulateur-lanceur.html" />
+  <meta property="og:image" content="https://fredericatlan.github.io/blog/assets/projet-fusee-simulateur-lanceur/img/video-poster.webp" />
+  <meta property="article:published_time" content="2026-12-14" />
+  <meta property="article:modified_time" content="2026-12-14" />
+  <meta property="article:author" content="Frédéric Atlan" />
+  <meta property="article:tag" content="Modélisation" />
+  <meta property="article:tag" content="Architecture" />
+  <meta name="keywords" content="Falcon 9, simulateur de lanceur, 6-DOF, retour propulsif, banc de réglage, TypeScript, navigateur, 31 physiques" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Décoller, retourner, se poser : un Falcon 9 complet dans votre navigateur" />
+  <meta name="twitter:description" content="31 physiques couplées, deux lanceurs, un banc de réglage et plus de 120 épreuves recalculables, le tout dans un onglet de navigateur." />
+
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../styles.css?v=20261115a" />
+  <link rel="stylesheet" href="/blog/assets/article.css" />
+  <link rel="stylesheet" href="/blog/assets/projet-fusee-simulateur-lanceur/fusee.css?v=ccfb82e2" />
+  <link rel="stylesheet" href="/assets/gemini.css?v=6fd29095" />
+  <link rel="stylesheet" href="/assets/article-gemini.css?v=77a355de" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Décoller, retourner, se poser : un Falcon 9 complet dans votre navigateur",
+    "datePublished": "2026-12-14",
+    "dateModified": "2026-12-14",
+    "author": {
+      "@type": "Person",
+      "name": "Frédéric Atlan",
+      "url": "https://fredericatlan.github.io/"
+    },
+    "publisher": {
+      "@type": "Person",
+      "name": "Frédéric Atlan"
+    },
+    "mainEntityOfPage": "https://fredericatlan.github.io/blog/projet-fusee-simulateur-lanceur.html",
+    "description": "31 physiques couplées, deux lanceurs, un banc de réglage et plus de 120 épreuves recalculables, le tout dans un onglet de navigateur.",
+    "keywords": ["simulateur de lanceur", "Falcon 9", "6-DOF", "retour propulsif", "TypeScript", "navigateur"],
+    "articleSection": "Modélisation"
+  }
+  </script>
+</head>
+<body class="art">
+  <div class="read-progress" id="readProgress" aria-hidden="true"></div>
+  <div class="atmosphere" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="FredericAtlan Lab, accueil"><span class="brand-tilde">~/</span>FredericAtlan<span class="brand-dot">.</span><span class="brand-lab">lab</span><span class="brand-cursor" aria-hidden="true"></span></a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a class="nav-page" href="https://github.com/FredericAtlan" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a class="nav-page" href="https://www.linkedin.com/in/frederic-atlan-97200/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <button class="cmd-trigger" id="openCmdBtn" type="button" aria-label="Palette de commandes"><span>Rechercher</span><kbd class="gx-kbd">⌘K</kbd></button>
+      <span class="nav-sep" aria-hidden="true"></span>
+      <span class="nav-cluster nav-lang" role="group" aria-label="Langue">
+        <a href="/blog/projet-fusee-simulateur-lanceur.html" hreflang="fr" lang="fr" aria-current="true">FR</a>
+        <a href="/en/blog/projet-fusee-simulateur-lanceur.html" hreflang="en" lang="en">EN</a>
+      </span>
+    </nav>
+  </header>
+
+  <section class="hero-wrap" id="top">
+    <div class="meta-row">
+      <a class="meta-kicker" href="/?t=physics">Modélisation</a>
+      <a class="meta-kicker" href="/?t=architecture">Architecture</a>
+      <span class="meta-date">14 décembre 2026</span>
+      <span class="fz-en-cours">En cours</span>
+    </div>
+
+    <h1>Décoller, retourner, se poser : un Falcon 9 complet dans votre navigateur</h1>
+
+    <div class="hero-leads">
+      <p>Un Falcon&nbsp;9 de 70&nbsp;m et un micro-lanceur de 19&nbsp;m, <strong>de la rampe de lancement jusqu’à la pose du
+        premier étage</strong>, calculés en direct dans un onglet de navigateur. Pas de serveur, pas d’installation, pas de
+        compte. Projet Fusée est un simulateur pédagogique&nbsp;: on regarde un vol de tous les côtés, on règle le pilote
+        automatique du décollage et du retour propulsif, et un banc dit, critère par critère, si le réglage tient. Derrière
+        l’écran&nbsp;: <strong>31 physiques couplées</strong>, un noyau de calcul unique et plus de 120 épreuves que
+        l’on peut recalculer soi-même.</p>
+    </div>
+
+    <ul class="tags" aria-label="Technologies"><li>TypeScript</li><li>6-DOF</li><li>Three.js</li><li>KaTeX</li><li>Vite</li><li>Vitest</li><li>GitHub Pages</li></ul>
+
+    <div class="actions">
+      <a class="btn btn-primary" href="#vol">Voir le vol ↓</a>
+      <a class="btn" href="#physiques">Les 31 physiques ↓</a>
+      <a class="btn" href="https://fredericatlan.github.io/projet-fusee-public/" target="_blank" rel="noopener noreferrer">Essayer la démo ↗</a>
+    </div>
+
+    <div class="bento-brief" aria-label="En bref">
+      <div class="spot-card brief-card span-4">
+        <span class="brief-label">01 · Décoller</span>
+        <p>Un vol 6-DOF jusqu’à l’arrêt des moteurs, vu en 3D de profil, de face, de dessus, en vue libre et depuis l’orbite.</p>
+      </div>
+      <div class="spot-card brief-card span-4">
+        <span class="brief-label">02 · Se poser</span>
+        <p>Le retour du premier étage&nbsp;: chute, rallumage, freinage propulsé, pose sur la cible, avec critères de réussite.</p>
+      </div>
+      <div class="spot-card brief-card span-4">
+        <span class="brief-label">03 · Tout dans l’onglet</span>
+        <p>31 physiques, plus de 120 épreuves recalculables, une démo publique sous licence MIT. Aucun serveur.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="page-shell">
+    <main class="article-main page-projects article">
+      <details class="toc-mobile">
+        <summary>Sommaire (10)</summary>
+        <ol>
+          <li><a href="#projet">Le projet en bref</a></li>
+          <li><a href="#vol">Un vol, vu de partout</a></li>
+          <li><a href="#physiques">31 physiques, 8 familles</a></li>
+          <li><a href="#banc">Le banc de réglage</a></li>
+          <li><a href="#retour">Le retour propulsif</a></li>
+          <li><a href="#noyau">Un noyau, aucune physique dans l’interface</a></li>
+          <li><a href="#verifier">Vérifier : ce qui se recalcule</a></li>
+          <li><a href="#trouve">Ce que la vérification a corrigé</a></li>
+          <li><a href="#non-valide">Ce que le projet ne prétend pas</a></li>
+          <li><a href="#essayer">L’essayer, et la suite</a></li>
+        </ol>
+      </details>
+
+      <section id="projet" data-spy="true" class="visible">
+        <div class="sec-kicker">Section 01</div>
+        <h2>Le projet en bref</h2>
+
+        <p>
+          Le point de départ est simple&nbsp;: comprendre, et faire comprendre, ce qui se passe quand on pilote un
+          lanceur. Projet Fusée règle le <strong>décollage</strong> (le pilote automatique qui tient la fusée droite
+          pendant la montée) et le <strong>retour au sol</strong> du premier étage (la chute, puis le freinage propulsé
+          jusqu’à la pose). Deux appareils sont modélisés&nbsp;: un <strong>Falcon&nbsp;9 Block&nbsp;5</strong>
+          (70&nbsp;m, 9&nbsp;moteurs Merlin&nbsp;1D) et un <strong>micro-lanceur générique de 19&nbsp;m</strong> avec sa tour de 22&nbsp;m.
+        </p>
+
+        <figure class="fz-photo">
+          <img src="/blog/assets/projet-fusee-simulateur-lanceur/img/scene-f9-coucher.webp" width="2200" height="1296" alt="Scène 3D de Projet Fusée : un Falcon 9 Block 5 sur son pas de tir et sa tour de service, au coucher du soleil, avec un ciel orange et violet." loading="eager" decoding="async" />
+          <figcaption><strong>Le Falcon&nbsp;9 sur son pas de tir.</strong> Chaque appareil s’affiche en 3D, avec un cycle jour, coucher de soleil et nuit étoilée.</figcaption>
+        </figure>
+
+        <div class="fz-gal">
+          <figure><img src="/blog/assets/projet-fusee-simulateur-lanceur/img/scene-f9-nuit.webp" width="2200" height="1296" alt="Le Falcon 9 de nuit sur son pas de tir, ciel étoilé." loading="lazy" decoding="async" /><figcaption><strong>Nuit étoilée.</strong></figcaption></figure>
+          <figure><img src="/blog/assets/projet-fusee-simulateur-lanceur/img/scene-micro-jour.webp" width="2200" height="1296" alt="Le micro-lanceur de 19 m et sa tour de 22 m en plein jour." loading="lazy" decoding="async" /><figcaption><strong>Le micro-lanceur</strong> (19&nbsp;m) et sa tour.</figcaption></figure>
+          <figure><img src="/blog/assets/projet-fusee-simulateur-lanceur/img/scene-micro-coucher.webp" width="2200" height="1296" alt="Le micro-lanceur au coucher du soleil, tour de service en rouge." loading="lazy" decoding="async" /><figcaption><strong>Coucher de soleil</strong>, tour de 22&nbsp;m.</figcaption></figure>
+        </div>
+
+        <p>
+          Le public visé est double&nbsp;: quelqu’un qui veut <em>voir</em> pourquoi un réglage tient ou casse, et
+          quelqu’un qui veut juger la rigueur du travail. D’où deux partis pris&nbsp;: tout ce qui est affiché doit pouvoir
+          être recalculé, et ce qui n’est pas sourcé doit être dit (section&nbsp;09).
+        </p>
+
+
+        <div class="callout">
+          <strong>Ce qui est affirmé dans cet article, et comment.</strong> Ce qui est dit « relancé le 14&nbsp;décembre »
+          a été exécuté par moi sur le dernier commit du projet&nbsp;: les tests, la vérification des types, la démo
+          publique. Ce qui est dit « annoncé par le projet » vient de sa documentation et de son journal, que je n’ai
+          pas pu rejouer en entier. Les deux sont signalés à chaque fois.
+        </div>
+      </section>
+
+      <section id="vol" data-spy="true">
+        <div class="sec-kicker">Section 02</div>
+        <h2>Un vol, vu de partout</h2>
+
+        <p>
+          Le cockpit 3D rejoue le vol 6-DOF <strong>calculé en direct</strong>, du décollage à l’arrêt des moteurs. À gauche de
+          l’écran, un tableau de bord donne l’altitude, la vitesse, le Mach, la pression dynamique, l’incidence et la
+          poussée&nbsp;; à droite, on règle le régulateur pendant le vol (gains, filtre coupe-bande) et l’on voit tout de suite
+          ce que cela change. La vitesse du rejeu va de 0,5× à 15×.
+        </p>
+
+        <div class="fz-gal fz-gal-2">
+          <figure><img src="/blog/assets/projet-fusee-simulateur-lanceur/img/cockpit-decollage.webp" width="2000" height="1304" alt="Cockpit 3D, 9 secondes après l’allumage : la fusée quitte la tour dans son panache de fumée, altitude 185 mètres." loading="lazy" decoding="async" /><figcaption><strong>T+9&nbsp;s.</strong> La fusée quitte la tour&nbsp;: altitude 185&nbsp;m, Mach 0,12.</figcaption></figure>
+          <figure><img src="/blog/assets/projet-fusee-simulateur-lanceur/img/cockpit-maxq.webp" width="2000" height="1304" alt="Cockpit 3D, 62 secondes après l’allumage : la fusée franchit Mach 1,3 à 10,6 km d’altitude avec une pression dynamique de 28,5 kPa." loading="lazy" decoding="async" /><figcaption><strong>T+62&nbsp;s.</strong> Autour de Max-Q&nbsp;: 10,6&nbsp;km, Mach 1,30, pression dynamique 28,5&nbsp;kPa.</figcaption></figure>
+          <figure><img src="/blog/assets/projet-fusee-simulateur-lanceur/img/cockpit-3d-libre.webp" width="2000" height="1304" alt="Vue 3D libre de la fusée en montée, panache incandescent, nuages sous elle." loading="lazy" decoding="async" /><figcaption><strong>Vue 3D libre.</strong> À T+67&nbsp;s&nbsp;: 12,8&nbsp;km, Mach 1,48.</figcaption></figure>
+          <figure><img src="/blog/assets/projet-fusee-simulateur-lanceur/img/cockpit-terre.webp" width="2000" height="1304" alt="Vue 3D libre à haute altitude : la courbure de la Terre et la fine couche d’atmosphère bleue sous la fusée." loading="lazy" decoding="async" /><figcaption><strong>Plus haut.</strong> À T+138&nbsp;s&nbsp;: 75&nbsp;km, Mach 6,8, la courbure de la Terre apparaît.</figcaption></figure>
+        </div>
+
+        <figure class="fz-photo">
+          <img src="/blog/assets/projet-fusee-simulateur-lanceur/img/cockpit-quad.webp" width="2000" height="1304" alt="Vue en quatre fenêtres : la Terre vue d’orbite avec la trace au sol, la vue 3D libre, la vue de profil et la vue de dessus de la fusée à 84 kilomètres d’altitude." loading="lazy" decoding="async" />
+          <figcaption><strong>Quatre vues à la fois.</strong> Terre vue d’orbite (avec la trace au sol), 3D libre, profil et dessus. À T+144&nbsp;s&nbsp;: 84,6&nbsp;km d’altitude, 2&nbsp;213&nbsp;m/s, Mach 8,0 (relevé sur la démo publique, rejeu à 15×).</figcaption>
+        </figure>
+
+        <p>
+          Les mêmes vues servent à rejouer le retour du premier étage et le freinage final. Les modes d’affichage sont
+          <em>Profil</em>, <em>Face</em>, <em>Dessus</em>, <em>3D libre</em>, <em>Quad</em> et <em>Terre</em>, avec une trace
+          de trajectoire et des indicateurs que l’on peut activer ou non.
+        </p>
+      </section>
+
+      <section id="physiques" data-spy="true">
+        <div class="sec-kicker">Section 03</div>
+        <h2>31 physiques, 8 familles</h2>
+
+        <p>
+          Ce qui rend le vol crédible, c’est ce qu’il y a <em>sous</em> l’image. Le catalogue embarqué recense
+          <strong>31 phénomènes</strong>, chacun avec son explication, ses équations, le fichier et la ligne du code qui
+          l’implémente, et son état de vérification. On les active et les désactive un par un pour voir ce que chacun
+          apporte&nbsp;: c’est le fil pédagogique du projet. Ils sont rangés en trois niveaux de fidélité&nbsp;:
+        </p>
+        <p class="fz-legende-niv">
+          <span class="fz-niv">N1</span> 6-DOF rigide vérifié
+          <span class="fz-niv">N2</span> décollage réaliste
+          <span class="fz-niv fz-niv--n3">N3</span> couplages souples complets
+          <span class="fz-niv fz-niv--calc">calcul</span> technique numérique
+        </p>
+
+        <div class="fz-phys-grid">
+        <div class="fz-phys-card"><h3>Mouvement <span>3</span></h3><ul>
+        <li><strong>Mouvement de la fusée (6 degrés de liberté)</strong><span class="fz-niv">N1</span><span class="d">Newton appliqué à un corps qui perd sa masse : 3 déplacements et 3 rotations.</span></li>
+        <li><strong>Terre aplatie qui tourne (WGS-84, J₂, Coriolis)</strong><span class="fz-niv">N1</span><span class="d">La gravité dépend de la latitude et la Terre tourne sous la fusée.</span></li>
+        <li><strong>Bilan ΔV exact (Tsiolkovski + pertes) & Orbite osculatrice Képlérienne</strong><span class="fz-niv fz-niv--n3">N3</span><span class="d">Décompose à chaque instant le ΔV idéal en pertes de gravité, de traînée et de pilotage, et calcule l'orbite Képlérienne instantanée.</span></li>
+        </ul></div>
+        <div class="fz-phys-card"><h3>Propulsion <span>3</span></h3><ul>
+        <li><strong>Moteur : démarrage et poussée</strong><span class="fz-niv">N2</span><span class="d">La pression monte dans la chambre, la tuyère la transforme en vitesse de gaz.</span></li>
+        <li><strong>Tuyère surdétendue : décollement et efforts latéraux</strong><span class="fz-niv fz-niv--n3">N3</span><span class="d">Au sol, l'écoulement décolle de la paroi de la tuyère et pousse de côté.</span></li>
+        <li><strong>Amortissement par le jet (jet damping)</strong><span class="fz-niv">N1</span><span class="d">Les gaz qui sortent de la tuyère freinent la rotation de la fusée.</span></li>
+        </ul></div>
+        <div class="fz-phys-card"><h3>Environnement <span>5</span></h3><ul>
+        <li><strong>Atmosphère et pression dynamique</strong><span class="fz-niv">N1</span><span class="d">L'air se raréfie avec l'altitude ; la force de l'air culmine vers 1 minute (Max-Q).</span></li>
+        <li><strong>Vent : rafale et turbulence</strong><span class="fz-niv">N2</span><span class="d">Une bosse de vent normalisée et des petits coups aléatoires.</span></li>
+        <li><strong>Aérodynamique : la fusée veut basculer</strong><span class="fz-niv">N2</span><span class="d">L'air pousse devant le centre de gravité : la fusée est instable, comme un balai sur le doigt.</span></li>
+        <li><strong>Migration continue du CG x_CG(m) & Saut transsonique du CP x_CP(M)</strong><span class="fz-niv fz-niv--n3">N3</span><span class="d">En brûlant ses ergols, le CG remonte vers le nez tandis qu'à Mach 1 le centre de poussée bondit vers l'avant.</span></li>
+        <li><strong>Jet-Stream stratosphérique 3D tournant (12 km)</strong><span class="fz-niv fz-niv--n3">N3</span><span class="d">Couche de vent rapide autour de 12 km (tropopause / Max-Q) dont la direction tourne avec l'altitude.</span></li>
+        </ul></div>
+        <div class="fz-phys-card"><h3>Structure <span>3</span></h3><ul>
+        <li><strong>Flexion de la structure (la canne à pêche)</strong><span class="fz-niv">N2</span><span class="d">La fusée vibre environ 3,6 fois par seconde, et le capteur prend cette vibration pour une rotation.</span></li>
+        <li><strong>« La queue remue le chien » (Tail-Wags-Dog)</strong><span class="fz-niv fz-niv--n3">N3</span><span class="d">Faire pivoter vite une tuyère lourde pousse le corps de la fusée dans l'autre sens.</span></li>
+        <li><strong>Ballottement des ergols</strong><span class="fz-niv">N2</span><span class="d">Des tonnes de liquide clapotent dans les réservoirs, comme un pendule.</span></li>
+        </ul></div>
+        <div class="fz-phys-card"><h3>Pilotage <span>7</span></h3><ul>
+        <li><strong>Actionneur de tuyère : le bras qui braque</strong><span class="fz-niv">N2</span><span class="d">Un moteur électrique fait pivoter la tuyère, avec un temps de réponse, une butée et un retard.</span></li>
+        <li><strong>Régulateur (PID à gains programmés)</strong><span class="fz-niv">N2</span><span class="d">Le cerveau : il regarde l'angle et la vitesse de rotation, et décide du braquage.</span></li>
+        <li><strong>Filtre notch (le bouchon d'oreille)</strong><span class="fz-niv">N2</span><span class="d">Retire de la mesure la seule fréquence de la flexion.</span></li>
+        <li><strong>Centrale inertielle (capteur)</strong><span class="fz-niv">N2</span><span class="d">Mesure angle et vitesse de rotation, avec du bruit et la flexion en prime.</span></li>
+        <li><strong>Gain Scheduling par autorité μ_c(t) & Gabarit de Nichols</strong><span class="fz-niv fz-niv--n3">N3</span><span class="d">Adapte en continu les gains PID selon l'efficacité réelle T·l_g/I_yy et valide la marge dans le plan de Nichols (±6 dB / ±30°).</span></li>
+        <li><strong>Automate physique Stateflow (états de vol sans horloge t)</strong><span class="fz-niv fz-niv--n3">N3</span><span class="d">Bascule la stratégie de pilotage selon l'état physique réel (altitude, q_dyn, Mach, poussée, v_z) et non le temps écoulé.</span></li>
+        <li><strong>Régulateur par Réseau de Neurones (MLP) calibré par batch</strong><span class="fz-niv fz-niv--n3">N3</span><span class="d">Perceptron multicouche (tanh) entraîné sur les mêmes scénarios batch que le PID, avec linéarisation jacobienne exacte pour Nichols.</span></li>
+        </ul></div>
+        <div class="fz-phys-card"><h3>Pas de tir <span>2</span></h3><ul>
+        <li><strong>Pinces de retenue et twang</strong><span class="fz-niv">N2</span><span class="d">Retenue par des pinces, la fusée se tord ; au lâcher, elle fouette.</span></li>
+        <li><strong>Dégagement de la tour</strong><span class="fz-niv">N2</span><span class="d">La fusée ne doit pas toucher la tour dans ses 22 premiers mètres.</span></li>
+        </ul></div>
+        <div class="fz-phys-card"><h3>Retour 1er étage <span>3</span></h3><ul>
+        <li><strong>Rentrée propulsée et écrantage rétropropulsif</strong><span class="fz-niv">N2</span><span class="d">Rallumer 3 moteurs face à l'écoulement supersonique réduit le flux thermique et écrante la traînée de culot.</span></li>
+        <li><strong>Ailerons à grille (grid fins) et perte transsonique</strong><span class="fz-niv">N2</span><span class="d">Des grilles en titane guident l'étage en descente aérodynamique, mais perdent en efficacité autour de Mach 1.</span></li>
+        <li><strong>Hoverslam et guidage convexe à temps final libre</strong><span class="fz-niv">N2</span><span class="d">Poser un étage qui ne peut pas stationner en l'air (T_min/W > 1) grâce au temps final libre t_f*.</span></li>
+        </ul></div>
+        <div class="fz-phys-card"><h3>Calcul <span>5</span></h3><ul>
+        <li><strong>Avancer dans le temps (intégration numérique)</strong><span class="fz-niv fz-niv--calc">calcul</span><span class="d">L'ordinateur avance par petits pas de 2 ms en recalculant toutes les forces.</span></li>
+        <li><strong>Pôles et marges (linéarisation)</strong><span class="fz-niv fz-niv--calc">calcul</span><span class="d">On approxime tout par des droites pour savoir si c'est stable et avec quelle réserve.</span></li>
+        <li><strong>Faisceau Monte Carlo 3D LHS & Dispersion 3σ sur barge</strong><span class="fz-niv fz-niv--n3">N3</span><span class="d">Lance un faisceau déterministe de trajectoires 3D dispersées (poussée, masse, Jet-Stream, pitchover) et calcule les enveloppes 3σ.</span></li>
+        <li><strong>Couplage de bout en bout des briques physiques</strong><span class="fz-niv fz-niv--calc">calcul</span><span class="d">On fait voler la fusée avec toutes les briques allumées et on vérifie que les briques se répondent entre elles.</span></li>
+        <li><strong>Banc de réglage (décollage et retour, deux appareils)</strong><span class="fz-niv fz-niv--calc">calcul</span><span class="d">Un seul jeu de gains pour régler le décollage et le retour de deux fusées, avec des critères, des marges et un test de robustesse.</span></li>
+        </ul></div>
+        </div>
+
+        <figure class="fz-shot">
+          <div class="fz-frame">
+            <div class="fz-bar"><i></i><i></i><i></i><span>étude · 2b · choix des physiques embarquées</span></div>
+            <img src="/blog/assets/projet-fusee-simulateur-lanceur/img/etude-physiques.webp" width="2200" height="1243" alt="Étape 2b : le lanceur interactif à gauche, la liste des 31 phénomènes par famille au centre, et pour la rentrée propulsée ses équations de traînée rétropropulsive et de flux thermique." loading="lazy" decoding="async" />
+          </div>
+          <figcaption><strong>Cocher, décocher.</strong> L’étape 2b permet de choisir les physiques actives (jusqu’à 18 drapeaux), de partir d’un préréglage rigide, réaliste ou complet, et d’inspecter l’équation de chacune.</figcaption>
+        </figure>
+
+        <h3>Les équations, les silhouettes, le code</h3>
+        <p>
+          Cliquer une zone du lanceur filtre les phénomènes qui s’y appliquent. Chaque fiche donne l’explication en une phrase
+          — « des tonnes de liquide clapotent dans les réservoirs, comme un pendule » —, les équations rendues en LaTeX, et
+          renvoie à l’implémentation dans le noyau. Voici deux phénomènes parmi les plus parlants.
+        </p>
+
+        <figure class="fz-shot">
+          <div class="fz-frame">
+            <div class="fz-bar"><i></i><i></i><i></i><span>catalogue · ballottement des ergols</span></div>
+            <img src="/blog/assets/projet-fusee-simulateur-lanceur/img/cat-ballottement.webp" width="2200" height="673" alt="Fiche du ballottement des ergols : le lanceur avec le réservoir surligné, la fréquence du clapotis et l’amortissement de Miles en équations." loading="lazy" decoding="async" />
+          </div>
+          <figcaption><strong>Le ballottement.</strong> Le liquide clapote comme un pendule&nbsp;: fréquence du clapotis et amortissement des cloisons (formule de Miles).</figcaption>
+        </figure>
+
+        <figure class="fz-shot">
+          <div class="fz-frame">
+            <div class="fz-bar"><i></i><i></i><i></i><span>catalogue · « la queue remue le chien »</span></div>
+            <img src="/blog/assets/projet-fusee-simulateur-lanceur/img/cat-twd.webp" width="2200" height="673" alt="Fiche « la queue remue le chien » : le lanceur avec la tuyère surlignée, la force latérale due à la réaction d’inertie de la tuyère et la fréquence où les deux effets s’annulent." loading="lazy" decoding="async" />
+          </div>
+          <figcaption><strong>« La queue remue le chien ».</strong> Faire pivoter vite une tuyère lourde pousse le corps de la fusée dans l’autre sens&nbsp;: une poussée latérale et une fréquence où les deux effets s’annulent. La rentrée propulsée, elle, est visible dans la capture de l’étape 2b ci-dessus.</figcaption>
+        </figure>
+
+        <figure class="fz-shot">
+          <div class="fz-frame">
+            <div class="fz-bar"><i></i><i></i><i></i><span>étude · 2c · l’inventaire des actionneurs</span></div>
+            <img src="/blog/assets/projet-fusee-simulateur-lanceur/img/etude-actionneurs.webp" width="2200" height="1243" alt="Étape 2c : schéma de la fusée avec ses quatre familles d’actionneurs (poussée principale, tuyères orientables, propulseurs à gaz froid, ailerons à grille) et leur rôle." loading="lazy" decoding="async" />
+          </div>
+          <figcaption><strong>Avec quoi agit-on sur un Falcon&nbsp;9 ?</strong> Quatre familles d’organes&nbsp;: la poussée principale, les tuyères orientables, les propulseurs à gaz froid et les ailerons à grille. Le parcours didactique de l’étape 2c explique ensuite le régulateur pas à pas.</figcaption>
+        </figure>
+      </section>
+
+      <section id="banc" data-spy="true">
+        <div class="sec-kicker">Section 04</div>
+        <h2>Le banc de réglage</h2>
+
+        <p>
+          C’est le cœur de la démonstration. On choisit un appareil, on règle les gains du pilote automatique
+          (<code class="eq-inline">kp</code>, <code class="eq-inline">kd</code>, <code class="eq-inline">ki</code>,
+          un filtre coupe-bande, le vent), puis on lance le décollage de 100&nbsp;s. Le banc ne répond pas « ça vole » ou
+          « ça ne vole pas »&nbsp;: il rend un <strong>verdict critère par critère</strong>.
+        </p>
+
+        <figure class="fz-shot">
+          <div class="fz-frame">
+            <div class="fz-bar"><i></i><i></i><i></i><span>banc de réglage · gains, options, parcours pédagogique</span></div>
+            <img src="/blog/assets/projet-fusee-simulateur-lanceur/img/banc-haut.webp" width="2200" height="1375" alt="Capture du banc de réglage : à gauche l’appareil, les gains du décollage et les options ; à droite le parcours pédagogique de neuf expériences." loading="lazy" decoding="async" />
+          </div>
+          <figcaption><strong>Le poste de réglage.</strong> Les options (capteur réaliste, panne d’un moteur sur neuf, servo hydraulique, ancien guidage) sont désactivées par défaut. Neuf expériences clés en main règlent le banc à votre place.</figcaption>
+        </figure>
+
+        <p>
+          Voici le décollage du micro-lanceur avec les gains par défaut. Les critères portent sur l’incidence
+          (l’angle entre l’axe de la fusée et le vent relatif), le braquage de la tuyère, la flexion de la structure,
+          l’altitude à 100&nbsp;s et, surtout, les <strong>marges de stabilité</strong> calculées en quatre points de
+          vol&nbsp;: marge de gain bas et haut, marge de phase, marge de retard.
+        </p>
+
+        <figure class="fz-shot">
+          <div class="fz-frame">
+            <div class="fz-bar"><i></i><i></i><i></i><span>banc de réglage · décollage conforme (micro-lanceur, gains par défaut)</span></div>
+            <img src="/blog/assets/projet-fusee-simulateur-lanceur/img/banc-decollage.webp" width="2200" height="1596" alt="Résultat d’un décollage conforme du micro-lanceur : tableau des critères tous validés (incidence 3,6°, braquage 0,65°, flexion 1,5 mm, altitude 26,3 km à 100 s, marges 4 sur 4), trois courbes et tableau des marges aux points de vol." loading="lazy" decoding="async" />
+          </div>
+          <figcaption><strong>Un décollage conforme.</strong> Altitude 26,3&nbsp;km à 100&nbsp;s, pression dynamique maximale 27,3&nbsp;kPa, marges conformes aux quatre points de vol (relevé sur la démo publique le 14&nbsp;décembre).</figcaption>
+        </figure>
+
+        <h3>Un réglage qui vole n’est pas un réglage qui convient</h3>
+        <p>
+          Réduisons le gain dérivé (<code class="eq-inline">kd</code> de 0,65 à 0,1)&nbsp;: la fusée bascule, avec une
+          incidence de 170°, et aucun des critères ne passe. C’est le cas d’école. Le cas intéressant est l’autre&nbsp;: un
+          réglage qui <em>vole</em> mais dont les marges sont hors limites, parce qu’un petit retard ou une flexion un
+          peu différente le ferait diverger. Le banc l’appelle « fragile ».
+        </p>
+
+        <figure class="fz-shot">
+          <div class="fz-frame">
+            <div class="fz-bar"><i></i><i></i><i></i><span>banc de réglage · carte des gains kp × kd</span></div>
+            <img src="/blog/assets/projet-fusee-simulateur-lanceur/img/banc-carte.webp" width="2200" height="752" alt="Carte des gains kp par kd du micro-lanceur : sur 49 réglages, 4 conformes en vert, 40 fragiles en ambre, 5 qui basculent en rouge." loading="lazy" decoding="async" />
+          </div>
+          <figcaption><strong>La carte des gains.</strong> Le décollage est rejoué pour 49 couples (kp, kd). Résultat mesuré sur la démo publique&nbsp;: <strong>4 conformes, 40 fragiles, 5 qui basculent</strong>. La zone où tout est conforme est étroite&nbsp;; le reste vole sans marge.</figcaption>
+        </figure>
+
+        <p>
+          Pour le Falcon&nbsp;9, les gains par défaut (<code class="eq-inline">kp&nbsp;=&nbsp;3,0</code>,
+          <code class="eq-inline">kd&nbsp;=&nbsp;2,5</code>) donnent un décollage conforme&nbsp;: altitude 25,5&nbsp;km à 100&nbsp;s,
+          pression dynamique maximale 30,6&nbsp;kPa, marges conformes sur les six points de la trajectoire simulée.
+        </p>
+      </section>
+
+      <section id="retour" data-spy="true">
+        <div class="sec-kicker">Section 05</div>
+        <h2>Le retour propulsif</h2>
+
+        <p>
+          Le retour du premier étage est la partie qui parle le plus. Pour le Falcon&nbsp;9, la bibliothèque décrit une
+          mission complète&nbsp;: lancement 6-DOF jusqu’à l’arrêt des moteurs (83&nbsp;km), puis retour sur barge
+          (582&nbsp;km) avec écrantage de la rétropropulsion, perte transsonique des ailerons de grille et
+          comparaison de trois lois d’atterrissage (annoncé par le projet). Pour le micro-lanceur, c’est un
+          concept volontairement simple&nbsp;: coupure à 12&nbsp;km, 500&nbsp;m/s, quasi vertical.
+        </p>
+
+        <figure class="fz-shot">
+          <div class="fz-frame">
+            <div class="fz-bar"><i></i><i></i><i></i><span>banc de réglage · retour au sol (micro-lanceur)</span></div>
+            <img src="/blog/assets/projet-fusee-simulateur-lanceur/img/banc-retour.webp" width="2200" height="1746" alt="Retour du micro-lanceur : pose conforme, tableau des critères (vitesse verticale au contact −1,70 m/s, latérale 0,34 m/s, écart à la cible 0,5 m, inclinaison −0,4°, 1207 kg d’ergols restants), trajectoire animée et trois courbes." loading="lazy" decoding="async" />
+          </div>
+          <figcaption><strong>Un retour qui pose.</strong> Allumage d’atterrissage à 546&nbsp;m, 293&nbsp;kg d’ergols utilisés, 1&nbsp;207&nbsp;kg restants. L’animation se rejoue et se règle (corridor, porte terminale, inclinaison, anticipation latérale).</figcaption>
+        </figure>
+
+        <p>
+          Les critères de pose sont stricts et lisibles&nbsp;: vitesse verticale au contact ≤&nbsp;3&nbsp;m/s, latérale
+          ≤&nbsp;1,5&nbsp;m/s, écart à la cible ≤&nbsp;25&nbsp;m, inclinaison ≤&nbsp;5°, ergols restants positifs. Le
+          retour est aussi la partie la plus contrainte&nbsp;: la tolérance au vent n’est que de ±2&nbsp;m/s, comme
+          vu plus haut.
+        </p>
+
+        <figure class="fz-shot">
+          <div class="fz-frame">
+            <div class="fz-bar"><i></i><i></i><i></i><span>banc de réglage · retour au sol (Falcon 9)</span></div>
+            <img src="/blog/assets/projet-fusee-simulateur-lanceur/img/banc-f9-retour.webp" width="2200" height="1746" alt="Retour du premier étage du Falcon 9 : pose conforme, vitesse verticale −0,94 m/s, latérale 1,24 m/s, écart à la cible 0,7 m, inclinaison 0,7°, 3350 kg d’ergols restants ; trajectoire animée avec apogée à 151,9 km." loading="lazy" decoding="async" />
+          </div>
+          <figcaption><strong>Le Falcon&nbsp;9.</strong> Apogée à 151,9&nbsp;km, allumage d’atterrissage à 2&nbsp;080&nbsp;m, 14&nbsp;650&nbsp;kg d’ergols utilisés, 3&nbsp;350&nbsp;kg restants. La vitesse latérale au contact (1,24&nbsp;m/s pour une limite de 1,5) laisse peu de marge&nbsp;: le projet note lui-même que le nominal est à 83&nbsp;% de cette limite.</figcaption>
+        </figure>
+
+        <h3>Trois lois d’atterrissage, comparées</h3>
+        <p>
+          Poser un étage presque vide est délicat&nbsp;: même au ralenti minimal, un seul Merlin pousse plus fort que le poids
+          de l’étage, qui ne peut donc pas stationner en l’air. Le catalogue décrit trois lois interchangeables derrière la
+          même interface (hoverslam vertical, forme fermée ZEM/ZEV avec ressort, et guidage convexe à temps final libre
+          avec une avance latérale de 2,5&nbsp;s), que le banc permet de comparer sur les mêmes cas.
+        </p>
+        <figure class="fz-shot">
+          <div class="fz-frame">
+            <div class="fz-bar"><i></i><i></i><i></i><span>catalogue · hoverslam et guidage convexe à temps final libre</span></div>
+            <img src="/blog/assets/projet-fusee-simulateur-lanceur/img/cat-hoverslam.webp" width="2200" height="673" alt="Fiche du guidage hoverslam et convexe à temps final libre : la trajectoire convexe sur le lanceur, et le problème d’optimisation à temps final libre avec ses contraintes de poussée." loading="lazy" decoding="async" />
+          </div>
+          <figcaption><strong>Le guidage convexe.</strong> Une optimisation à temps final libre qui respecte la poussée minimale du moteur à chaque instant (zéro tranche de poussée nulle).</figcaption>
+        </figure>
+      </section>
+
+      <section id="noyau" data-spy="true">
+        <div class="sec-kicker">Section 06</div>
+        <h2>Un noyau, aucune physique dans l’interface</h2>
+
+        <p>
+          Le projet part d’une leçon tirée de ses premiers prototypes (annoncé)&nbsp;: un cockpit 3D qui embarque ses propres équations
+          finit par diverger du banc de calcul. L’architecture actuelle fait l’inverse. Les <strong>paquets</strong>
+          (<code class="eq-inline">packages/</code>, environ 26&nbsp;000 lignes de TypeScript, comptées le 14&nbsp;décembre) portent toute la physique, le pilotage et l’analyse. Les <strong>vues</strong>
+          (<code class="eq-inline">apps/</code>) ne font qu’appeler ces paquets et afficher.
+        </p>
+
+        <figure class="fz-fig" id="schema-architecture">
+          <svg viewBox="0 0 880 370" role="img" aria-label="Architecture : les données alimentent quatre paquets TypeScript (contrats, noyau, pilotage, analyse), consommés par Node (tests, CLI) et par le navigateur (vues minces sans équation)." xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="fz-tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="fz-tip" /></marker>
+    <marker id="fz-tip-ui" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="fz-tip-ui" /></marker>
+    <marker id="fz-tip-preuve" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="fz-tip-preuve" /></marker>
+  </defs>
+  <rect class="fz-zone" x="170" y="30" width="690" height="150" rx="14" />
+  <text class="fz-tz" x="186" y="52">packages/ : un seul noyau, environ 26 000 lignes de TypeScript</text>
+  <rect class="fz-box fz-box--preuve" x="14" y="74" width="140" height="84" rx="10" /><text class="fz-t1" x="28" y="102">data/</text><text class="fz-t2" x="28" y="126">véhicules sourcés,</text><text class="fz-t2" x="28" y="142">tables, données NASA</text>
+  <rect class="fz-box " x="190" y="74" width="150" height="84" rx="10" /><text class="fz-t1" x="204" y="102">specs</text><text class="fz-t2" x="204" y="126">contrats typés en SI,</text><text class="fz-t2" x="204" y="142">validation</text>
+  <rect class="fz-box fz-box--noyau" x="360" y="74" width="170" height="84" rx="10" /><text class="fz-t1" x="374" y="102">kernel</text><text class="fz-t2" x="374" y="126">noyau 6-DOF couplé :</text><text class="fz-t2" x="374" y="142">atmosphère, aéro, flexion…</text>
+  <rect class="fz-box " x="550" y="74" width="150" height="84" rx="10" /><text class="fz-t1" x="564" y="102">gnc</text><text class="fz-t2" x="564" y="126">pilotage et guidage</text><text class="fz-t2" x="564" y="142">(lois interchangeables)</text>
+  <rect class="fz-box " x="710" y="74" width="140" height="84" rx="10" /><text class="fz-t1" x="724" y="102">analysis</text><text class="fz-t2" x="724" y="126">marges, banc,</text><text class="fz-t2" x="724" y="142">épreuves</text>
+  <path class="fz-arrow fz-arrow--preuve" d="M154 116 H186" />
+  <path class="fz-arrow" d="M340 116 H356" />
+  <path class="fz-arrow" d="M530 116 H546" />
+  <path class="fz-arrow" d="M700 116 H706" />
+  <path class="fz-arrow" d="M450 180 V246 H260 V262" />
+  <path class="fz-arrow fz-arrow--ui" d="M450 246 H640 V262" />
+  <text class="fz-lab" x="470" y="236">le même code</text>
+  <rect class="fz-box" x="130" y="266" width="260" height="84" rx="10" />
+  <text class="fz-t1" x="146" y="294">Node.js</text><text class="fz-t2" x="146" y="318">tests, CLI, campagnes en lot</text>
+  <rect class="fz-box fz-box--ui" x="500" y="266" width="320" height="84" rx="10" />
+  <text class="fz-t1" x="516" y="294">Navigateur : apps/</text><text class="fz-t2" x="516" y="318">banc, vérification, catalogue, cockpit</text>
+  <text class="fz-lab" x="516" y="338" style="fill: var(--amber)">× aucune équation ici (test automatique)</text>
+</svg>
+          <figcaption>Le même code tourne sous Node (tests, ligne de commande, campagnes en lot) et dans le navigateur. Un test automatique vérifie que les vues n’importent que les paquets et ne contiennent pas d’équation.</figcaption>
+        </figure>
+
+        <div class="table-defile">
+          <table class="eq-table">
+            <caption>Les cinq paquets (lignes de code source TypeScript comptées le 14 décembre, hors tests)</caption>
+            <thead><tr><th>Paquet</th><th>Rôle</th><th class="num">Lignes</th></tr></thead>
+            <tbody>
+              <tr><th><code class="eq-inline">specs</code></th><td>Contrats typés en unités SI, validation des données</td><td class="num">1&nbsp;107</td></tr>
+              <tr><th><code class="eq-inline">kernel</code></th><td>Noyau 6-DOF&nbsp;: atmosphère, aérodynamique, flexion, ballottement, actionneur, vent, rotation de la Terre, retour</td><td class="num">5&nbsp;774</td></tr>
+              <tr><th><code class="eq-inline">gnc</code></th><td>Lois de pilotage et de guidage, interchangeables</td><td class="num">2&nbsp;696</td></tr>
+              <tr><th><code class="eq-inline">analysis</code></th><td>Marges de stabilité, banc de réglage, épreuves de vérification, campagnes</td><td class="num">15&nbsp;641</td></tr>
+              <tr><th><code class="eq-inline">cli</code></th><td>Vérification et campagnes en ligne de commande</td><td class="num">836</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          Les pages elles-mêmes le disent. Celle du régulateur affiche, sous ses curseurs&nbsp;: « Zéro équation dans cette page&nbsp;:
+          tous les calculs appellent directement » les fonctions du paquet d’analyse. Ce que l’on y règle est le
+          vrai modèle à 17 états couplés (structure souple, actionneur, filtre coupe-bande), pas une illustration.
+        </p>
+
+        <figure class="fz-shot">
+          <div class="fz-frame">
+            <div class="fz-bar"><i></i><i></i><i></i><span>régulateur · modèle à 17 états couplés</span></div>
+            <img src="/blog/assets/projet-fusee-simulateur-lanceur/img/regulateur.webp" width="2200" height="1146" alt="Page du régulateur : quatre marges calculées (6,62 dB, 11,23 dB, 37,4°, 182,7 ms), plan complexe des valeurs propres, diagramme de Bode en boucle ouverte et réponse temporelle à une rafale." loading="lazy" decoding="async" />
+          </div>
+          <figcaption><strong>Le régulateur.</strong> Valeurs propres en boucle fermée, diagramme de Bode, réponse à une rafale. Les marges calculées ici sont celles que le banc reprend.</figcaption>
+        </figure>
+
+        <h3>Une physique « gelée »</h3>
+        <p>
+          Pour qu’un changement de physique ne passe jamais inaperçu, le projet conserve des <strong>empreintes</strong>
+          de résultats de référence (198 valeurs&nbsp;: décollages, retours, marges). Un test échoue si l’une d’elles
+          change sans avoir été réécrite volontairement, avec une ligne datée au journal. Le fichier dit lui-même
+          ce que le gel ne garantit pas&nbsp;: il ne protège pas d’une erreur qui laisse ces valeurs inchangées. C’est
+          le rôle des épreuves de vérification.
+        </p>
+      </section>
+
+      <section id="verifier" data-spy="true">
+        <div class="sec-kicker">Section 07</div>
+        <h2>Vérifier&nbsp;: ce qui se recalcule</h2>
+
+        <p>
+          L’ampleur du travail se mesure en peu de chiffres. Le dépôt a reçu <strong>près de 170 commits en neuf jours</strong>
+          (du 6 au 14&nbsp;décembre, comptés dans l’historique git), et sa base de connaissance compte
+          <strong>93 fiches numérotées</strong>&nbsp;: une par vérification, décision ou audit. Chaque physique a été reprise
+          une à une, avec la même méthode&nbsp;: lire le code et les sources, vérifier indépendamment, poser un interrupteur
+          ON/OFF, donner un statut honnête.
+        </p>
+        <p>
+          Une page de vérification regroupe les physiques une par une (31 physiques, 130 épreuves sur la démo en ligne).
+          Chaque carte donne un statut honnête, des épreuves <strong>recalculables dans le navigateur</strong>
+          (rien n’est précalculé) et les points que le lecteur doit contrôler lui-même. Chaque épreuve porte un
+          niveau de preuve&nbsp;: <strong>A</strong> (solution exacte), <strong>B</strong> (second calcul indépendant),
+          <strong>C</strong> (comparaison à des données publiées).
+        </p>
+
+        <figure class="fz-shot">
+          <div class="fz-frame">
+            <div class="fz-bar"><i></i><i></i><i></i><span>vérification · physique par physique</span></div>
+            <img src="/blog/assets/projet-fusee-simulateur-lanceur/img/verification.webp" width="2200" height="1162" alt="Page de vérification : « Tout recalculer (130 épreuves) », cartes par physique avec leurs épreuves, leur niveau de preuve et les points à contrôler." loading="lazy" decoding="async" />
+          </div>
+          <figcaption><strong>Le tableau de vérification.</strong> Les cases à cocher sont pour le lecteur&nbsp;: la page ne se déclare pas vérifiée à sa place.</figcaption>
+        </figure>
+
+        <p>
+          Une épreuve qui passe du premier coup ne prouve rien. Le projet l’assume&nbsp;: des <strong>mutants</strong>
+          — une altération volontaire d’un signe, d’un facteur ou d’un terme, écrite à la main et jouée à l’intérieur de
+          certaines épreuves — doivent être détectés. À ne pas confondre avec un outil de mutation automatique&nbsp;: ce
+          n’est pas le cas ici, et seules certaines physiques ont leurs mutants.
+        </p>
+
+        <div class="table-defile">
+          <table class="eq-table">
+            <caption>Ce que j’ai relancé le 14 décembre, sur le dernier commit du projet (clone propre)</caption>
+            <thead><tr><th>Contrôle</th><th>Résultat</th></tr></thead>
+            <tbody>
+              <tr class="is-ok"><th>Vérification des types (<code class="eq-inline">npm run typecheck</code>)</th><td>Aucune erreur</td></tr>
+              <tr class="is-ok"><th>Tests automatiques (<code class="eq-inline">vitest</code>)</th><td>257 tests passent, 19 fichiers (environ 4 min 30 s sur un portable)</td></tr>
+              <tr class="is-ok"><th>Épreuves enregistrées</th><td>132 dans le dernier commit (la démo en ligne en affiche 130, le README en annonce 120&nbsp;: les chiffres du projet ne sont pas encore alignés)</td></tr>
+              <tr class="is-ok"><th>Recalcul complet dans la démo en ligne</th><td>128 épreuves réussies, 2 défauts connus (épreuves qui exposent un défaut déjà documenté), 0 échec, sur 130</td></tr>
+              <tr class="is-ok"><th>Démo publique</th><td>Le banc se charge et calcule (décollage, carte, classement des hypothèses) sans erreur</td></tr>
+              <tr class="is-ok"><th>Test de bout en bout du CLI (<code class="eq-inline">e2e-batch</code>)</th><td>6 scénarios sur 6 réussis (décollage et retour des deux appareils, 3,3 s)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="trouve" data-spy="true">
+        <div class="sec-kicker">Section 08</div>
+        <h2>Ce que la vérification a corrigé</h2>
+
+        <p>
+          Vérifier sert à trouver ce qui ne va pas, et c’est ce qui s’est passé. Voici ce que le journal du projet rapporte, avec ce que j’ai pu
+          recontrôler. Le journal et les fiches d’analyse ne sont pas dans le dépôt public&nbsp;: ces points sont donc
+          « annoncés par le projet », sauf mention contraire.
+        </p>
+
+        <div class="table-defile">
+          <table class="eq-table">
+            <caption>Défauts et résultats négatifs relevés par la vérification</caption>
+            <thead><tr><th>Sujet</th><th>Ce qui a été trouvé</th><th>Statut</th></tr></thead>
+            <tbody>
+              <tr><th>Atmosphère au-dessus de 84,852&nbsp;km</th><td>Le noyau était faux&nbsp;: masse volumique +29&nbsp;% à 100&nbsp;km et −89&nbsp;% à 150&nbsp;km. Il reprend maintenant le tableau d’un document NASA de 86 à 200&nbsp;km.</td><td>Corrigé. <strong>Recontrôlé</strong>&nbsp;: 5,604·10⁻⁷ à 100&nbsp;km, 2,076·10⁻⁹ à 150&nbsp;km, 2,541·10⁻¹⁰ à 200&nbsp;km kg/m³, valeurs de l’atmosphère standard 1976.</td></tr>
+              <tr><th>Aérodynamique au-delà de 90° d’incidence</th><td>Formule de Jorgensen (éq. 2.14 du rapport NASA TR R-474) fausse pour 90°&nbsp;&lt;&nbsp;α&nbsp;≤&nbsp;180°.</td><td>Corrigé, revérifié par statique pure (annoncé)</td></tr>
+              <tr><th>Loi d’atterrissage « convexe »</th><td>Audit indépendant&nbsp;: son plan n’apporte rien de mesurable (mêmes poses sans lui). Le gain vient d’une porte terminale. Elle devait être renommée.</td><td>Annoncé</td></tr>
+              <tr><th>Réseau de neurones de pilotage</th><td>Il généralise, mais c’est une loi classique encodée à la main dans les poids, sans gain sur le régulateur classique.</td><td>Annoncé</td></tr>
+              <tr><th>Coupe-bande du régulateur</th><td>Inefficace sur la moitié des poids de l’intégrateur RK4, détecté par une revue indépendante.</td><td>Corrigé (annoncé)</td></tr>
+              <tr><th>Marges au pas de tir</th><td>Un « PASS » du CLI masquait des marges quasi nulles (gain haut 1,21&nbsp;dB, phase 4,8°).</td><td>Relevé par l’audit (annoncé)</td></tr>
+              <tr><th>Retour du micro-lanceur au vent</th><td>Résultat négatif&nbsp;: au-delà de ±2&nbsp;m/s de vent, le freinage final ne peut pas rattraper la dérive d’une chute de 80&nbsp;s. Ce n’est pas un défaut de réglage mais une limite d’autorité&nbsp;; la limite est maintenue et déclarée.</td><td>Mesuré par le projet (annoncé)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          Trois de ces points sont de vrais défauts de calcul (l’atmosphère, l’aérodynamique au-delà de 90° et le coupe-bande). Les autres sont des affirmations trop fortes qu’un audit a
+          ramenées à ce qu’elles étaient. C’est pour cela que le projet garde dans sa documentation les audits
+          indépendants à côté du code, et non à la place.
+        </p>
+      </section>
+
+      <section id="non-valide" data-spy="true">
+        <div class="sec-kicker">Section 09</div>
+        <h2>Ce que le projet ne prétend pas</h2>
+
+        <p class="fz-demo-avertissement">
+          <strong>Aucune télémétrie de vol réelle n’a servi à valider ces résultats.</strong> Le simulateur est
+          cohérent avec lui-même, avec la théorie et avec des sources publiées&nbsp;; il n’a jamais été confronté à
+          un vol. C’est écrit dans le README du projet et rappelé dans l’application.
+        </p>
+
+        <p>
+          Le banc affiche en bas la liste des <strong>hypothèses</strong>&nbsp;: les valeurs sans source dont
+          dépendent les simulations (12 pour le micro-lanceur). Un bouton les classe par l’effet qu’elles ont sur les
+          verdicts, en rejouant chacune avec une valeur basse et une valeur haute. Voici le résultat obtenu sur la démo
+          publique le 14&nbsp;décembre.
+        </p>
+
+        <figure class="fz-shot">
+          <div class="fz-frame">
+            <div class="fz-bar"><i></i><i></i><i></i><span>banc de réglage · quelles hypothèses comptent le plus ?</span></div>
+            <img src="/blog/assets/projet-fusee-simulateur-lanceur/img/banc-hypotheses.webp" width="2200" height="1177" alt="Classement des hypothèses du micro-lanceur : le retard du capteur (effet 3,11), la bande passante de l’actionneur (2,46) et la première fréquence de flexion (2,23) font changer un verdict ; les autres ont un effet inférieur à 0,35." loading="lazy" decoding="async" />
+          </div>
+          <figcaption><strong>Les trois hypothèses qui comptent.</strong> Un retard de capteur de 60&nbsp;ms, une bande passante d’actionneur de 4&nbsp;Hz ou une fréquence de flexion décalée de 20&nbsp;% suffisent à faire sortir le décollage des critères. L’Isp et le débattement du cardan, eux, n’ont presque aucun effet sur ces verdicts.</figcaption>
+        </figure>
+
+        <p>
+          Conséquence directe pour l’effort de sourçage&nbsp;: c’est la bande passante du servo, le retard du
+          capteur et la fréquence de flexion qu’il faut confronter à des données avant toute autre valeur. Passer du
+          temps sur l’Isp du moteur serait, pour ces verdicts, du temps perdu.
+        </p>
+
+        <h3>Autres limites connues</h3>
+        <ul class="roadmap">
+          <li class="spot-card"><span class="road-rank">1</span><div class="road-body"><strong>Le Merlin 1D n’a pas de source primaire.</strong><span>Masse (9 × 470 kg d’une source secondaire), bras, inertie, débattement, Isp et poussée dans le vide ne figurent dans aucun des documents officiels consultés par le projet (annoncé).</span></div></li>
+          <li class="spot-card"><span class="road-rank">2</span><div class="road-body"><strong>L’actionneur n’est pas celui du Falcon&nbsp;9.</strong><span>Le noyau utilise un actionneur électromécanique d’ordre 5&nbsp;; le Falcon&nbsp;9 emploie des vérins hydrauliques alimentés par le kérosène de la turbopompe. L’effet sur les marges n’est pas évalué. Une option « servo hydraulique » existe dans le banc, à titre d’hypothèse (annoncé).</span></div></li>
+          <li class="spot-card"><span class="road-rank">3</span><div class="road-body"><strong>Le Falcon&nbsp;9 n’est conforme qu’à la fréquence de flexion nominale.</strong><span>Dans le classement des hypothèses du Falcon&nbsp;9 sur la démo (relevé du 14&nbsp;décembre), f₁ × 0,8 et f₁ × 1,2 font tous deux sortir le décollage des critères (effet 7,33, deux verdicts changent), loin devant le retard du capteur (2,41). Le projet ajoute qu’aucun coupe-bande testé ne couvre toute la plage (annoncé).</span></div></li>
+          <li class="spot-card"><span class="road-rank">4</span><div class="road-body"><strong>Le retour est un modèle plan.</strong><span>Terre sphérique non tournante, pas de vent au-dessus de 15&nbsp;km, traînée alignée sur la vitesse (annoncé).</span></div></li>
+          <li class="spot-card"><span class="road-rank">5</span><div class="road-body"><strong>Le moteur 0D démarre trop lentement.</strong><span>Face à deux moteurs à hydrogène mesurés (RL10, SSME), la montée est 1,6 à 2 fois trop lente&nbsp;; ce sont une autre classe de moteur, et aucune mesure publique de démarrage ne permet de comparer un moteur kérosène (annoncé).</span></div></li>
+        </ul>
+      </section>
+
+      <section id="essayer" data-spy="true">
+        <div class="sec-kicker">Section 10</div>
+        <h2>L’essayer, et la suite</h2>
+
+        <p class="fz-demo-avertissement">
+          <strong>La démo est publique.</strong> Elle tourne entièrement dans votre navigateur, sans compte&nbsp;:
+          <a href="https://fredericatlan.github.io/projet-fusee-public/" target="_blank" rel="noopener noreferrer">fredericatlan.github.io/projet-fusee-public</a>.
+          Le code est sous licence MIT&nbsp;:
+          <a href="https://github.com/FredericAtlan/projet-fusee-public" target="_blank" rel="noopener noreferrer">github.com/FredericAtlan/projet-fusee-public</a>.
+        </p>
+
+        <ol class="eq-etapes">
+          <li><strong>Ouvrir le banc de réglage</strong> et lancer le décollage du micro-lanceur avec les valeurs par défaut.</li>
+          <li><strong>Casser le réglage</strong> avec l’expérience 2 du parcours pédagogique, puis comparer avec la carte des gains.</li>
+          <li><strong>Classer les hypothèses</strong> (bouton 🎯) et regarder ce qui fait changer un verdict.</li>
+          <li><strong>Tout recalculer</strong> dans l’onglet Vérification et ouvrir la page détaillée d’une physique.</li>
+          <li><strong>Pour le lancer chez soi</strong>&nbsp;: <code class="eq-inline">npm install</code>, puis <code class="eq-inline">npm run dev</code> ; les tests avec <code class="eq-inline">npm test</code>.</li>
+        </ol>
+
+        <div class="table-defile">
+          <table class="eq-table">
+            <caption>Les pages de la démo</caption>
+            <thead><tr><th>Page</th><th>À quoi elle sert</th></tr></thead>
+            <tbody>
+              <tr><th>Bibliothèque</th><td>Cas d’étude sur fond 3D (Falcon&nbsp;9, micro-lanceur)</td></tr>
+              <tr><th>Banc de réglage</th><td>Gains, verdicts, cartes, expériences, robustesse, hypothèses</td></tr>
+              <tr><th>Régulateur</th><td>Modèle à 17 états&nbsp;: valeurs propres, Bode, rafale</td></tr>
+              <tr><th>Vérification</th><td>Épreuves recalculables, physique par physique</td></tr>
+              <tr><th>Catalogue des physiques</th><td>31 phénomènes, leurs équations et le code qui les porte</td></tr>
+              <tr><th>Traçabilité</th><td>Graphe des études, réglages et simulations</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="fz-duo">
+          <figure class="fz-shot">
+            <div class="fz-frame">
+              <div class="fz-bar"><i></i><i></i><i></i><span>traçabilité</span></div>
+              <img src="/blog/assets/projet-fusee-simulateur-lanceur/img/tracabilite.webp" width="2200" height="1296" alt="Graphe de traçabilité : véhicule, cas d’étude, campagne de calcul, jeux de paramètres et simulations de référence reliés par des flèches." loading="lazy" decoding="async" />
+            </div>
+            <figcaption><strong>Qui dérive de quoi.</strong> Chaque résultat remonte à son cas, ses paramètres et son véhicule.</figcaption>
+          </figure>
+          <figure class="fz-shot">
+            <div class="fz-frame">
+              <div class="fz-bar"><i></i><i></i><i></i><span>catalogue des physiques</span></div>
+              <img src="/blog/assets/projet-fusee-simulateur-lanceur/img/physiques.webp" width="2200" height="1296" alt="Catalogue des physiques : schéma interactif du lanceur, liste de 31 phénomènes et, pour la flexion de la structure, ses équations et les implémentations vérifiées." loading="lazy" decoding="async" />
+            </div>
+            <figcaption><strong>Le catalogue.</strong> Pour chaque phénomène&nbsp;: les équations, le fichier et la ligne du code.</figcaption>
+          </figure>
+        </div>
+
+        <h3>La suite</h3>
+        <p>
+          Le projet est en cours. Ce qui reste, par ordre d’importance pour la crédibilité des résultats&nbsp;:
+        </p>
+        <ol class="roadmap">
+          <li class="spot-card"><span class="road-rank">P1</span><div class="road-body"><strong>Confronter à des mesures.</strong><span>Sourcer d’abord les trois hypothèses qui comptent&nbsp;: bande passante du servo, retard du capteur, fréquence de flexion.</span></div></li>
+          <li class="spot-card"><span class="road-rank">P2</span><div class="road-body"><strong>Aligner les chiffres du projet.</strong><span>Le nombre d’épreuves (120, 123, 130 ou 132 selon l’endroit) doit être le même partout.</span></div></li>
+          <li class="spot-card"><span class="road-rank">P3</span><div class="road-body"><strong>Un retour 3D complet.</strong><span>Le retour actuel est plan&nbsp;; l’étendre au noyau 6-DOF avec séparation d’étage et boostback.</span></div></li>
+          <li class="spot-card"><span class="road-rank">P4</span><div class="road-body"><strong>Les pinces du pas de tir dans le noyau 6-DOF.</strong><span>Elles existent dans un module dédié, pas encore dans le noyau complet.</span></div></li>
+        </ol>
+        <p class="cta-row">
+          <a class="btn btn-primary" href="#vol">Revoir le vol ↑</a>
+          <a class="btn btn-ghost" href="/">Retour au lab</a>
+        </p>
+      </section>
+
+    </main>
+
+    <aside class="toc-sidebar" aria-label="Sommaire">
+      <div class="toc-title">Sommaire</div>
+      <ul class="toc-list" id="tocList">
+        <li><a href="#projet" class="active"><span class="toc-num">01</span> Le projet</a></li>
+        <li><a href="#vol"><span class="toc-num">02</span> Un vol, vu de partout</a></li>
+        <li><a href="#physiques"><span class="toc-num">03</span> 31 physiques</a></li>
+        <li><a href="#banc"><span class="toc-num">04</span> Le banc de réglage</a></li>
+        <li><a href="#retour"><span class="toc-num">05</span> Le retour propulsif</a></li>
+        <li><a href="#noyau"><span class="toc-num">06</span> Un noyau unique</a></li>
+        <li><a href="#verifier"><span class="toc-num">07</span> Vérifier</a></li>
+        <li><a href="#trouve"><span class="toc-num">08</span> Ce qui a été corrigé</a></li>
+        <li><a href="#non-valide"><span class="toc-num">09</span> Ce qui n’est pas prétendu</a></li>
+        <li><a href="#essayer"><span class="toc-num">10</span> L’essayer</a></li>
+      </ul>
+      <div class="spot-card sidebar-box">
+        <strong>Accès rapides</strong>
+        <a href="https://fredericatlan.github.io/projet-fusee-public/" target="_blank" rel="noopener noreferrer"><span>La démo</span><span>↗</span></a>
+        <a href="#physiques"><span>Les 31 physiques</span><span>↓</span></a>
+        <a href="/"><span>Retour au lab</span><span>←</span></a>
+      </div>
+    </aside>
+  </div>
+
+  <footer class="gx-footer gx-footer--page">
+    <div>© <span id="y"></span> Frédéric Atlan</div>
+    <div class="gx-footer-links">
+      <a href="/">Accueil</a>
+      <a href="https://github.com/FredericAtlan" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://www.linkedin.com/in/frederic-atlan-97200/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("y").textContent = new Date().getFullYear();
+  </script>
+  <script src="/assets/gemini.js?v=296105a9" defer></script>
+  <script src="/assets/article-gemini.js?v=296105a9" defer></script>
+</body>
+</html>

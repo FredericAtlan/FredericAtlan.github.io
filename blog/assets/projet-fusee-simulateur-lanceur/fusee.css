@@ -1,0 +1,100 @@
+/* Article « Projet Fusée » : captures d'écran, tableaux, schéma d'architecture, bloc vidéo. Jetons de gemini.css (--ink, --line, --accent…). Aucune ressource externe. */
+
+/* ----- Captures d'écran : cadre de navigateur ----- */
+.fz-shot { margin: 1.8rem 0; }
+.fz-frame { overflow: hidden; border: 1px solid var(--line-strong); border-radius: 14px; background: var(--ink-2); box-shadow: 0 18px 50px -24px rgba(0, 0, 0, 0.8); }
+.fz-bar { display: flex; align-items: center; gap: 0.4rem; padding: 0.5rem 0.8rem; border-bottom: 1px solid var(--line); background: rgba(15, 23, 42, 0.9); }
+.fz-bar i { width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--line-strong); }
+.fz-bar span { margin-left: 0.6rem; font-family: var(--mono); font-size: 0.72rem; color: var(--faint); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fz-frame img { display: block; width: 100%; height: auto; }
+.fz-shot figcaption { padding: 0.6rem 0.2rem 0; font-size: 0.86rem; color: var(--muted); }
+.fz-shot figcaption strong { color: var(--paper); }
+.fz-duo { display: grid; gap: 1rem; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 1.8rem 0; }
+.fz-duo .fz-shot { margin: 0; }
+@media (max-width: 760px) { .fz-duo { grid-template-columns: 1fr; } }
+
+/* ----- Bloc vidéo : image locale + lien (aucun iframe, aucun tiers chargé) ----- */
+.fz-video { position: relative; display: block; margin: 1.8rem 0; border: 1px solid var(--line-strong); border-radius: 14px; overflow: hidden; background: var(--ink-2); text-decoration: none; color: inherit; }
+.fz-video img { display: block; width: 100%; height: auto; opacity: 0.82; transition: opacity 0.2s; }
+.fz-video:hover img { opacity: 1; }
+.fz-video .fz-play { position: absolute; inset: 0; display: flex; align-items: center; justify-content: flex-end; padding-right: 8%; }
+.fz-video .fz-play span { display: flex; align-items: center; justify-content: center; width: 4.4rem; height: 4.4rem; border-radius: 50%; background: rgba(7, 11, 20, 0.78); border: 2px solid var(--accent); color: var(--accent); font-size: 1.6rem; padding-left: 0.25rem; }
+.fz-video .fz-legende { position: absolute; left: 0; right: 0; bottom: 0; padding: 0.7rem 1rem; background: linear-gradient(0deg, rgba(7, 11, 20, 0.92), rgba(7, 11, 20, 0)); font-size: 0.86rem; color: var(--fog); }
+.fz-video.fz-sans-lien { cursor: default; }
+
+/* ----- Tableaux et petits composants (repris de l'article architecture, indépendants de lui) ----- */
+.table-defile { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 1.1rem 0; }
+.eq-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+.eq-table caption { padding: 0 0 0.5rem; text-align: left; font-size: 0.84rem; color: var(--muted); caption-side: top; }
+.eq-table th, .eq-table td { padding: 0.5rem 0.6rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+.eq-table thead th { font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--faint); border-bottom-color: var(--line-strong); }
+.eq-table tbody th { font-weight: 600; color: var(--paper); }
+.eq-table td.num, .eq-table th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.eq-table .is-ok td, .eq-table .is-ok th { color: var(--emerald); }
+.eq-table .is-ko td, .eq-table .is-ko th { color: var(--amber); }
+code.eq-inline, .eq-table code { font-family: var(--mono); font-size: 0.88em; color: var(--accent); }
+.fz-demo-avertissement { margin: 1.2rem 0; padding: 0.8rem 1rem; border: 1px solid rgba(251, 191, 36, 0.4); border-radius: 12px; background: rgba(251, 191, 36, 0.06); font-size: 0.93rem; }
+.fz-demo-avertissement strong { color: var(--amber); }
+.fz-demo-avertissement a { color: var(--accent); }
+.eq-etapes { list-style: none; margin: 1.2rem 0; padding: 0; display: grid; gap: 0.6rem; counter-reset: emp; }
+.eq-etapes li { counter-increment: emp; position: relative; padding: 0.7rem 0.9rem 0.7rem 2.9rem; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); font-size: 0.93rem; color: var(--fog); }
+.eq-etapes li::before { content: counter(emp); position: absolute; left: 0.8rem; top: 0.7rem; width: 1.6rem; height: 1.6rem; display: flex; align-items: center; justify-content: center; border-radius: 50%; border: 1px solid var(--accent); color: var(--accent); font-size: 0.8rem; font-family: var(--mono); }
+.eq-etapes strong { color: var(--paper); }
+
+/* ----- Statut « en cours » ----- */
+.fz-en-cours { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.18rem 0.7rem; border: 1px solid rgba(251, 191, 36, 0.5); border-radius: 999px; background: rgba(251, 191, 36, 0.1); color: var(--amber); font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.06em; text-transform: uppercase; }
+.fz-en-cours::before { content: ""; width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--amber); }
+
+/* ----- Schéma d'architecture ----- */
+.fz-fig { margin: 1.6rem 0; padding: 0.75rem 0.5rem 0.25rem; border: 1px solid var(--line); border-radius: var(--radius, 14px); background: var(--surface); overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.fz-fig svg { display: block; width: 100%; min-width: 640px; height: auto; }
+.fz-fig figcaption { position: sticky; left: 0; padding: 0.5rem 0.75rem 0.7rem; font-size: 0.84rem; color: var(--muted); }
+.fz-zone { fill: rgba(148, 163, 184, 0.05); stroke: var(--line-strong); stroke-dasharray: 5 4; }
+.fz-box { fill: var(--ink-2); stroke: var(--line-strong); stroke-width: 1; }
+.fz-box--noyau { stroke: var(--accent); stroke-width: 1.6; }
+.fz-box--ui { stroke: var(--purple); }
+.fz-box--preuve { stroke: var(--emerald); }
+.fz-t1 { fill: var(--paper); font-family: var(--display); font-size: 15px; font-weight: 600; }
+.fz-t2 { fill: var(--muted); font-family: var(--body); font-size: 12px; }
+.fz-tz { fill: var(--faint); font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; }
+.fz-lab { fill: var(--fog); font-family: var(--mono); font-size: 11px; }
+.fz-arrow { fill: none; stroke: var(--accent); stroke-width: 1.6; marker-end: url(#fz-tip); }
+.fz-arrow--ui { stroke: var(--purple); marker-end: url(#fz-tip-ui); }
+.fz-arrow--preuve { stroke: var(--emerald); marker-end: url(#fz-tip-preuve); }
+.fz-tip { fill: var(--accent); }
+.fz-tip-ui { fill: var(--purple); }
+.fz-tip-preuve { fill: var(--emerald); }
+.fz-croix { stroke: var(--amber); stroke-width: 2; fill: none; }
+
+/* ----- Images « photo » (scènes 3D sans cadre de navigateur) et galeries ----- */
+.fz-photo { margin: 1.8rem 0; }
+.fz-photo img { display: block; width: 100%; height: auto; border: 1px solid var(--line-strong); border-radius: 14px; box-shadow: 0 18px 50px -24px rgba(0, 0, 0, 0.8); }
+.fz-photo figcaption { padding: 0.6rem 0.2rem 0; font-size: 0.86rem; color: var(--muted); }
+.fz-photo figcaption strong { color: var(--paper); }
+.fz-gal { display: grid; gap: 0.8rem; margin: 1.8rem 0; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.fz-gal.fz-gal-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.fz-gal figure { margin: 0; }
+.fz-gal img { display: block; width: 100%; height: auto; border: 1px solid var(--line-strong); border-radius: 12px; }
+.fz-gal figcaption { padding: 0.4rem 0.15rem 0; font-size: 0.8rem; color: var(--muted); }
+.fz-gal figcaption strong { color: var(--paper); }
+@media (max-width: 760px) { .fz-gal, .fz-gal.fz-gal-2 { grid-template-columns: 1fr; } }
+
+/* ----- Grille des 31 physiques ----- */
+.fz-phys-grid { display: grid; gap: 0.9rem; margin: 1.4rem 0; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); }
+.fz-phys-card { padding: 1rem 1.1rem 1.1rem; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+.fz-phys-card h3 { margin: 0 0 0.7rem; display: flex; align-items: baseline; justify-content: space-between; gap: 0.6rem; font-size: 1.02rem; }
+.fz-phys-card h3 span { font-family: var(--mono); font-size: 0.72rem; font-weight: 500; color: var(--faint); }
+.fz-phys-card ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; }
+.fz-phys-card li strong { color: var(--paper); font-size: 0.9rem; font-weight: 600; }
+.fz-phys-card li .d { display: block; margin-top: 0.1rem; color: var(--muted); font-size: 0.82rem; line-height: 1.45; }
+.fz-niv { margin-left: 0.4rem; padding: 0 0.4rem; border: 1px solid var(--line-strong); border-radius: 999px; font-family: var(--mono); font-size: 0.66rem; font-weight: 500; color: var(--accent); white-space: nowrap; }
+.fz-niv--n3 { color: var(--purple); }
+.fz-niv--calc { color: var(--faint); }
+.fz-legende-niv { font-size: 0.84rem; color: var(--muted); }
+.fz-legende-niv .fz-niv { margin: 0 0.2rem 0 0.5rem; }
+.fz-phys-grid { align-items: start; }
+.article .fz-phys-card h3 { margin-top: 0; line-height: 1.2; }
+.fz-phys-card li { line-height: 1.35; }
+.fz-phys-card li strong { line-height: 1.35; }
+body.art .article-main .fz-phys-card h3 { margin: 0 0 0.7rem; font-size: 1.02rem; }
+@media (max-width: 760px) { .fz-video .fz-play { align-items: flex-start; justify-content: center; padding: 10% 0 0; } .fz-video .fz-play span { width: 3.4rem; height: 3.4rem; font-size: 1.3rem; } }

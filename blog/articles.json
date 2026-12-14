@@ -36,6 +36,17 @@
   },
   "articles": [
     {
+      "id": "projet-fusee-simulateur-lanceur",
+      "title": "Décoller, retourner, se poser : un Falcon 9 complet dans votre navigateur",
+      "path": "./projet-fusee-simulateur-lanceur.html",
+      "date": "2026-12-14",
+      "summary": "Un Falcon 9 et un micro-lanceur, de la rampe de lancement à la pose du premier étage, calculés en direct dans un onglet : 31 physiques couplées, un banc pour régler le pilote automatique, plus de 120 épreuves recalculables, aucun serveur.",
+      "tags": [
+        "physics",
+        "architecture"
+      ]
+    },
+    {
       "id": "souverainete-donnees-ia-europe",
       "title": "Souveraineté des données et de l’IA en Europe : les faits, les textes, et comment décider",
       "path": "./souverainete-donnees-ia-europe.html",

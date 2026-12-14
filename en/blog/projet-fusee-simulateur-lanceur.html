@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lift off, fly back, land: a full Falcon 9 in your browser | Blog Frédéric Atlan</title>
+  <meta name="description" content="A Falcon 9 and a micro-launcher, from liftoff to first-stage touchdown, computed live in a browser tab: 31 coupled physics, a tuning bench for the autopilot, over 120 recomputable checks, no server." />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Frédéric Atlan" />
+  <link rel="canonical" href="https://fredericatlan.github.io/en/blog/projet-fusee-simulateur-lanceur.html" />
+  <link rel="alternate" hreflang="fr" href="https://fredericatlan.github.io/blog/projet-fusee-simulateur-lanceur.html" />
+  <link rel="alternate" hreflang="en" href="https://fredericatlan.github.io/en/blog/projet-fusee-simulateur-lanceur.html" />
+  <link rel="alternate" hreflang="x-default" href="https://fredericatlan.github.io/blog/projet-fusee-simulateur-lanceur.html" />
+  <meta name="theme-color" content="#070b14" />
+
+  <meta property="og:site_name" content="FredericAtlan Lab" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:title" content="Lift off, fly back, land: a full Falcon 9 in your browser" />
+  <meta property="og:description" content="31 coupled physics, two launchers, a tuning bench and over 120 recomputable checks, all in a browser tab." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://fredericatlan.github.io/en/blog/projet-fusee-simulateur-lanceur.html" />
+  <meta property="og:image" content="https://fredericatlan.github.io/blog/assets/projet-fusee-simulateur-lanceur/img/video-poster.webp" />
+  <meta property="article:published_time" content="2026-12-14" />
+  <meta property="article:modified_time" content="2026-12-14" />
+  <meta property="article:author" content="Frédéric Atlan" />
+  <meta property="article:tag" content="Modeling" />
+  <meta property="article:tag" content="Architecture" />
+  <meta name="keywords" content="Falcon 9, launch vehicle simulator, 6-DOF, propulsive landing, tuning bench, TypeScript, browser, 31 physics" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Lift off, fly back, land: a full Falcon 9 in your browser" />
+  <meta name="twitter:description" content="31 coupled physics, two launchers, a tuning bench and over 120 recomputable checks, all in a browser tab." />
+
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/styles.css?v=20261115a" />
+  <link rel="stylesheet" href="/blog/assets/article.css" />
+  <link rel="stylesheet" href="/blog/assets/projet-fusee-simulateur-lanceur/fusee.css?v=ccfb82e2" />
+  <link rel="stylesheet" href="/assets/gemini.css?v=6fd29095" />
+  <link rel="stylesheet" href="/assets/article-gemini.css?v=77a355de" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Lift off, fly back, land: a full Falcon 9 in your browser",
+    "datePublished": "2026-12-14",
+    "dateModified": "2026-12-14",
+    "author": {
+      "@type": "Person",
+      "name": "Frédéric Atlan",
+      "url": "https://fredericatlan.github.io/en/"
+    },
+    "publisher": {
+      "@type": "Person",
+      "name": "Frédéric Atlan"
+    },
+    "mainEntityOfPage": "https://fredericatlan.github.io/en/blog/projet-fusee-simulateur-lanceur.html",
+    "description": "31 coupled physics, two launchers, a tuning bench and over 120 recomputable checks, all in a browser tab.",
+    "keywords": ["launch vehicle simulator", "Falcon 9", "6-DOF", "propulsive landing", "TypeScript", "browser"],
+    "articleSection": "Modeling"
+  }
+  </script>
+</head>
+<body class="art">
+  <div class="read-progress" id="readProgress" aria-hidden="true"></div>
+  <div class="atmosphere" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="/en/" aria-label="FredericAtlan Lab, home"><span class="brand-tilde">~/</span>FredericAtlan<span class="brand-dot">.</span><span class="brand-lab">lab</span><span class="brand-cursor" aria-hidden="true"></span></a>
+    <nav class="nav" aria-label="Main navigation">
+      <a class="nav-page" href="https://github.com/FredericAtlan" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a class="nav-page" href="https://www.linkedin.com/in/frederic-atlan-97200/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <button class="cmd-trigger" id="openCmdBtn" type="button" aria-label="Command palette"><span>Search</span><kbd class="gx-kbd">⌘K</kbd></button>
+      <span class="nav-sep" aria-hidden="true"></span>
+      <span class="nav-cluster nav-lang" role="group" aria-label="Language">
+        <a href="/blog/projet-fusee-simulateur-lanceur.html" hreflang="fr" lang="fr">FR</a>
+        <a href="/en/blog/projet-fusee-simulateur-lanceur.html" hreflang="en" lang="en" aria-current="true">EN</a>
+      </span>
+    </nav>
+  </header>
+
+  <section class="hero-wrap" id="top">
+    <div class="meta-row">
+      <a class="meta-kicker" href="/en/?t=physics">Modeling</a>
+      <a class="meta-kicker" href="/en/?t=architecture">Architecture</a>
+      <span class="meta-date">December 14, 2026</span>
+      <span class="fz-en-cours">In progress</span>
+    </div>
+
+    <h1>Lift off, fly back, land: a full Falcon 9 in your browser</h1>
+
+    <div class="hero-leads">
+      <p>A 70&nbsp;m Falcon&nbsp;9 and a 19&nbsp;m micro-launcher, <strong>from the launch pad to the touchdown of the first
+        stage</strong>, computed live in a browser tab. No server, no install, no account. Projet Fusée (“Project Rocket”) is an
+        educational simulator: you watch a flight from every side, tune the autopilot for the liftoff and the propulsive
+        landing, and a bench tells you, criterion by criterion, whether the tuning holds. Behind the screen:
+        <strong>31 coupled physics</strong>, a single computation kernel and over 120 checks you can recompute yourself.</p>
+    </div>
+
+    <ul class="tags" aria-label="Technologies"><li>TypeScript</li><li>6-DOF</li><li>Three.js</li><li>KaTeX</li><li>Vite</li><li>Vitest</li><li>GitHub Pages</li></ul>
+
+    <div class="actions">
+      <a class="btn btn-primary" href="#vol">See the flight ↓</a>
+      <a class="btn" href="#physiques">The 31 physics ↓</a>
+      <a class="btn" href="https://fredericatlan.github.io/projet-fusee-public/" target="_blank" rel="noopener noreferrer">Try the demo ↗</a>
+    </div>
+
+    <div class="bento-brief" aria-label="At a glance">
+      <div class="spot-card brief-card span-4">
+        <span class="brief-label">01 · Lift off</span>
+        <p>A 6-DOF flight up to engine cutoff, seen in 3D from the side, front, top, in free view and from orbit.</p>
+      </div>
+      <div class="spot-card brief-card span-4">
+        <span class="brief-label">02 · Land</span>
+        <p>The first-stage return: fall, relight, powered braking, touchdown on target, with pass/fail criteria.</p>
+      </div>
+      <div class="spot-card brief-card span-4">
+        <span class="brief-label">03 · All in the tab</span>
+        <p>31 physics, over 120 recomputable checks, a public MIT-licensed demo. No server.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="page-shell">
+    <main class="article-main page-projects article">
+      <details class="toc-mobile">
+        <summary>Contents (10)</summary>
+        <ol>
+          <li><a href="#projet">The project at a glance</a></li>
+          <li><a href="#vol">A flight, seen from everywhere</a></li>
+          <li><a href="#physiques">31 physics, 8 families</a></li>
+          <li><a href="#banc">The tuning bench</a></li>
+          <li><a href="#retour">The propulsive landing</a></li>
+          <li><a href="#noyau">One kernel, no physics in the interface</a></li>
+          <li><a href="#verifier">Verifying: what can be recomputed</a></li>
+          <li><a href="#trouve">What the verification fixed</a></li>
+          <li><a href="#non-valide">What the project does not claim</a></li>
+          <li><a href="#essayer">Try it, and what’s next</a></li>
+        </ol>
+      </details>
+
+      <section id="projet" data-spy="true" class="visible">
+        <div class="sec-kicker">Section 01</div>
+        <h2>The project at a glance</h2>
+
+        <p>
+          The starting point is simple: understand, and help others understand, what happens when you fly a launch
+          vehicle. Projet Fusée tunes the <strong>liftoff</strong> (the autopilot that keeps the rocket straight during the climb)
+          and the <strong>landing</strong> of the first stage (the fall, then the powered braking down to touchdown). Two vehicles
+          are modelled: a <strong>Falcon&nbsp;9 Block&nbsp;5</strong> (70&nbsp;m, 9&nbsp;Merlin&nbsp;1D engines) and a
+          <strong>generic 19&nbsp;m micro-launcher</strong> with its 22&nbsp;m tower.
+        </p>
+
+        <figure class="fz-photo">
+          <img src="/blog/assets/projet-fusee-simulateur-lanceur/img/scene-f9-coucher.webp" width="2200" height="1296" alt="3D scene from Projet Fusée: a Falcon 9 Block 5 on its launch pad and service tower at sunset, under an orange and purple sky." loading="eager" decoding="async" />
+          <figcaption><strong>The Falcon&nbsp;9 on its launch pad.</strong> Each vehicle is shown in 3D, with a day, sunset and starry-night cycle.</figcaption>
+        </figure>
+
+        <div class="fz-gal">
+          <figure><img src="/blog/assets/projet-fusee-simulateur-lanceur/img/scene-f9-nuit.webp" width="2200" height="1296" alt="The Falcon 9 at night on its launch pad, starry sky." loading="lazy" decoding="async" /><figcaption><strong>Starry night.</strong></figcaption></figure>
+          <figure><img src="/blog/assets/projet-fusee-simulateur-lanceur/img/scene-micro-jour.webp" width="2200" height="1296" alt="The 19 m micro-launcher and its 22 m tower in daylight." loading="lazy" decoding="async" /><figcaption><strong>The micro-launcher</strong> (19&nbsp;m) and its tower.</figcaption></figure>
+          <figure><img src="/blog/assets/projet-fusee-simulateur-lanceur/img/scene-micro-coucher.webp" width="2200" height="1296" alt="The micro-launcher at sunset, service tower in red." loading="lazy" decoding="async" /><figcaption><strong>Sunset</strong>, 22&nbsp;m tower.</figcaption></figure>
+        </div>
+
+        <p>
+          The audience is twofold: someone who wants to <em>see</em> why a tuning holds or breaks, and someone who wants to
+          judge the rigour of the work. Hence two stances: everything displayed must be recomputable, and whatever has no
+          source must be said (section&nbsp;09).
+        </p>
+
+
+        <div class="callout">
+          <strong>What this article asserts, and how.</strong> What is described as “rerun on December&nbsp;14” was executed
+          by me on the project’s latest commit: the tests, the type check, the public demo. What is described as
+          “reported by the project” comes from its documentation and log, which I could not replay in full. Both are
+          flagged each time. The demo interface shown in the screenshots is partly in French: the English translation is
+          still in progress.
+        </div>
+      </section>
+
+      <section id="vol" data-spy="true">
+        <div class="sec-kicker">Section 02</div>
+        <h2>A flight, seen from everywhere</h2>
+
+        <p>
+          The 3D cockpit replays the 6-DOF flight <strong>computed live</strong>, from liftoff to engine cutoff. On the left of the
+          screen a dashboard gives altitude, speed, Mach, dynamic pressure, angle of attack and thrust; on the right you
+          tune the controller during the flight (gains, notch filter) and see right away what changes. Replay speed goes
+          from 0.5× to 15×.
+        </p>
+
+        <div class="fz-gal fz-gal-2">
+          <figure><img src="/blog/assets/projet-fusee-simulateur-lanceur/img/en-cockpit-decollage.webp" width="2000" height="1304" alt="3D cockpit, 9 seconds after ignition: the rocket leaves the tower in its smoke plume, altitude 185 metres." loading="lazy" decoding="async" /><figcaption><strong>T+9&nbsp;s.</strong> The rocket leaves the tower: altitude 185&nbsp;m, Mach 0.12.</figcaption></figure>
+          <figure><img src="/blog/assets/projet-fusee-simulateur-lanceur/img/en-cockpit-maxq.webp" width="2000" height="1304" alt="3D cockpit, 62 seconds after ignition: the rocket passes Mach 1.3 at 10.6 km altitude with a dynamic pressure of 28.5 kPa." loading="lazy" decoding="async" /><figcaption><strong>T+62&nbsp;s.</strong> Around Max-Q: 10.6&nbsp;km, Mach 1.30, dynamic pressure 28.5&nbsp;kPa.</figcaption></figure>
+          <figure><img src="/blog/assets/projet-fusee-simulateur-lanceur/img/en-cockpit-3d-libre.webp" width="2000" height="1304" alt="Free 3D view of the rocket climbing, glowing plume, clouds below." loading="lazy" decoding="async" /><figcaption><strong>Free 3D view.</strong> At T+67&nbsp;s: 12.8&nbsp;km, Mach 1.48.</figcaption></figure>
+          <figure><img src="/blog/assets/projet-fusee-simulateur-lanceur/img/en-cockpit-terre.webp" width="2000" height="1304" alt="Free 3D view at high altitude: the curvature of the Earth and the thin blue layer of atmosphere below the rocket." loading="lazy" decoding="async" /><figcaption><strong>Higher up.</strong> At T+138&nbsp;s: 75&nbsp;km, Mach 6.8, the curvature of the Earth appears.</figcaption></figure>
+        </div>
+
+        <figure class="fz-photo">
+          <img src="/blog/assets/projet-fusee-simulateur-lanceur/img/en-cockpit-quad.webp" width="2000" height="1304" alt="Four-window view: the Earth seen from orbit with the ground track, the free 3D view, the side view and the top view of the rocket at 84 kilometres altitude." loading="lazy" decoding="async" />
+          <figcaption><strong>Four views at once.</strong> Earth seen from orbit (with the ground track), free 3D, side and top. At T+144&nbsp;s: 84.6&nbsp;km altitude, 2,213&nbsp;m/s, Mach 8.0 (read on the public demo, replay at 15×).</figcaption>
+        </figure>
+
+        <p>
+          The same views replay the first-stage landing and the final braking. The display modes are <em>Side</em>,
+          <em>Front</em>, <em>Top</em>, <em>Free 3D</em>, <em>Quad</em> and <em>Earth</em>, with a trajectory trace and
+          indicators that can be switched on or off.
+        </p>
+      </section>
+
+      <section id="physiques" data-spy="true">
+        <div class="sec-kicker">Section 03</div>
+        <h2>31 physics, 8 families</h2>
+
+        <p>
+          What makes the flight credible is what lies <em>under</em> the picture. The embedded catalogue lists
+          <strong>31 phenomena</strong>, each with its explanation, its equations, the file and line of the code that
+          implements it, and its verification status. You switch them on and off one by one to see what each one
+          contributes: that is the educational thread of the project. They are ranked in three fidelity levels:
+        </p>
+        <p class="fz-legende-niv">
+          <span class="fz-niv">N1</span> verified rigid 6-DOF
+          <span class="fz-niv">N2</span> realistic liftoff
+          <span class="fz-niv fz-niv--n3">N3</span> full flexible couplings
+          <span class="fz-niv fz-niv--calc">calc</span> numerical technique
+        </p>
+
+        <div class="fz-phys-grid">
+        <div class="fz-phys-card"><h3>Motion <span>3</span></h3><ul>
+        <li><strong>Rocket motion (6 degrees of freedom)</strong><span class="fz-niv">N1</span><span class="d">Newton applied to a body that loses mass: 3 translations and 3 rotations.</span></li>
+        <li><strong>Rotating oblate Earth (WGS-84, J₂, Coriolis)</strong><span class="fz-niv">N1</span><span class="d">Gravity depends on latitude and the Earth rotates beneath the rocket.</span></li>
+        <li><strong>Exact ΔV budget (Tsiolkovsky + losses) and Keplerian osculating orbit</strong><span class="fz-niv fz-niv--n3">N3</span><span class="d">Breaks down the ideal ΔV at every instant into gravity, drag and steering losses, and computes the instantaneous Keplerian orbit.</span></li>
+        </ul></div>
+        <div class="fz-phys-card"><h3>Propulsion <span>3</span></h3><ul>
+        <li><strong>Engine: startup and thrust</strong><span class="fz-niv">N2</span><span class="d">Pressure builds in the chamber; the nozzle converts it into gas velocity.</span></li>
+        <li><strong>Over-expanded nozzle: separation and side loads</strong><span class="fz-niv fz-niv--n3">N3</span><span class="d">At sea level, the flow separates from the nozzle wall and pushes sideways.</span></li>
+        <li><strong>Jet damping</strong><span class="fz-niv">N1</span><span class="d">The gases leaving the nozzle brake the rocket's rotation.</span></li>
+        </ul></div>
+        <div class="fz-phys-card"><h3>Environment <span>5</span></h3><ul>
+        <li><strong>Atmosphere and dynamic pressure</strong><span class="fz-niv">N1</span><span class="d">Air thins out with altitude; the force of the air peaks around 1 minute (Max-Q).</span></li>
+        <li><strong>Wind: gust and turbulence</strong><span class="fz-niv">N2</span><span class="d">A normalized wind bump and small random jolts.</span></li>
+        <li><strong>Aerodynamics: the rocket wants to tumble</strong><span class="fz-niv">N2</span><span class="d">The air pushes ahead of the center of gravity: the rocket is unstable, like a broom balanced on a finger.</span></li>
+        <li><strong>Continuous CG migration x_CG(m) and transonic CP jump x_CP(M)</strong><span class="fz-niv fz-niv--n3">N3</span><span class="d">As propellants burn, the CG moves toward the nose while at Mach 1 the center of pressure jumps forward.</span></li>
+        <li><strong>Rotating 3D stratospheric jet stream (12 km)</strong><span class="fz-niv fz-niv--n3">N3</span><span class="d">Fast wind layer around 12 km (tropopause / Max-Q) whose direction rotates with altitude.</span></li>
+        </ul></div>
+        <div class="fz-phys-card"><h3>Structure <span>3</span></h3><ul>
+        <li><strong>Structural bending (the fishing rod)</strong><span class="fz-niv">N2</span><span class="d">The rocket vibrates about 3.6 times per second, and the sensor mistakes this vibration for a rotation.</span></li>
+        <li><strong>“The tail wags the dog” (Tail-Wags-Dog)</strong><span class="fz-niv fz-niv--n3">N3</span><span class="d">Swinging a heavy nozzle quickly pushes the rocket body the other way.</span></li>
+        <li><strong>Propellant slosh</strong><span class="fz-niv">N2</span><span class="d">Tons of liquid slosh around in the tanks, like a pendulum.</span></li>
+        </ul></div>
+        <div class="fz-phys-card"><h3>Guidance and control <span>7</span></h3><ul>
+        <li><strong>Nozzle actuator: the gimbaling arm</strong><span class="fz-niv">N2</span><span class="d">An electric motor swings the nozzle, with a response time, a stop and a delay.</span></li>
+        <li><strong>Controller (gain-scheduled PID)</strong><span class="fz-niv">N2</span><span class="d">The brain: it looks at the angle and the rotation rate, and decides the gimbal command.</span></li>
+        <li><strong>Notch filter (the earplug)</strong><span class="fz-niv">N2</span><span class="d">Removes the single bending frequency from the measurement.</span></li>
+        <li><strong>Inertial measurement unit (sensor)</strong><span class="fz-niv">N2</span><span class="d">Measures angle and rotation rate, with noise and bending as a bonus.</span></li>
+        <li><strong>Authority-based gain scheduling μ_c(t) and Nichols template</strong><span class="fz-niv fz-niv--n3">N3</span><span class="d">Continuously adapts the PID gains to the real effectiveness T·l_g/I_yy and validates the margin in the Nichols plane (±6 dB / ±30°).</span></li>
+        <li><strong>Stateflow physical state machine (flight states without a clock t)</strong><span class="fz-niv fz-niv--n3">N3</span><span class="d">Switches the guidance strategy according to the real physical state (altitude, q_dyn, Mach, thrust, v_z) and not the elapsed time.</span></li>
+        <li><strong>Neural-network (MLP) controller calibrated by batch</strong><span class="fz-niv fz-niv--n3">N3</span><span class="d">Multilayer perceptron (tanh) trained on the same batch scenarios as the PID, with exact Jacobian linearization for Nichols.</span></li>
+        </ul></div>
+        <div class="fz-phys-card"><h3>Launch pad <span>2</span></h3><ul>
+        <li><strong>Hold-down clamps and twang</strong><span class="fz-niv">N2</span><span class="d">Held by clamps, the rocket twists; on release, it whips.</span></li>
+        <li><strong>Tower clearance</strong><span class="fz-niv">N2</span><span class="d">The rocket must not touch the tower in its first 22 meters.</span></li>
+        </ul></div>
+        <div class="fz-phys-card"><h3>First-stage return <span>3</span></h3><ul>
+        <li><strong>Powered reentry and retropropulsive shielding</strong><span class="fz-niv">N2</span><span class="d">Relighting 3 engines against the supersonic flow reduces heat flux and shields base drag.</span></li>
+        <li><strong>Grid fins and transonic loss</strong><span class="fz-niv">N2</span><span class="d">Titanium grids steer the stage during aerodynamic descent, but lose effectiveness around Mach 1.</span></li>
+        <li><strong>Hoverslam and convex guidance with free final time</strong><span class="fz-niv">N2</span><span class="d">Landing a stage that cannot hover (T_min/W > 1) thanks to the free final time t_f*.</span></li>
+        </ul></div>
+        <div class="fz-phys-card"><h3>Computation <span>5</span></h3><ul>
+        <li><strong>Stepping through time (numerical integration)</strong><span class="fz-niv fz-niv--calc">calc</span><span class="d">The computer advances in small 2 ms steps, recomputing all the forces.</span></li>
+        <li><strong>Poles and margins (linearization)</strong><span class="fz-niv fz-niv--calc">calc</span><span class="d">We approximate everything with straight lines to know whether it is stable and with how much reserve.</span></li>
+        <li><strong>3D LHS Monte Carlo ensemble and 3σ drone-ship dispersion</strong><span class="fz-niv fz-niv--n3">N3</span><span class="d">Runs a deterministic ensemble of dispersed 3D trajectories (thrust, mass, jet stream, pitchover) and computes the 3σ envelopes.</span></li>
+        <li><strong>End-to-end coupling of the physical building blocks</strong><span class="fz-niv fz-niv--calc">calc</span><span class="d">The rocket is flown with all the blocks switched on, and we check that the blocks respond to one another.</span></li>
+        <li><strong>Tuning bench (liftoff and return, two vehicles)</strong><span class="fz-niv fz-niv--calc">calc</span><span class="d">A single set of gains to tune the liftoff and return of two rockets, with criteria, margins and a robustness test.</span></li>
+        </ul></div>
+        </div>
+
+        <figure class="fz-shot">
+          <div class="fz-frame">
+            <div class="fz-bar"><i></i><i></i><i></i><span>study · 2b · embedded physics selection</span></div>
+            <img src="/blog/assets/projet-fusee-simulateur-lanceur/img/en-etude-physiques.webp" width="2200" height="1243" alt="Step 2b: the interactive launcher on the left, the list of 31 phenomena by family in the middle, and for powered re-entry its retropropulsive drag and heat-flux equations." loading="lazy" decoding="async" />
+          </div>
+          <figcaption><strong>Tick, untick.</strong> Step 2b lets you choose the active physics (up to 18 flags), start from a rigid, realistic or full preset, and inspect the equation of each one.</figcaption>
+        </figure>
+
+        <h3>Equations, silhouettes, code</h3>
+        <p>
+          Clicking a zone of the launcher filters the phenomena that apply to it. Each sheet gives the one-sentence
+          explanation — “tonnes of liquid sloshing in the tanks, like a pendulum” — the equations rendered in LaTeX, and
+          points to the implementation in the kernel. Here are two of the most telling phenomena.
+        </p>
+
+        <figure class="fz-shot">
+          <div class="fz-frame">
+            <div class="fz-bar"><i></i><i></i><i></i><span>catalogue · propellant slosh</span></div>
+            <img src="/blog/assets/projet-fusee-simulateur-lanceur/img/en-cat-ballottement.webp" width="2200" height="673" alt="Propellant slosh sheet: the launcher with the tank highlighted, the sloshing frequency and Miles damping as equations." loading="lazy" decoding="async" />
+          </div>
+          <figcaption><strong>Slosh.</strong> The liquid sloshes like a pendulum: sloshing frequency and baffle damping (Miles formula).</figcaption>
+        </figure>
+
+        <figure class="fz-shot">
+          <div class="fz-frame">
+            <div class="fz-bar"><i></i><i></i><i></i><span>catalogue · “the tail wags the dog”</span></div>
+            <img src="/blog/assets/projet-fusee-simulateur-lanceur/img/en-cat-twd.webp" width="2200" height="673" alt="“The tail wags the dog” sheet: the launcher with the nozzle highlighted, the lateral force due to nozzle inertia reaction and the frequency at which the two effects cancel." loading="lazy" decoding="async" />
+          </div>
+          <figcaption><strong>“The tail wags the dog.”</strong> Swinging a heavy nozzle quickly pushes the rocket body the other way: a lateral force and a frequency where the two effects cancel. Powered re-entry can be seen in the step 2b screenshot above.</figcaption>
+        </figure>
+
+        <figure class="fz-shot">
+          <div class="fz-frame">
+            <div class="fz-bar"><i></i><i></i><i></i><span>study · 2c · actuator inventory</span></div>
+            <img src="/blog/assets/projet-fusee-simulateur-lanceur/img/en-etude-actionneurs.webp" width="2200" height="1243" alt="Step 2c: diagram of the rocket with its four families of actuators (main thrust, steerable nozzles, cold-gas thrusters, grid fins) and their roles." loading="lazy" decoding="async" />
+          </div>
+          <figcaption><strong>What do you act with on a Falcon&nbsp;9?</strong> Four families of devices: main thrust, steerable nozzles, cold-gas thrusters and grid fins. The step 2c learning path then explains the controller step by step.</figcaption>
+        </figure>
+      </section>
+
+      <section id="banc" data-spy="true">
+        <div class="sec-kicker">Section 04</div>
+        <h2>The tuning bench</h2>
+
+        <p>
+          This is the heart of the demonstration. You choose a vehicle, set the autopilot gains
+          (<code class="eq-inline">kp</code>, <code class="eq-inline">kd</code>, <code class="eq-inline">ki</code>,
+          a notch filter, the wind), then launch the 100&nbsp;s liftoff. The bench does not answer “it flies” or “it
+          doesn’t”: it returns a <strong>verdict criterion by criterion</strong>.
+        </p>
+
+        <figure class="fz-shot">
+          <div class="fz-frame">
+            <div class="fz-bar"><i></i><i></i><i></i><span>tuning bench · gains, options, learning path</span></div>
+            <img src="/blog/assets/projet-fusee-simulateur-lanceur/img/en-banc-haut.webp" width="2200" height="1375" alt="Screenshot of the tuning bench: on the left the vehicle, the liftoff gains and the options; on the right the learning path of nine experiments." loading="lazy" decoding="async" />
+          </div>
+          <figcaption><strong>The tuning station.</strong> Options (realistic sensor, one engine out of nine, hydraulic servo, old guidance) are off by default. Nine ready-made experiments set the bench up for you.</figcaption>
+        </figure>
+
+        <p>
+          Here is the micro-launcher liftoff with the default gains. The criteria cover the angle of attack (the angle
+          between the rocket axis and the relative wind), the nozzle deflection, structural bending, the altitude at
+          100&nbsp;s and, above all, the <strong>stability margins</strong> computed at four flight points: low and high gain
+          margins, phase margin, delay margin.
+        </p>
+
+        <figure class="fz-shot">
+          <div class="fz-frame">
+            <div class="fz-bar"><i></i><i></i><i></i><span>tuning bench · liftoff within criteria (micro-launcher, default gains)</span></div>
+            <img src="/blog/assets/projet-fusee-simulateur-lanceur/img/en-banc-decollage.webp" width="2200" height="1596" alt="Result of a compliant micro-launcher liftoff: table of criteria all met (angle of attack 3.6°, deflection 0.65°, bending 1.5 mm, altitude 26.3 km at 100 s, margins 4 out of 4), three curves and a table of margins at flight points." loading="lazy" decoding="async" />
+          </div>
+          <figcaption><strong>A compliant liftoff.</strong> Altitude 26.3&nbsp;km at 100&nbsp;s, maximum dynamic pressure 27.3&nbsp;kPa, margins compliant at all four flight points.</figcaption>
+        </figure>
+
+        <h3>A tuning that flies is not a tuning that fits</h3>
+        <p>
+          Reduce the derivative gain (<code class="eq-inline">kd</code> from 0.65 to 0.1): the rocket tumbles, with an angle
+          of attack of 170°, and none of the criteria pass. That is the textbook case. The interesting case is the other
+          one: a tuning that <em>flies</em> but whose margins are out of limits, because a small delay or slightly
+          different bending would make it diverge. The bench calls it “fragile”.
+        </p>
+
+        <figure class="fz-shot">
+          <div class="fz-frame">
+            <div class="fz-bar"><i></i><i></i><i></i><span>tuning bench · kp × kd gain map</span></div>
+            <img src="/blog/assets/projet-fusee-simulateur-lanceur/img/en-banc-carte.webp" width="2200" height="501" alt="kp by kd gain map for the micro-launcher: out of 49 tunings, 4 compliant in green, 40 fragile in amber, 5 that tumble in red." loading="lazy" decoding="async" />
+          </div>
+          <figcaption><strong>The gain map.</strong> The liftoff is replayed for 49 (kp, kd) pairs. Measured result: <strong>4 compliant, 40 fragile, 5 that tumble</strong>. The all-compliant zone is narrow; the rest flies with no margin.</figcaption>
+        </figure>
+
+        <p>
+          For the Falcon&nbsp;9, the default gains (<code class="eq-inline">kp&nbsp;=&nbsp;3.0</code>,
+          <code class="eq-inline">kd&nbsp;=&nbsp;2.5</code>) give a compliant liftoff: altitude 25.5&nbsp;km at 100&nbsp;s, maximum
+          dynamic pressure 30.6&nbsp;kPa, margins compliant at all six points of the simulated trajectory.
+        </p>
+      </section>
+
+      <section id="retour" data-spy="true">
+        <div class="sec-kicker">Section 05</div>
+        <h2>The propulsive landing</h2>
+
+        <p>
+          The first-stage landing is the part that speaks the most. For the Falcon&nbsp;9, the library describes a complete
+          mission: 6-DOF launch up to engine cutoff (83&nbsp;km), then landing on a barge (582&nbsp;km) with retropropulsion
+          shielding, transonic grid-fin loss and a comparison of three landing laws (reported by the project). For the
+          micro-launcher, it is a deliberately simple concept: cutoff at 12&nbsp;km, 500&nbsp;m/s, nearly vertical.
+        </p>
+
+        <figure class="fz-shot">
+          <div class="fz-frame">
+            <div class="fz-bar"><i></i><i></i><i></i><span>tuning bench · landing (micro-launcher)</span></div>
+            <img src="/blog/assets/projet-fusee-simulateur-lanceur/img/en-banc-retour.webp" width="2200" height="1746" alt="Micro-launcher landing: compliant touchdown, table of criteria (vertical speed at contact −1.70 m/s, lateral 0.34 m/s, miss distance 0.5 m, tilt −0.4°, 1207 kg of propellant left), animated trajectory and three curves." loading="lazy" decoding="async" />
+          </div>
+          <figcaption><strong>A landing that touches down.</strong> Landing burn at 546&nbsp;m, 293&nbsp;kg of propellant used, 1,207&nbsp;kg left. The animation can be replayed and tuned (corridor, terminal gate, tilt, lateral lead).</figcaption>
+        </figure>
+
+        <p>
+          The touchdown criteria are strict and readable: vertical speed at contact ≤&nbsp;3&nbsp;m/s, lateral
+          ≤&nbsp;1.5&nbsp;m/s, miss distance ≤&nbsp;25&nbsp;m, tilt ≤&nbsp;5°, positive remaining propellant. The landing is also the most
+          constrained part: wind tolerance is only ±2&nbsp;m/s, as seen above.
+        </p>
+
+        <figure class="fz-shot">
+          <div class="fz-frame">
+            <div class="fz-bar"><i></i><i></i><i></i><span>tuning bench · landing (Falcon 9)</span></div>
+            <img src="/blog/assets/projet-fusee-simulateur-lanceur/img/en-banc-f9-retour.webp" width="2200" height="1746" alt="Falcon 9 first-stage landing: compliant touchdown, vertical speed −0.94 m/s, lateral 1.24 m/s, miss distance 0.7 m, tilt 0.7°, 3350 kg of propellant left; animated trajectory with apogee at 151.9 km." loading="lazy" decoding="async" />
+          </div>
+          <figcaption><strong>The Falcon&nbsp;9.</strong> Apogee at 151.9&nbsp;km, landing burn at 2,080&nbsp;m, 14,650&nbsp;kg of propellant used, 3,350&nbsp;kg left. The lateral speed at contact (1.24&nbsp;m/s for a 1.5 limit) leaves little margin: the project itself notes that the nominal case sits at 83&nbsp;% of that limit.</figcaption>
+        </figure>
+
+        <h3>Three landing laws, compared</h3>
+        <p>
+          Landing an almost empty stage is delicate: even at minimum throttle, a single Merlin pushes harder than the weight of
+          the stage, which therefore cannot hover. The catalogue describes three interchangeable laws behind the same
+          interface (vertical hoverslam, closed-form ZEM/ZEV with a spring, and convex guidance with free final time and a
+          2.5&nbsp;s lateral lead), which the bench lets you compare on the same cases.
+        </p>
+        <figure class="fz-shot">
+          <div class="fz-frame">
+            <div class="fz-bar"><i></i><i></i><i></i><span>catalogue · hoverslam and convex guidance with free final time</span></div>
+            <img src="/blog/assets/projet-fusee-simulateur-lanceur/img/en-cat-hoverslam.webp" width="2200" height="673" alt="Hoverslam and convex free-final-time guidance sheet: the convex trajectory on the launcher, and the free-final-time optimisation problem with its thrust constraints." loading="lazy" decoding="async" />
+          </div>
+          <figcaption><strong>Convex guidance.</strong> A free-final-time optimisation that respects the engine’s minimum thrust at every instant (no zero-thrust slice).</figcaption>
+        </figure>
+      </section>
+
+      <section id="noyau" data-spy="true">
+        <div class="sec-kicker">Section 06</div>
+        <h2>One kernel, no physics in the interface</h2>
+
+        <p>
+          The project starts from a lesson learned with its first prototypes (reported): a 3D cockpit that embeds its own equations ends up drifting away
+          from the computation bench. The current architecture does the opposite. The <strong>packages</strong>
+          (<code class="eq-inline">packages/</code>, about 26,000 lines of TypeScript, counted on December&nbsp;14) carry all the physics,
+          control and analysis. The <strong>views</strong> (<code class="eq-inline">apps/</code>) only call those packages and display.
+        </p>
+
+        <figure class="fz-fig" id="schema-architecture">
+          <svg viewBox="0 0 880 370" role="img" aria-label="Architecture: data feeds four TypeScript packages (contracts, kernel, control, analysis), consumed by Node (tests, CLI) and by the browser (thin views with no equations)." xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="fz-tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="fz-tip" /></marker>
+    <marker id="fz-tip-ui" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="fz-tip-ui" /></marker>
+    <marker id="fz-tip-preuve" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="fz-tip-preuve" /></marker>
+  </defs>
+  <rect class="fz-zone" x="170" y="30" width="690" height="150" rx="14" />
+  <text class="fz-tz" x="186" y="52">packages/: a single kernel, about 26,000 lines of TypeScript</text>
+  <rect class="fz-box fz-box--preuve" x="14" y="74" width="140" height="84" rx="10" /><text class="fz-t1" x="28" y="102">data/</text><text class="fz-t2" x="28" y="126">sourced vehicles,</text><text class="fz-t2" x="28" y="142">tables, NASA data</text>
+  <rect class="fz-box " x="190" y="74" width="150" height="84" rx="10" /><text class="fz-t1" x="204" y="102">specs</text><text class="fz-t2" x="204" y="126">typed SI contracts,</text><text class="fz-t2" x="204" y="142">validation</text>
+  <rect class="fz-box fz-box--noyau" x="360" y="74" width="170" height="84" rx="10" /><text class="fz-t1" x="374" y="102">kernel</text><text class="fz-t2" x="374" y="126">coupled 6-DOF core:</text><text class="fz-t2" x="374" y="142">atmosphere, aero, flex…</text>
+  <rect class="fz-box " x="550" y="74" width="150" height="84" rx="10" /><text class="fz-t1" x="564" y="102">gnc</text><text class="fz-t2" x="564" y="126">control and guidance</text><text class="fz-t2" x="564" y="142">(interchangeable laws)</text>
+  <rect class="fz-box " x="710" y="74" width="140" height="84" rx="10" /><text class="fz-t1" x="724" y="102">analysis</text><text class="fz-t2" x="724" y="126">margins, bench,</text><text class="fz-t2" x="724" y="142">verification</text>
+  <path class="fz-arrow fz-arrow--preuve" d="M154 116 H186" />
+  <path class="fz-arrow" d="M340 116 H356" />
+  <path class="fz-arrow" d="M530 116 H546" />
+  <path class="fz-arrow" d="M700 116 H706" />
+  <path class="fz-arrow" d="M450 180 V246 H260 V262" />
+  <path class="fz-arrow fz-arrow--ui" d="M450 246 H640 V262" />
+  <text class="fz-lab" x="470" y="236">the same code</text>
+  <rect class="fz-box" x="130" y="266" width="260" height="84" rx="10" />
+  <text class="fz-t1" x="146" y="294">Node.js</text><text class="fz-t2" x="146" y="318">tests, CLI, batch campaigns</text>
+  <rect class="fz-box fz-box--ui" x="500" y="266" width="320" height="84" rx="10" />
+  <text class="fz-t1" x="516" y="294">Browser: apps/</text><text class="fz-t2" x="516" y="318">bench, verification, catalogue, cockpit</text>
+  <text class="fz-lab" x="516" y="338" style="fill: var(--amber)">× no equation here (automated test)</text>
+</svg>
+          <figcaption>The same code runs under Node (tests, command line, batch campaigns) and in the browser. An automated test checks that the views only import the packages and contain no equation.</figcaption>
+        </figure>
+
+        <div class="table-defile">
+          <table class="eq-table">
+            <caption>The five packages (TypeScript source lines counted on December 14, tests excluded)</caption>
+            <thead><tr><th>Package</th><th>Role</th><th class="num">Lines</th></tr></thead>
+            <tbody>
+              <tr><th><code class="eq-inline">specs</code></th><td>Typed contracts in SI units, data validation</td><td class="num">1,107</td></tr>
+              <tr><th><code class="eq-inline">kernel</code></th><td>6-DOF kernel: atmosphere, aerodynamics, bending, propellant slosh, actuator, wind, Earth rotation, landing</td><td class="num">5,774</td></tr>
+              <tr><th><code class="eq-inline">gnc</code></th><td>Control and guidance laws, interchangeable</td><td class="num">2,696</td></tr>
+              <tr><th><code class="eq-inline">analysis</code></th><td>Stability margins, tuning bench, verification checks, campaigns</td><td class="num">15,641</td></tr>
+              <tr><th><code class="eq-inline">cli</code></th><td>Verification and campaigns on the command line</td><td class="num">836</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          The pages say so themselves. The controller page displays, under its sliders: “Zero equations in this page: every
+          calculation calls” the analysis package functions directly. What you tune there is the real 17-state coupled
+          model (flexible structure, actuator, notch filter), not an illustration.
+        </p>
+
+        <figure class="fz-shot">
+          <div class="fz-frame">
+            <div class="fz-bar"><i></i><i></i><i></i><span>controller · 17-state coupled model</span></div>
+            <img src="/blog/assets/projet-fusee-simulateur-lanceur/img/en-regulateur.webp" width="2200" height="1146" alt="Controller page: four computed margins (6.62 dB, 11.23 dB, 37.4°, 182.7 ms), complex plane of eigenvalues, open-loop Bode diagram and time response to a gust." loading="lazy" decoding="async" />
+          </div>
+          <figcaption><strong>The controller.</strong> Closed-loop eigenvalues, Bode diagram, gust response. The margins computed here are the ones the bench reuses.</figcaption>
+        </figure>
+
+        <h3>A “frozen” physics</h3>
+        <p>
+          So that a change in the physics never goes unnoticed, the project keeps <strong>fingerprints</strong> of reference
+          results (198 values: liftoffs, landings, margins). A test fails if one of them changes without having been
+          rewritten on purpose, with a dated line in the log. The file itself states what the freeze does not guarantee: it
+          does not protect against an error that leaves those values unchanged. That is the role of the verification checks.
+        </p>
+      </section>
+
+      <section id="verifier" data-spy="true">
+        <div class="sec-kicker">Section 07</div>
+        <h2>Verifying: what can be recomputed</h2>
+
+        <p>
+          The scale of the work comes down to a few figures. The repository received <strong>nearly 170 commits in nine
+          days</strong> (from December 6 to 14, counted in the git history), and its knowledge base holds
+          <strong>93 numbered notes</strong>: one per verification, decision or audit. Each physics was taken up one by one,
+          with the same method: read the code and the sources, verify independently, add an ON/OFF switch, give an honest status.
+        </p>
+        <p>
+          A verification page groups the physics one by one (31 physics, 130 checks on the online demo). Each card gives an
+          honest status, checks that are <strong>recomputable in the browser</strong> (nothing is precomputed) and the
+          points the reader has to inspect personally. Each check carries a proof level: <strong>A</strong> (exact
+          solution), <strong>B</strong> (independent second calculation), <strong>C</strong> (comparison with published data).
+        </p>
+
+        <figure class="fz-shot">
+          <div class="fz-frame">
+            <div class="fz-bar"><i></i><i></i><i></i><span>verification · physics by physics</span></div>
+            <img src="/blog/assets/projet-fusee-simulateur-lanceur/img/en-verification.webp" width="2200" height="1162" alt="Verification page: “Recompute all (130 checks)”, cards per physics with their checks, proof level and points to inspect." loading="lazy" decoding="async" />
+          </div>
+          <figcaption><strong>The verification table.</strong> The checkboxes are for the reader: the page does not declare itself verified on your behalf.</figcaption>
+        </figure>
+
+        <p>
+          A check that passes on the first try proves nothing. The project accepts that: <strong>mutants</strong> — a deliberate
+          alteration of a sign, a factor or a term, written by hand and played inside some checks — must be detected. Not to
+          be confused with an automatic mutation-testing tool: that is not the case here, and only some physics have
+          their mutants.
+        </p>
+
+        <div class="table-defile">
+          <table class="eq-table">
+            <caption>What I reran on December 14, on the project’s latest commit (clean clone)</caption>
+            <thead><tr><th>Check</th><th>Result</th></tr></thead>
+            <tbody>
+              <tr class="is-ok"><th>Type check (<code class="eq-inline">npm run typecheck</code>)</th><td>No errors</td></tr>
+              <tr class="is-ok"><th>Automated tests (<code class="eq-inline">vitest</code>)</th><td>257 tests pass, 19 files (about 4 min 30 s on a laptop)</td></tr>
+              <tr class="is-ok"><th>Registered checks</th><td>132 in the latest commit (the online demo shows 130, the README announces 120: the project’s figures are not yet aligned)</td></tr>
+              <tr class="is-ok"><th>Full recompute on the online demo</th><td>128 checks passed, 2 known defects (checks that expose an already documented defect), 0 failures, out of 130</td></tr>
+              <tr class="is-ok"><th>Public demo</th><td>The bench loads and computes (liftoff, map, hypothesis ranking) without errors</td></tr>
+              <tr class="is-ok"><th>End-to-end CLI test (<code class="eq-inline">e2e-batch</code>)</th><td>6 scenarios out of 6 passed (liftoff and landing of both vehicles, 3.3 s)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="trouve" data-spy="true">
+        <div class="sec-kicker">Section 08</div>
+        <h2>What the verification fixed</h2>
+
+        <p>
+          Verifying is meant to find what is wrong, and that is what happened. Here is what the project’s log reports, with what I could re-check.
+          The log and the analysis notes are not in the public repository: these points are therefore “reported by the
+          project”, unless stated otherwise.
+        </p>
+
+        <div class="table-defile">
+          <table class="eq-table">
+            <caption>Defects and negative results found by the verification</caption>
+            <thead><tr><th>Topic</th><th>What was found</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><th>Atmosphere above 84.852&nbsp;km</th><td>The kernel was wrong: density +29&nbsp;% at 100&nbsp;km and −89&nbsp;% at 150&nbsp;km. It now uses the table of a NASA document from 86 to 200&nbsp;km.</td><td>Fixed. <strong>Re-checked</strong>: 5.604·10⁻⁷ at 100&nbsp;km, 2.076·10⁻⁹ at 150&nbsp;km, 2.541·10⁻¹⁰ at 200&nbsp;km kg/m³, the 1976 standard atmosphere values.</td></tr>
+              <tr><th>Aerodynamics beyond 90° angle of attack</th><td>The Jorgensen formula (eq. 2.14 of NASA report TR R-474) was wrong for 90°&nbsp;&lt;&nbsp;α&nbsp;≤&nbsp;180°.</td><td>Fixed, re-verified by pure statics (reported)</td></tr>
+              <tr><th>“Convex” landing law</th><td>Independent audit: its plane brings nothing measurable (same touchdowns without it). The gain comes from a terminal gate. It was to be renamed.</td><td>Reported</td></tr>
+              <tr><th>Neural-network controller</th><td>It generalises, but it is a classical law encoded by hand in the weights, with no gain over the classical controller.</td><td>Reported</td></tr>
+              <tr><th>Controller notch filter</th><td>Ineffective on half of the RK4 integrator weights, caught by an independent review.</td><td>Fixed (reported)</td></tr>
+              <tr><th>Margins on the launch pad</th><td>A CLI “PASS” was hiding near-zero margins (high gain 1.21&nbsp;dB, phase 4.8°).</td><td>Flagged by the audit (reported)</td></tr>
+              <tr><th>Micro-launcher landing in wind</th><td>Negative result: beyond ±2&nbsp;m/s of wind, the final braking cannot make up the drift of an 80&nbsp;s fall. It is not a tuning defect but an authority limit; the limit is kept and declared.</td><td>Measured by the project (reported)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          Three of these points are real calculation defects (the atmosphere, the aerodynamics beyond 90° and the notch filter). The others are claims that were too strong and that an audit brought
+          back to what they were. That is why the project keeps independent audits in its documentation next to the code,
+          not in place of it.
+        </p>
+      </section>
+
+      <section id="non-valide" data-spy="true">
+        <div class="sec-kicker">Section 09</div>
+        <h2>What the project does not claim</h2>
+
+        <p class="fz-demo-avertissement">
+          <strong>No real flight telemetry was used to validate these results.</strong> The simulator is consistent with itself, with
+          theory and with published sources; it has never been compared with a flight. This is stated in the project README and
+          repeated in the application.
+        </p>
+
+        <p>
+          The bench lists at the bottom the <strong>hypotheses</strong>: the values without a source that the simulations
+          depend on (12 for the micro-launcher). A button ranks them by the effect they have on the verdicts, replaying
+          each one with a low and a high value. Here is the result obtained on the public demo on December&nbsp;14.
+        </p>
+
+        <figure class="fz-shot">
+          <div class="fz-frame">
+            <div class="fz-bar"><i></i><i></i><i></i><span>tuning bench · which hypotheses matter most?</span></div>
+            <img src="/blog/assets/projet-fusee-simulateur-lanceur/img/en-banc-hypotheses.webp" width="2200" height="1177" alt="Ranking of the micro-launcher hypotheses: sensor delay (effect 3.11), actuator bandwidth (2.46) and first bending frequency (2.23) each flip a verdict; the others have an effect below 0.35." loading="lazy" decoding="async" />
+          </div>
+          <figcaption><strong>The three hypotheses that matter.</strong> A 60&nbsp;ms sensor delay, a 4&nbsp;Hz actuator bandwidth or a bending frequency shifted by 20&nbsp;% is enough to take the liftoff out of the criteria. Engine Isp and gimbal travel have almost no effect on these verdicts.</figcaption>
+        </figure>
+
+        <p>
+          Direct consequence for sourcing effort: the servo bandwidth, the sensor delay and the bending frequency are what
+          must be confronted with data before any other value. Spending time on engine Isp would be, for these verdicts,
+          wasted time.
+        </p>
+
+        <h3>Other known limits</h3>
+        <ul class="roadmap">
+          <li class="spot-card"><span class="road-rank">1</span><div class="road-body"><strong>The Merlin 1D has no primary source.</strong><span>Mass (9 × 470 kg from a secondary source), arm, inertia, gimbal travel, Isp and vacuum thrust appear in none of the official documents the project consulted (reported).</span></div></li>
+          <li class="spot-card"><span class="road-rank">2</span><div class="road-body"><strong>The actuator is not the Falcon&nbsp;9’s.</strong><span>The kernel uses a fifth-order electromechanical actuator; the Falcon&nbsp;9 uses hydraulic actuators powered by the turbopump’s kerosene. The effect on margins is not assessed. A “hydraulic servo” option exists in the bench, as a hypothesis (reported).</span></div></li>
+          <li class="spot-card"><span class="road-rank">3</span><div class="road-body"><strong>The Falcon&nbsp;9 is compliant only at the nominal bending frequency.</strong><span>In the Falcon&nbsp;9 hypothesis ranking on the demo (read on December&nbsp;14), f₁ × 0.8 and f₁ × 1.2 both take the liftoff out of the criteria (effect 7.33, two verdicts change), far ahead of sensor delay (2.41). The project adds that no notch filter tested covers the whole range (reported).</span></div></li>
+          <li class="spot-card"><span class="road-rank">4</span><div class="road-body"><strong>The landing is a planar model.</strong><span>Non-rotating spherical Earth, no wind above 15&nbsp;km, drag aligned with velocity (reported).</span></div></li>
+          <li class="spot-card"><span class="road-rank">5</span><div class="road-body"><strong>The 0D engine starts too slowly.</strong><span>Against two measured hydrogen engines (RL10, SSME), the ramp-up is 1.6 to 2 times too slow; they are another class of engine, and no public start-up measurement allows a kerosene engine to be compared (reported).</span></div></li>
+        </ul>
+      </section>
+
+      <section id="essayer" data-spy="true">
+        <div class="sec-kicker">Section 10</div>
+        <h2>Try it, and what’s next</h2>
+
+        <p class="fz-demo-avertissement">
+          <strong>The demo is public.</strong> It runs entirely in your browser, no account needed:
+          <a href="https://fredericatlan.github.io/projet-fusee-public/" target="_blank" rel="noopener noreferrer">fredericatlan.github.io/projet-fusee-public</a>.
+          The code is MIT-licensed:
+          <a href="https://github.com/FredericAtlan/projet-fusee-public" target="_blank" rel="noopener noreferrer">github.com/FredericAtlan/projet-fusee-public</a>.
+        </p>
+
+        <ol class="eq-etapes">
+          <li><strong>Open the tuning bench</strong> and launch the micro-launcher liftoff with the default values.</li>
+          <li><strong>Break the tuning</strong> with experiment 2 of the learning path, then compare with the gain map.</li>
+          <li><strong>Rank the hypotheses</strong> (🎯 button) and watch what flips a verdict.</li>
+          <li><strong>Recompute everything</strong> in the Verification tab and open the detailed page of one physics.</li>
+          <li><strong>To run it at home</strong>: <code class="eq-inline">npm install</code>, then <code class="eq-inline">npm run dev</code>; tests with <code class="eq-inline">npm test</code>.</li>
+        </ol>
+
+        <div class="table-defile">
+          <table class="eq-table">
+            <caption>The demo pages</caption>
+            <thead><tr><th>Page</th><th>What it is for</th></tr></thead>
+            <tbody>
+              <tr><th>Library</th><td>Study cases on a 3D backdrop (Falcon&nbsp;9, micro-launcher)</td></tr>
+              <tr><th>Tuning bench</th><td>Gains, verdicts, maps, experiments, robustness, hypotheses</td></tr>
+              <tr><th>Controller</th><td>17-state model: eigenvalues, Bode, gust</td></tr>
+              <tr><th>Verification</th><td>Recomputable checks, physics by physics</td></tr>
+              <tr><th>Physics catalogue</th><td>31 phenomena, their equations and the code that carries them</td></tr>
+              <tr><th>Traceability</th><td>Graph of studies, tunings and simulations</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="fz-duo">
+          <figure class="fz-shot">
+            <div class="fz-frame">
+              <div class="fz-bar"><i></i><i></i><i></i><span>traceability</span></div>
+              <img src="/blog/assets/projet-fusee-simulateur-lanceur/img/en-tracabilite.webp" width="2200" height="1296" alt="Traceability graph: vehicle, study case, computation campaign, parameter sets and reference simulations linked by arrows." loading="lazy" decoding="async" />
+            </div>
+            <figcaption><strong>What derives from what.</strong> Each result traces back to its case, its parameters and its vehicle.</figcaption>
+          </figure>
+          <figure class="fz-shot">
+            <div class="fz-frame">
+              <div class="fz-bar"><i></i><i></i><i></i><span>physics catalogue</span></div>
+              <img src="/blog/assets/projet-fusee-simulateur-lanceur/img/en-physiques.webp" width="2200" height="1296" alt="Physics catalogue: interactive launcher diagram, list of 31 phenomena and, for structural bending, its equations and verified implementations." loading="lazy" decoding="async" />
+            </div>
+            <figcaption><strong>The catalogue.</strong> For each phenomenon: the equations, the file and line of the code.</figcaption>
+          </figure>
+        </div>
+
+        <h3>What’s next</h3>
+        <p>
+          The project is in progress. What remains, in order of importance for the credibility of the results:
+        </p>
+        <ol class="roadmap">
+          <li class="spot-card"><span class="road-rank">P1</span><div class="road-body"><strong>Confront with measurements.</strong><span>Source first the three hypotheses that matter: servo bandwidth, sensor delay, bending frequency.</span></div></li>
+          <li class="spot-card"><span class="road-rank">P2</span><div class="road-body"><strong>Align the project’s figures.</strong><span>The number of checks (120, 123, 130 or 132 depending on where you look) must be the same everywhere.</span></div></li>
+          <li class="spot-card"><span class="road-rank">P3</span><div class="road-body"><strong>A full 3D landing.</strong><span>The current landing is planar; extend it to the 6-DOF kernel with stage separation and boostback.</span></div></li>
+          <li class="spot-card"><span class="road-rank">P4</span><div class="road-body"><strong>Launch-pad clamps in the 6-DOF kernel.</strong><span>They exist in a dedicated module, not yet in the full kernel.</span></div></li>
+        </ol>
+        <p class="cta-row">
+          <a class="btn btn-primary" href="#vol">Back to the flight ↑</a>
+          <a class="btn btn-ghost" href="/en/">Back to the lab</a>
+        </p>
+      </section>
+
+    </main>
+
+    <aside class="toc-sidebar" aria-label="Contents">
+      <div class="toc-title">Contents</div>
+      <ul class="toc-list" id="tocList">
+        <li><a href="#projet" class="active"><span class="toc-num">01</span> The project</a></li>
+        <li><a href="#vol"><span class="toc-num">02</span> A flight, seen from everywhere</a></li>
+        <li><a href="#physiques"><span class="toc-num">03</span> 31 physics</a></li>
+        <li><a href="#banc"><span class="toc-num">04</span> The tuning bench</a></li>
+        <li><a href="#retour"><span class="toc-num">05</span> The landing</a></li>
+        <li><a href="#noyau"><span class="toc-num">06</span> One kernel</a></li>
+        <li><a href="#verifier"><span class="toc-num">07</span> Verifying</a></li>
+        <li><a href="#trouve"><span class="toc-num">08</span> What was fixed</a></li>
+        <li><a href="#non-valide"><span class="toc-num">09</span> What is not claimed</a></li>
+        <li><a href="#essayer"><span class="toc-num">10</span> Try it</a></li>
+      </ul>
+      <div class="spot-card sidebar-box">
+        <strong>Quick links</strong>
+        <a href="https://fredericatlan.github.io/projet-fusee-public/" target="_blank" rel="noopener noreferrer"><span>The demo</span><span>↗</span></a>
+        <a href="#physiques"><span>The 31 physics</span><span>↓</span></a>
+        <a href="/en/"><span>Back to the lab</span><span>←</span></a>
+      </div>
+    </aside>
+  </div>
+
+  <footer class="gx-footer gx-footer--page">
+    <div>© <span id="y"></span> Frédéric Atlan</div>
+    <div class="gx-footer-links">
+      <a href="/en/">Home</a>
+      <a href="https://github.com/FredericAtlan" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://www.linkedin.com/in/frederic-atlan-97200/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("y").textContent = new Date().getFullYear();
+  </script>
+  <script src="/assets/gemini.js?v=296105a9" defer></script>
+  <script src="/assets/article-gemini.js?v=296105a9" defer></script>
+</body>
+</html>

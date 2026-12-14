@@ -232,6 +232,21 @@
 }
 @media (hover: none), (prefers-reduced-motion: reduce) { .gx-card--une:hover > .gx-card-visuel img { transform: none; } }
 
+/* Ruban « En cours » : coin haut gauche d'une card (la card a déjà position: relative et overflow: hidden) */
+.gx-ruban {
+  position: absolute; z-index: 3; top: 16px; left: -46px; width: 170px; padding: 0.22rem 0;
+  transform: rotate(-45deg); text-align: center; pointer-events: none;
+  background: var(--amber); color: var(--ink);
+  font-family: var(--mono); font-size: 0.66rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+.gx-card--ruban .gx-card-head { padding-left: 2.6rem; }
+@media (max-width: 899px) { .gx-card--ruban .gx-card-head { padding-left: 2.4rem; } }
+.gx-card--ruban .gx-stats { grid-template-columns: 1fr; gap: 0.5rem; }
+.gx-card--ruban .gx-stat { display: grid; grid-template-columns: 3.6rem 1fr; align-items: center; column-gap: 0.7rem; padding: 0.55rem 0.8rem; }
+.gx-card--ruban .gx-stat strong { margin: 0; font-size: 1.35rem; color: var(--amber); }
+.gx-card--ruban .gx-stat span { display: block; font-size: 0.78rem; line-height: 1.4; color: var(--muted); }
+
 /* Fond de l'accueil : un portrait de groupe réduit à ses contours, ancré en bas de l'écran, qui s'efface vers le haut et vers la gauche.
    Le conteneur coupe ce qui dépasse : aucun défilement horizontal. */
 .gx-fond { position: fixed; z-index: 0; left: 0; right: 0; bottom: 0; height: min(643px, 46vw); overflow: hidden; pointer-events: none; }
