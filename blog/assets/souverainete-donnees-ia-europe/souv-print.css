@@ -7,8 +7,6 @@
   @bottom-center { width: 40%; content: "fredericatlan.github.io/blog/souverainete-donnees-ia-europe"; font: 600 6.8pt "Helvetica Neue", Arial, sans-serif; letter-spacing: 0.09em; color: #555; letter-spacing: 0.03em; vertical-align: top; padding-top: 3.5mm; }
   @bottom-right { content: counter(page) " / " counter(pages); font: 600 6.8pt "Helvetica Neue", Arial, sans-serif; letter-spacing: 0.09em; color: #555; vertical-align: top; padding-top: 3.5mm; } }
 @page :first { @top-left { content: none; } @top-center { content: none; border: 0; } @top-right { content: none; } }
-body.art.sv-hbr .sv-byline { display: block; margin: 0.15rem 0 0.7rem; font: 600 9pt "Helvetica Neue", Arial, sans-serif; letter-spacing: 0.06em; text-transform: uppercase; color: #444; }
-body.art.sv-hbr .sv-byline::after { content: " · frederic.atlan@datarefiners.com"; text-transform: none; letter-spacing: 0.02em; font-weight: 500; }
 html, body { background: #fff !important; }
 body.art.sv-hbr { font-size: 10.5pt; line-height: 1.45; color: #111; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 .site-header, .read-progress, .atmosphere, .toc-sidebar, .toc-mobile, .gx-footer, .cmd-backdrop, .gx-toast, .actions, .hero-wrap .tags, .js-export-pdf { display: none !important; }
@@ -74,3 +72,5 @@ body.art.sv-hbr .article-main h2 + .sv-illu { break-before: avoid; }
 .sv-fr-pt, .sv-hb-fill { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 aside.sv-cas { break-inside: avoid; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 .sv-voie, .sv-ab-ligne, .sv-fl-etape { break-inside: avoid; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body.art.sv-hbr .sv-signature { margin: 0 0 0.6rem; font-size: 9.5pt; }
+body.art.sv-hbr .sv-signature a { color: #444; border-bottom: 0; }
