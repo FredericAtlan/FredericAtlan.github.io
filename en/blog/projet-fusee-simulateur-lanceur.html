@@ -427,15 +427,15 @@
         <p>
           Landing an almost empty stage is delicate: even at minimum throttle, a single Merlin pushes harder than the weight of
           the stage, which therefore cannot hover. The catalogue describes three interchangeable laws behind the same
-          interface (vertical hoverslam, closed-form ZEM/ZEV with a spring, and convex guidance with free final time and a
+          interface (vertical hoverslam, closed-form ZEM/ZEV with a spring, and so-called “convex” guidance with free final time and a
           2.5&nbsp;s lateral lead), which the bench lets you compare on the same cases.
         </p>
         <figure class="fz-shot">
           <div class="fz-frame">
             <div class="fz-bar"><i></i><i></i><i></i><span>catalogue · hoverslam and convex guidance with free final time</span></div>
-            <a class="fz-zoom" href="/blog/assets/projet-fusee-simulateur-lanceur/img/en-cat-hoverslam.webp" target="_blank" rel="noopener" title="Enlarge the image (opens in a new tab)"><img src="/blog/assets/projet-fusee-simulateur-lanceur/img/en-cat-hoverslam.webp" width="2200" height="673" alt="Hoverslam and convex free-final-time guidance sheet: the convex trajectory on the launcher, and the free-final-time optimisation problem with its thrust constraints." loading="lazy" decoding="async" /></a>
+            <a class="fz-zoom" href="/blog/assets/projet-fusee-simulateur-lanceur/img/en-cat-hoverslam.webp" target="_blank" rel="noopener" title="Enlarge the image (opens in a new tab)"><img src="/blog/assets/projet-fusee-simulateur-lanceur/img/en-cat-hoverslam.webp" width="2200" height="673" alt="Hoverslam and “convex” free-final-time guidance sheet: the trajectory on the launcher, the acceleration profile computed and the limits checked afterwards." loading="lazy" decoding="async" /></a>
           </div>
-          <figcaption><strong>Convex guidance.</strong> A free-final-time optimisation that respects the engine’s minimum thrust at every instant (no zero-thrust slice).</figcaption>
+          <figcaption><strong>The so-called “convex” guidance.</strong> An acceleration profile with a free duration, recomputed 5 times a second. Thrust limits are checked, not optimised: this is not convex optimisation.</figcaption>
         </figure>
       </section>
 
@@ -665,7 +665,7 @@
             <tbody>
               <tr><th>Atmosphere above 84.852&nbsp;km</th><td>The kernel was wrong: density +29&nbsp;% at 100&nbsp;km and −89&nbsp;% at 150&nbsp;km. It now uses the table of a NASA document from 86 to 200&nbsp;km.</td><td>Fixed. <strong>Re-checked</strong>: 5.604·10⁻⁷ at 100&nbsp;km, 2.076·10⁻⁹ at 150&nbsp;km, 2.541·10⁻¹⁰ at 200&nbsp;km kg/m³, the 1976 standard atmosphere values.</td></tr>
               <tr><th>Aerodynamics beyond 90° angle of attack</th><td>The Jorgensen formula (eq. 2.14 of NASA report TR R-474) was wrong for 90°&nbsp;&lt;&nbsp;α&nbsp;≤&nbsp;180°.</td><td>Fixed, re-verified by pure statics (reported)</td></tr>
-              <tr><th>“Convex” landing law</th><td>Independent audit: its plane brings nothing measurable (same touchdowns without it). The gain comes from a terminal gate. It was to be renamed.</td><td>Reported</td></tr>
+              <tr><th>“Convex” landing law</th><td>Independent audit: its plan brings nothing measurable (same touchdowns without it). The gain comes from a terminal gate. It was to be renamed.</td><td>Reported</td></tr>
               <tr><th>Neural-network controller</th><td>Seeded, it is a classical law encoded by hand in the weights, with no gain over the classical controller. Trained, it can be measured.</td><td>Measured since (<a href="#reseau">section 06</a>)</td></tr>
               <tr><th>Controller notch filter</th><td>Ineffective on half of the RK4 integrator weights, caught by an independent review.</td><td>Fixed (reported)</td></tr>
               <tr><th>Margins on the launch pad</th><td>A CLI “PASS” was hiding near-zero margins (high gain 1.21&nbsp;dB, phase 4.8°).</td><td>Flagged by the audit (reported)</td></tr>

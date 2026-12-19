@@ -430,15 +430,15 @@
         <p>
           Poser un étage presque vide est délicat&nbsp;: même au ralenti minimal, un seul Merlin pousse plus fort que le poids
           de l’étage, qui ne peut donc pas stationner en l’air. Le catalogue décrit trois lois interchangeables derrière la
-          même interface (hoverslam vertical, forme fermée ZEM/ZEV avec ressort, et guidage convexe à temps final libre
+          même interface (hoverslam vertical, forme fermée ZEM/ZEV avec ressort, et guidage dit « convexe » à temps final libre
           avec une avance latérale de 2,5&nbsp;s), que le banc permet de comparer sur les mêmes cas.
         </p>
         <figure class="fz-shot">
           <div class="fz-frame">
             <div class="fz-bar"><i></i><i></i><i></i><span>catalogue · hoverslam et guidage convexe à temps final libre</span></div>
-            <a class="fz-zoom" href="/blog/assets/projet-fusee-simulateur-lanceur/img/cat-hoverslam.webp" target="_blank" rel="noopener" title="Agrandir l’image (s’ouvre dans un nouvel onglet)"><img src="/blog/assets/projet-fusee-simulateur-lanceur/img/cat-hoverslam.webp" width="2200" height="673" alt="Fiche du guidage hoverslam et convexe à temps final libre : la trajectoire convexe sur le lanceur, et le problème d’optimisation à temps final libre avec ses contraintes de poussée." loading="lazy" decoding="async" /></a>
+            <a class="fz-zoom" href="/blog/assets/projet-fusee-simulateur-lanceur/img/cat-hoverslam.webp" target="_blank" rel="noopener" title="Agrandir l’image (s’ouvre dans un nouvel onglet)"><img src="/blog/assets/projet-fusee-simulateur-lanceur/img/cat-hoverslam.webp" width="2200" height="673" alt="Fiche du guidage hoverslam et « convexe » à temps final libre : la trajectoire sur le lanceur, le profil d’accélération calculé et les bornes vérifiées après coup." loading="lazy" decoding="async" /></a>
           </div>
-          <figcaption><strong>Le guidage convexe.</strong> Une optimisation à temps final libre qui respecte la poussée minimale du moteur à chaque instant (zéro tranche de poussée nulle).</figcaption>
+          <figcaption><strong>Le guidage dit « convexe ».</strong> Un profil d’accélération dont la durée est libre, recalculé 5 fois par seconde. Les bornes de poussée sont vérifiées, pas optimisées&nbsp;: ce n’est pas une optimisation convexe.</figcaption>
         </figure>
       </section>
 
