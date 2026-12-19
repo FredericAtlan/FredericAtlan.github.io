@@ -41,21 +41,15 @@
       "path": "./projet-fusee-simulateur-lanceur.html",
       "date": "2026-12-14",
       "summary": "Un Falcon 9 et un micro-lanceur, de la rampe de lancement à la pose du premier étage, calculés en direct dans un onglet : 31 physiques couplées, un banc pour régler le pilote automatique, plus de 120 épreuves recalculables, aucun serveur.",
-      "tags": [
-        "physics",
-        "architecture"
-      ]
+      "tags": ["physics", "architecture"]
     },
     {
       "id": "souverainete-donnees-ia-europe",
       "title": "Souveraineté des données et de l’IA en Europe : les faits, les textes, et comment décider",
       "path": "./souverainete-donnees-ia-europe.html",
-      "date": "2026-12-12",
+      "date": "2026-12-19",
       "summary": "Votre organisation est-elle « souveraine » ? Pas parce qu’elle le déclare : parce qu’elle peut le démontrer, application par application. Ce que disent les chiffres, les textes et les épisodes de 2025 et 2026, puis une méthode pour décider, illustrée par le cas d’un fabricant d’équipements médicaux. Quatre outils interactifs : diagnostic, modèle de coût, point mort GPU ou API, checklist contractuelle.",
-      "tags": [
-        "ia",
-        "data"
-      ]
+      "tags": ["ia", "data"]
     },
     {
       "id": "application-locale-a-plusieurs",
@@ -63,11 +57,7 @@
       "path": "./application-locale-a-plusieurs.html",
       "date": "2026-12-06",
       "summary": "Des machines font de la veille sur Internet pour alimenter un bot de trading ou des stratégies marketing, sans serveur à héberger : le code circule par git (branche, staging, main), l’état de l’équipe par une base Postgres minimale, les gros documents par un dépôt privé. Qui appelle quoi, par quel moyen, et neuf scénarios animés.",
-      "tags": [
-        "architecture",
-        "ia",
-        "data"
-      ]
+      "tags": ["architecture", "ia", "data"]
     },
     {
       "id": "omni-escrow",
@@ -75,11 +65,7 @@
       "path": "./omni-escrow.html",
       "date": "2026-12-03",
       "summary": "Un séquestre programmable pour régler une prestation sur preuve de livraison. Le client bloque le budget une seule fois ; quand le valideur signe l’étape, le prestataire est payé sans que personne n’appuie sur « payer », et ce qui n’est pas livré à l’échéance revient au client. Les fonds, les règles et l’horloge vivent dans des contrats vérifiables, sur Ethereum Sepolia et Reactive Network. Trois façons de payer : au forfait par jalon, à la seconde, ou sur un plan signé avec pénalités de retard plafonnées.",
-      "tags": [
-        "web3",
-        "security",
-        "architecture"
-      ],
+      "tags": ["web3", "security", "architecture"],
       "thumbnail": "./assets/omni-escrow/vignette-v2.jpg"
     },
     {
@@ -88,10 +74,7 @@
       "path": "./sttns-decision-os.html",
       "date": "2026-11-15",
       "summary": "L’outil open source que j’ai construit chez Data Refiners pour décider quoi coder : chaque story remonte à la douleur d’un persona, le Produit chiffre la valeur, les experts le coût, et l’outil fait la division. Règle d’or : pas de douleur, pas de produit ; pas de validation, pas de code. Les règles vivent dans PostgreSQL, avec une démonstration sur un projet fictif (Panier Local) et le code public.",
-      "tags": [
-        "data",
-        "produit"
-      ],
+      "tags": ["data", "produit"],
       "thumbnail": "./assets/sttns/vignette.jpg"
     },
     {
@@ -100,11 +83,7 @@
       "path": "./cyclegen-architecture-pipeline.html",
       "date": "2026-10-27",
       "summary": "Un trajet tracé sur une carte devient un cycle de conduite complet : vitesse, temps et pente à la seconde, puis forces, couple et puissance aux roues. L’itinéraire, l’altitude, les feux et les limitations viennent de services cartographiques ; un conducteur simulé (modèle IDM, profils Eco, Normal ou Sportif) conduit sur cette route. Démo embarquée dans la page, sur un trajet de montagne, le Pico Veleta.",
-      "tags": [
-        "physics",
-        "map",
-        "data"
-      ],
+      "tags": ["physics", "map", "data"],
       "demo": "https://fredericatlan.github.io/CycleGen/",
       "thumbnail": "./assets/cyclegen/vignette.jpg"
     }

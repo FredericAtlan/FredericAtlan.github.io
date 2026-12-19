@@ -7,6 +7,8 @@
   var EN = (document.documentElement.lang || "fr").slice(0, 2) === "en";
   var LOC = EN ? "en-US" : "fr-FR";
   function t(fr, en) { return EN ? en : fr; }
+  // numéro affiché d’une section, lu dans la page : il suit les fusions et les déplacements
+  function numSec(id) { var k = document.querySelector("#" + id + " .sec-kicker"); return k ? (k.textContent.match(/\d+/) || [""])[0] : ""; }
   var PCT = t(" %", "%");
 
   function el(tag, attrs, children) {
@@ -30,9 +32,9 @@
   var DIMS = [t("Juridiction", "Jurisdiction"), t("Localisation", "Location"), t("Opérations", "Operations"), t("Cryptographie", "Cryptography"), t("Technologie", "Technology"), t("Résilience", "Resilience")];
   var PRESETS = {
     sante: { nom: t("Entrepôt de données de santé", "Health data warehouse"), biz: 3, reg: 3, rep: 2, s: [3, 3, 3, 3, 2, 2], c: [3, 3, 3, 3, 3, 3] },
-    rd: { nom: t("Assistant d’IA de R&D", "R&D AI assistant"), biz: 3, reg: 2, rep: 2, s: [1, 3, 2, 2, 1, 1], c: [3, 3, 3, 3, 3, 3] },
+    rd: { nom: t("Assistant de recherche", "Research assistant"), biz: 3, reg: 2, rep: 2, s: [1, 3, 2, 2, 1, 1], c: [3, 3, 3, 3, 3, 3] },
     compta: { nom: t("Comptabilité et finance", "Accounting and finance"), biz: 3, reg: 3, rep: 3, s: [2, 3, 2, 2, 2, 2], c: [2, 2, 2, 2, 2, 2] },
-    mail: { nom: t("Messagerie et bureautique", "Email and office tools"), biz: 3, reg: 2, rep: 3, s: [2, 2, 2, 1, 2, 2], c: [2, 2, 2, 2, 2, 2] },
+    mail: { nom: t("Messagerie et bureautique", "Email and office suite"), biz: 3, reg: 2, rep: 3, s: [2, 2, 2, 1, 2, 2], c: [2, 2, 2, 2, 2, 2] },
     usine: { nom: t("Supervision des usines", "Plant supervision"), biz: 3, reg: 1, rep: 3, s: [3, 3, 3, 2, 1, 2], c: [3, 3, 3, 3, 3, 3] },
     X: { nom: t("Votre cas", "Your case"), biz: 2, reg: 2, rep: 2, s: [2, 2, 2, 2, 2, 2], c: [3, 3, 3, 3, 3, 3] }
   };
@@ -53,7 +55,7 @@
     }
     var a1 = select("sv-ax-biz", t("Exposition métier", "Business exposure"), [t("1 · une panne gêne sans bloquer", "1 · an outage is a nuisance, not a blocker"), t("2 · l’activité ralentit", "2 · activity slows down"), t("3 · une activité essentielle s’arrête", "3 · an essential activity stops")]);
     var a2 = select("sv-ax-reg", t("Pression réglementaire", "Regulatory pressure"), [t("1 · aucune exigence particulière", "1 · no specific requirement"), t("2 · exigences générales (données personnelles)", "2 · general requirements (personal data)"), t("3 · exigences sectorielles strictes", "3 · strict sector requirements")]);
-    var a3 = select("sv-ax-rep", t("Difficulté de repli européen", "Difficulty of European fallback"), [t("1 · offres mûres, reprise en moins de six mois", "1 · mature offerings, recovery in under six months"), t("2 · solutions émergentes, six à neuf mois", "2 · emerging solutions, six to nine months"), t("3 · aucune alternative mûre, plus de douze mois", "3 · no mature alternative, more than twelve months")]);
+    var a3 = select("sv-ax-rep", t("Difficulté de repli européen", "Difficulty of European fallback"), [t("1 · offres mûres, reprise en moins de six mois", "1 · mature offerings, recovery in under six months"), t("2 · solutions émergentes, six à douze mois", "2 · emerging solutions, six to twelve months"), t("3 · aucune alternative mûre, plus de douze mois", "3 · no mature alternative, more than twelve months")]);
     triage.appendChild(el("p", { "class": "sv-champ-t", text: t("Étape 1 · triage sur trois axes, de 1 à 3", "Step 1 · triage on three axes, from 1 to 3") }));
     [a1, a2, a3].forEach(function (x) { triage.appendChild(x[0]); });
     gauche.appendChild(triage);
@@ -134,9 +136,9 @@
       radar.appendChild(svg("text", { x: 192, y: 240, "class": "sv-t2", text: t("Niveau cible", "Target level") }));
     }
     var PAS = {
-      ok: t("Garder le socle actuel, avec une revue régulière.", "Keep the current platform, with a regular review."),
-      stab: t("Désactiver par défaut le routage de l’inférence hors de l’UE et faire écrire le périmètre du zéro rétention.", "Disable by default the routing of inference outside the EU and have the scope of zero retention written down."),
-      all: t("Mettre en place une passerelle entre les applications et les modèles, qui interdit tout identifiant de modèle codé en dur et garde un repli testé ; passer aux formats ouverts (Apache Iceberg, Parquet) ; faire un test d’export chaque année.", "Set up a gateway between applications and models that forbids any hard-coded model identifier and keeps a tested fallback; move to open formats (Apache Iceberg, Parquet); run an export test every year."),
+      ok: t("Garder la plateforme actuelle et la réexaminer régulièrement.", "Keep the current platform, with a regular review."),
+      stab: t("Désactiver l’envoi des requêtes d’IA hors de l’UE et faire écrire au contrat ce que couvre le zéro rétention.", "Disable by default the routing of inference outside the EU and have the scope of zero retention written down."),
+      all: t("Mettre en place une passerelle entre les applications et les modèles, pour qu’aucun modèle ne soit inscrit directement dans le code, et essayer un modèle de remplacement ; passer aux formats ouverts (Apache Iceberg, Parquet) ; essayer l’export chaque année.", "Set up a gateway between applications and models that forbids any hard-coded model identifier and keeps a tested fallback; move to open formats (Apache Iceberg, Parquet); run an export test every year."),
       rec: t("Isoler le noyau qui doit être souverain, puis migrer par vagues.", "Isolate the core that must be sovereign, then migrate in waves.")
     };
     function trajectoireDe(sc, k, c, biz, rep) {
@@ -145,7 +147,7 @@
       // Le quatrième élément est la clé de la trajectoire.
       var ecarts = sc.map(function (v, i) { return Math.max(0, c[i] - v); });
       var gap = Math.max.apply(null, ecarts);
-      if (gap === 0) return ["is-ok", t("Écart nul : maintenir et surveiller", "No gap: maintain and monitor"), t("La cible est atteinte sur les six dimensions : rien à renforcer. Garder le socle actuel, avec une revue régulière.", "The target is met on all six dimensions: nothing to strengthen. Keep the current platform, with a regular review."), "ok"];
+      if (gap === 0) return ["is-ok", t("Écart nul : maintenir et surveiller", "No gap: maintain and monitor"), t("La cible est atteinte sur les six dimensions : rien à renforcer. Garder la plateforme actuelle et la réexaminer régulièrement.", "The target is met on all six dimensions: nothing to strengthen. Keep the current platform, with a regular review."), "ok"];
       if (ecarts[4] < 2 && ecarts[5] < 2) return ["", t("Stabiliser", "Stabilize"), t("Aucun écart d’au moins deux niveaux en technologie ou en résilience : garder le fournisseur actuel et traiter les retards par le contrat, les réglages et des tests.", "No gap of two levels or more in technology or resilience: keep the current provider and address the shortfalls through the contract, the settings and tests."), "stab"];
       if (biz === 3 && rep < 3) return ["is-bad", t("Reconfigurer", "Reconfigure"), t("Application très exposée, écart d’au moins deux niveaux en technologie ou en résilience et solution européenne existante ou émergente : migrer par vagues, en isolant d’abord le noyau critique.", "Highly exposed application, a gap of at least two levels in technology or resilience, and a European solution that exists or is emerging: migrate in waves, isolating the critical core first."), "rec"];
       return ["is-warn", t("Alléger", "Lighten"), t("Écart d’au moins deux niveaux en technologie ou en résilience, sans les conditions d’une reconfiguration : redonner une liberté de sortie sans encore sortir, avec des formats standard, des couches séparées et une portabilité testée.", "A gap of at least two levels in technology or resilience, without the conditions for reconfiguring: restore freedom of exit without yet leaving, with standard formats, separated layers and tested portability."), "all"];
@@ -187,7 +189,7 @@
       L.push("- " + PAS[i.traj[3]]);
       L.push("");
       L.push("## " + t("Réserves", "Caveats"));
-      L.push(t("Règle indicative proposée par les auteurs (section 08), non éprouvée sur des cas réels. Les notes sont à faire valider par deux évaluations indépendantes. Ne remplace ni l’analyse juridique ni la décision du responsable métier.", "Indicative rule proposed by the authors (section 08), not tested on real cases. The scores should be validated by two independent assessments. It replaces neither legal analysis nor the business owner’s decision."));
+      L.push(t("Règle indicative proposée par les auteurs (section " + numSec("trajectoires") + "), non éprouvée sur des cas réels. Les notes sont à faire valider par deux évaluations indépendantes. Ne remplace ni l’analyse juridique ni la décision du responsable métier.", "Indicative rule proposed by the authors (section " + numSec("trajectoires") + "), not tested on real cases. The scores should be validated by two independent assessments. It replaces neither legal analysis nor the business owner’s decision."));
       L.push(t("Source : ", "Source: ") + location.origin + location.pathname);
       return L.join("\n");
     }
@@ -219,7 +221,7 @@
         verdict.appendChild(el("p", { "class": "sv-alerte", text: t("Cas frontière : ", "Borderline case: ") + frontTxt }));
       }
       zoneFiche.value = fiche({ eff: eff, gap: gap, moy: moy, traj: traj, ecarts: ecarts, front: front, frontTxt: frontTxt });
-      verdict.appendChild(el("p", { "class": "sv-champ-t", style: "color:var(--faint);font-size:.78rem", text: t("Règle indicative de la section 08, que nous proposons : elle oriente la discussion, elle ne la remplace pas.", "Indicative rule of section 08, which we propose: it guides the discussion, it does not replace it.") }));
+      verdict.appendChild(el("p", { "class": "sv-champ-t", style: "color:var(--faint);font-size:.78rem", text: t("Règle indicative de la section " + numSec("trajectoires") + ", que nous proposons : elle oriente la discussion, elle ne la remplace pas.", "Indicative rule of section " + numSec("trajectoires") + ", which we propose: it guides the discussion, it does not replace it.") }));
       dessin();
     }
     copier.addEventListener("click", function () {
@@ -253,7 +255,7 @@
     var iSpend = champNombre("sv-f-spend", t("Dépense annuelle du périmètre critique", "Annual spend on the critical scope"), 2, 0.5, 10, 0.1, t(" M€/an", " €M/yr"), gauche, maj, 1);
     var iProb = champNombre("sv-f-prob", t("Probabilité annuelle d’un choc majeur", "Annual probability of a major shock"), 15, 1, 40, 1, PCT, gauche, maj);
     var iCrit = champNombre("sv-f-crit", t("Part du périmètre à reconfigurer", "Share of the scope to reconfigure"), 35, 10, 70, 5, PCT, gauche, maj);
-    var iPrem = champNombre("sv-f-prem", t("Surcoût du socle qualifié sur cette part", "Extra cost of the qualified platform on that share"), 20, 0, 50, 5, PCT, gauche, maj);
+    var iPrem = champNombre("sv-f-prem", t("Surcoût de la plateforme qualifiée sur cette part", "Extra cost of the qualified platform on that share"), 20, 0, 50, 5, PCT, gauche, maj);
     gauche.appendChild(el("p", { "class": "sv-champ-t", style: "margin-top:.9rem", text: t("Hypothèses du modèle (à remplacer par les vôtres)", "Model assumptions (replace with your own)") }));
     var iImpA = champNombre("sv-f-ia", t("Impact d’un choc, statu quo", "Shock impact, status quo"), 4.8, 0, 12, 0.1, t(" M€", " €M"), gauche, maj, 2);
     var iImpC = champNombre("sv-f-ic", t("Impact d’un choc, reconfiguration évitant 95 % (pour 35 %)", "Shock impact, reconfiguration avoiding 95% (for 35%)"), 0.25, 0, 6, 0.05, t(" M€", " €M"), gauche, maj, 2);
@@ -327,7 +329,7 @@
         return s === null ? "sans objet" : (s === 0 ? "dès 0 %" : (s === Infinity ? "jamais (dans ce modèle)" : "au-dessus d’environ " + fr(s * 100, 1) + " % de probabilité annuelle de choc"));
       }
       seuils.innerHTML = "";
-      seuils.appendChild(el("p", { "class": "sv-verdict-titre", text: t("Seuil de bascule, avec ces hypothèses", "Break-even threshold, with these assumptions") }));
+      seuils.appendChild(el("p", { "class": "sv-verdict-titre", text: t("Seuil à partir duquel migrer coûte moins cher, avec ces hypothèses", "Break-even threshold, with these assumptions") }));
       seuils.appendChild(el("p", { text: t("Si la reconfiguration évite 95 % de l’impact, elle coûte moins cher en espérance que le statu quo " + fmt(s95) + ".", "If reconfiguration avoids 95% of the impact, it costs less in expectation than the status quo: " + fmt(s95) + ".") }));
       seuils.appendChild(el("p", { text: t("Si ce gain se limite à la part reconfigurée, elle coûte moins " + fmt(sLim) + ".", "If the gain is limited to the reconfigured share: " + fmt(sLim) + ".") }));
       seuils.appendChild(el("p", { style: "color:var(--faint);font-size:.78rem", text: t("Les impacts, l’investissement (0,65 M€ pour 2 M€/an) et la prime sont nos hypothèses d’exemple, pas des mesures. La stabilisation et l’allègement ne sont pas chiffrés. Le résultat utile est le seuil, pas le point.", "The impacts, the investment (€0.65M for €2M/yr) and the premium are our example assumptions, not measurements. Stabilizing and lightening are not costed. The useful result is the threshold, not the point estimate.") }));

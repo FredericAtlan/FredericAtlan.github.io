@@ -2,7 +2,7 @@
 @page { size: A4; margin: 21mm 16mm 22mm;
   @top-left { content: "SOUVERAINETÉ DES DONNÉES ET DE L’IA EN EUROPE"; font: 600 6.8pt "Helvetica Neue", Arial, sans-serif; letter-spacing: 0.09em; color: #555; vertical-align: bottom; padding-bottom: 3.5mm; }
   @top-center { content: ""; border-bottom: 0.4pt solid #b9b9b9; }
-  @top-right { content: "ÉTUDE · 12 DÉCEMBRE 2026"; font: 600 6.8pt "Helvetica Neue", Arial, sans-serif; letter-spacing: 0.09em; color: #555; vertical-align: bottom; padding-bottom: 3.5mm; }
+  @top-right { content: "ÉTUDE · 19 DÉCEMBRE 2026"; font: 600 6.8pt "Helvetica Neue", Arial, sans-serif; letter-spacing: 0.09em; color: #555; vertical-align: bottom; padding-bottom: 3.5mm; }
   @bottom-left { width: 32%; white-space: nowrap; content: "frederic.atlan@datarefiners.com"; font: 600 6.8pt "Helvetica Neue", Arial, sans-serif; letter-spacing: 0.09em; color: #555; vertical-align: top; padding-top: 3.5mm; }
   @bottom-center { width: 40%; content: "fredericatlan.github.io/blog/souverainete-donnees-ia-europe"; font: 600 6.8pt "Helvetica Neue", Arial, sans-serif; letter-spacing: 0.09em; color: #555; letter-spacing: 0.03em; vertical-align: top; padding-top: 3.5mm; }
   @bottom-right { content: counter(page) " / " counter(pages); font: 600 6.8pt "Helvetica Neue", Arial, sans-serif; letter-spacing: 0.09em; color: #555; vertical-align: top; padding-top: 3.5mm; } }
@@ -74,3 +74,103 @@ aside.sv-cas { break-inside: avoid; -webkit-print-color-adjust: exact; print-col
 .sv-voie, .sv-ab-ligne, .sv-fl-etape { break-inside: avoid; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 body.art.sv-hbr .sv-signature { margin: 0 0 0.6rem; font-size: 9.5pt; }
 body.art.sv-hbr .sv-signature a { color: #444; border-bottom: 0; }
+
+/* Navigation créée par script : jamais imprimée */
+.sv-toc-sheet, .sv-toc-voile, .sv-toc-fab, .sv-toc-rapides { display: none !important; }
+
+/* Tableaux : tenir dans la largeur de la page, sans défilement possible sur papier */
+body.art.sv-hbr .sv-table { width: 100%; max-width: 100%; }
+body.art.sv-hbr .sv-table th, body.art.sv-hbr .sv-table td { min-width: 0; padding: 0.28rem 0.32rem; overflow-wrap: break-word; hyphens: auto; }
+body.art.sv-hbr .sv-table thead th { letter-spacing: 0; white-space: normal; }
+body.art.sv-hbr .sv-table td.num, body.art.sv-hbr .sv-table th.num { white-space: normal; }
+body.art.sv-hbr .sv-table--large { font-size: 7.2pt; }
+body.art.sv-hbr .sv-table--large th, body.art.sv-hbr .sv-table--large td { padding: 0.22rem 0.16rem; }
+body.art.sv-hbr .sv-table--large thead th { font-size: 6pt; text-transform: none; }
+
+/* Titre et en-tête jamais séparés de la première ligne ; fiches du glossaire entières */
+body.art.sv-hbr .sv-table caption, body.art.sv-hbr .sv-table thead { break-after: avoid; page-break-after: avoid; }
+body.art.sv-hbr .sv-table tbody tr:first-child { break-before: avoid; page-break-before: avoid; }
+.sv-defs--sigles > div { break-inside: avoid; page-break-inside: avoid; }
+
+/* Taille du texte imprimé : auparavant le navigateur rétrécissait toute la page pour loger les tableaux trop larges */
+html { font-size: 12.6px !important; }
+body.art.sv-hbr { font-size: 9.4pt; }
+.sv-defs--sigles { box-sizing: border-box; padding-right: 1px; }
+
+/* Cas illustratif et gestes à l'impression : la couleur est conservée */
+body.art.sv-hbr .sv-exemple { -webkit-print-color-adjust: exact; print-color-adjust: exact; padding: 0.6rem 0.8rem 0.2rem; }
+body.art.sv-hbr .sv-exemple-titre, body.art.sv-hbr .sv-gestes-titre { break-after: avoid; }
+body.art.sv-hbr .sv-gestes { break-inside: avoid; border-width: 1px; padding: 0.5rem 0.8rem 0.2rem; }
+body.art.sv-hbr .sv-exemple-detail > summary { padding: 0 0 0.2rem; }
+body.art.sv-hbr .sv-outils { break-inside: avoid; }
+
+/* Sommaire du document imprimé, sur sa propre page */
+body.art.sv-hbr .sv-toc-print { display: block; break-before: page; break-after: page; }
+body.art.sv-hbr .sv-toc-print-titre { font-size: 17pt; font-weight: 700; margin: 0 0 1rem; padding-bottom: 0.4rem; border-bottom: 1.5pt solid #111; }
+body.art.sv-hbr .sv-toc-print ol { list-style: none; margin: 0; padding: 0; }
+body.art.sv-hbr .sv-toc-print li { margin: 0; padding: 0; break-inside: avoid; }
+body.art.sv-hbr .sv-toc-print li a { display: grid; grid-template-columns: 2.6rem 1fr 2.6rem; align-items: baseline; padding: 0.5rem 0; border-bottom: 0.4pt solid #ccc; color: #111; text-decoration: none; font-size: 11.5pt; line-height: 1.3; }
+body.art.sv-hbr .sv-toc-print-n { font: 600 8.5pt "SF Mono", Menlo, monospace; color: #a3262a; }
+body.art.sv-hbr .sv-toc-print-p { text-align: right; font-variant-numeric: tabular-nums; }
+body.art.sv-hbr .sv-toc-print li.sv-toc-print-sous a { padding: 0.32rem 0 0.32rem 1.4rem; font-size: 9.8pt; color: #333; }
+body.art.sv-hbr .sv-texte { break-inside: avoid; }
+
+/* Pastilles de source : ni alinéa ni espacement hérités du paragraphe */
+body.art.sv-hbr .sv-ref { text-indent: 0; white-space: nowrap; word-spacing: 0; padding: 0 0.4em 0 0.32em; }
+/* Pied de page : l'adresse tient sur une ligne */
+@page { @bottom-left { width: 30%; } @bottom-center { width: 52%; white-space: nowrap; } @bottom-right { width: 18%; } }
+/* Schéma des textes : chaque famille reste avec son titre */
+body.art.sv-hbr .sv-tx-fam { break-inside: avoid; }
+body.art.sv-hbr .sv-tx-titre, body.art.sv-hbr .sv-tx-intro { break-after: avoid; }
+body.art.sv-hbr .sv-tx-cartes { grid-template-columns: repeat(4, 1fr) !important; }
+/* Fiches d'annexe : titre visible, jamais seul en bas de page, texte non justifié */
+body.art.sv-hbr .sv-lecture > summary { font: 700 11.5pt/1.3 Georgia, serif; break-after: avoid; border-top: 1pt solid #111; padding-top: 0.4rem; margin-top: 0.8rem; }
+body.art.sv-hbr .sv-lecture > summary + p { break-before: avoid; orphans: 4; }
+body.art.sv-hbr .sv-lecture p { text-align: left; }
+/* Cas illustratif : pas de moignon en haut de page, petits tableaux entiers */
+body.art.sv-hbr .sv-exemple p, body.art.sv-hbr .sv-exemple li { orphans: 4; widows: 4; }
+body.art.sv-hbr .sv-exemple > :last-child { break-before: avoid; }
+/* Illustrations de section et encarts d'outils : moins de hauteur perdue */
+body.art.sv-hbr .sv-illu:not(.sv-illu--hero) img { width: 62%; }
+body.art.sv-hbr .sv-sim { padding: 0.6rem 0.8rem; break-inside: avoid; }
+body.art.sv-hbr .sv-sim h3 { margin: 0.2rem 0; font-size: 11pt; }
+
+/* Annexes : chaque partie commence sur sa page ; la frise n'est pas coupée */
+body.art.sv-hbr section[id^="compagne-"], body.art.sv-hbr #annexe { break-before: page; }
+body.art.sv-hbr #fig-frise { break-before: page; }
+body.art.sv-hbr .sv-fr-row { padding-block: 0.15rem; }
+/* Cartes de définitions entières ; glossaire sur deux colonnes */
+body.art.sv-hbr .sv-defs:not(.sv-defs--sigles) { break-inside: avoid; }
+body.art.sv-hbr .sv-defs > div { break-inside: avoid; }
+body.art.sv-hbr .sv-defs--sigles { display: block; columns: 2; column-gap: 0.8rem; }
+body.art.sv-hbr .sv-defs--sigles > div { margin: 0 0 0.45rem; }
+/* Largeurs des tableaux de textes et des configurations */
+body.art.sv-hbr .sv-table--textes { table-layout: fixed; }
+body.art.sv-hbr .sv-table--textes th:nth-child(1) { width: 17%; }
+body.art.sv-hbr .sv-table--textes th:nth-child(2) { width: 12%; }
+body.art.sv-hbr .sv-table--textes th:nth-child(3) { width: 43%; }
+body.art.sv-hbr .sv-table--textes th:nth-child(4) { width: 28%; }
+body.art.sv-hbr .sv-table--config { table-layout: fixed; }
+body.art.sv-hbr .sv-table--config thead th:nth-child(1) { width: 22%; }
+body.art.sv-hbr .sv-table--config thead th:nth-child(2) { width: 42%; }
+body.art.sv-hbr .sv-table--config thead th:nth-child(3) { width: 18%; }
+body.art.sv-hbr .sv-table--config thead th:nth-child(4) { width: 18%; }
+/* Phrase de conclusion : jamais seule sur sa page */
+body.art.sv-hbr .article-main section > p:last-child { break-before: avoid; }
+/* Tableau à 14 colonnes : intitulés verticaux */
+body.art.sv-hbr .sv-table--large { break-inside: avoid; }
+body.art.sv-hbr .sv-table--large thead th { white-space: nowrap; vertical-align: bottom; }
+body.art.sv-hbr .sv-table--large thead th:nth-child(n+3):nth-child(-n+13) { writing-mode: vertical-rl; transform: rotate(180deg); text-align: left; }
+/* Petits tableaux entiers */
+body.art.sv-hbr section[id^="compagne-"] .sv-table:not(:has(tbody tr:nth-child(7))):not(.sv-table--textes) { break-inside: avoid; }
+body.art.sv-hbr .sv-exemple .sv-table:has(tbody tr:nth-child(6)):not(:has(tbody tr:nth-child(7))) { break-inside: avoid; }
+/* Sources : renvois non coupés, titres en entier */
+body.art.sv-hbr .sv-src-corps a[href^="#"] { word-break: normal; white-space: nowrap; }
+body.art.sv-hbr .sv-src-titre { display: none; }
+/* Fiches de lecture dépliées : titre lisible, aligné avec le texte */
+body.art.sv-hbr .sv-bulle[open] { padding-left: 0; border-left: 0; }
+body.art.sv-hbr .sv-bulle[open] > summary { font-size: 11pt; color: #111; break-after: avoid; }
+/* Tableau suivi de sa phrase de conclusion : lignes un peu resserrées pour ne pas la rejeter seule */
+body.art.sv-hbr .table-defile:has(+ .sv-suite) .sv-table th, body.art.sv-hbr .table-defile:has(+ .sv-suite) .sv-table td { padding-top: 0.14rem; padding-bottom: 0.14rem; }
+/* Sur papier, les renvois de sources doivent rester lisibles */
+body.art.sv-hbr .article-main .sv-ref { font-size: 7pt; color: #3f4348; border-color: #b9b7b0; }

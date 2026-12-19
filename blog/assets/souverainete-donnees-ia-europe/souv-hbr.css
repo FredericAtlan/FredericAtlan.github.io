@@ -66,6 +66,7 @@ body.art.sv-hbr .article-main ul > li::marker { color: var(--accent); }
 body.art.sv-hbr .sv-resume { background: #f4f2ee; border: 0; border-top: 4px solid #111; border-radius: 0; padding: 1rem 1.3rem 0.6rem; margin: 0 0 1.6rem; }
 body.art.sv-hbr .sv-resume-titre { font-family: var(--sans); font-size: 0.76rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
 body.art.sv-hbr .sv-resume li { font-family: var(--sans); font-size: 0.97rem; line-height: 1.5; color: #222; }
+body.art.sv-hbr .sv-enbref p { font-family: var(--sans); font-size: 0.9rem; line-height: 1.5; color: #444; margin: 0.5rem 0; }
 
 /* Encadrés, bulles, notes de l'auteur */
 body.art.sv-hbr .callout { font-family: var(--sans); font-size: 0.95rem; line-height: 1.55; background: #f4f2ee; border: 0; border-left: 4px solid var(--accent); border-radius: 0; color: #222; }
@@ -413,17 +414,91 @@ body.art.sv-hbr .sv-ab-sortie { padding: 0.4rem 0.5rem; text-align: center; font
 body.art.sv-hbr .sv-ab-stab { background: #3f5a73; color: #fff; } body.art.sv-hbr .sv-ab-all { background: #d9a441; color: #222; } body.art.sv-hbr .sv-ab-reco { background: #a3262a; color: #fff; }
 @media (max-width: 640px) { body.art.sv-hbr .sv-ab-ligne { grid-template-columns: 2rem 1fr 1fr; } body.art.sv-hbr .sv-ab-cond { grid-column: 2 / -1; } body.art.sv-hbr .sv-ab-tete { display: none; } }
 
-/* Renvois de sources dans le texte (écran) : seul le point coloré reste visible ; un clic ouvre la référence complète.
-   À l'impression, les renvois gardent leur libellé (nom et date). */
-@media screen {
-  body.art.sv-hbr .article-main :is(p, li) .sv-ref { font-size: 0; padding: 0; border: 0; background: none; margin: 0 0.12rem 0 0.5rem; line-height: 1; vertical-align: 0.1em; cursor: pointer; }
-  body.art.sv-hbr .article-main :is(p, li) .sv-ref::before { width: 0.62rem; height: 0.62rem; margin: 0; transition: transform 0.12s; }
-  body.art.sv-hbr .article-main :is(p, li) .sv-ref:hover::before, body.art.sv-hbr .article-main :is(p, li) .sv-ref:focus-visible::before { transform: scale(1.4); }
-  body.art.sv-hbr .article-main :is(p, li) .sv-ref:hover, body.art.sv-hbr .article-main :is(p, li) .sv-ref:focus-visible { background: none; }
+/* Figure « sortie » : durées maximales en barres (HTML, sans défilement sur téléphone) */
+body.art.sv-hbr .sv-so { padding: 0 0.5rem; font-family: var(--sans); }
+body.art.sv-hbr .sv-so .sv-hb-def { margin: 0 0 0.9rem; }
+body.art.sv-hbr .sv-so-ligne { margin: 0 0 1rem; }
+body.art.sv-hbr .sv-so p.sv-so-cas { margin: 0 0 0.35rem; font: 700 0.95rem/1.3 var(--sans); color: #111; text-align: left; }
+body.art.sv-hbr .sv-so-piste { display: flex; height: 1.5rem; background: linear-gradient(to right, rgba(0,0,0,.18) 0 1px, transparent 1px) 0 0 / 11.111% 100% repeat-x; }
+body.art.sv-hbr .sv-so-seg { flex: 0 0 var(--w); box-shadow: inset -2px 0 0 #fff; }
+body.art.sv-hbr .sv-so-seg.sv-c-slate, body.art.sv-hbr .sv-so-pt.sv-c-slate { background: #3f5a73; }
+body.art.sv-hbr .sv-so-seg.sv-c-ochre, body.art.sv-hbr .sv-so-pt.sv-c-ochre { background: #d9a441; }
+body.art.sv-hbr .sv-so-etapes { list-style: none; margin: 0.4rem 0 0; padding: 0; }
+body.art.sv-hbr .sv-so-etapes li { display: flex; align-items: baseline; gap: 0.45rem; margin: 0.1rem 0; font: 0.86rem/1.35 var(--sans); color: #222; text-align: left; }
+body.art.sv-hbr .sv-so-pt { flex: 0 0 0.7rem; height: 0.7rem; }
+body.art.sv-hbr .sv-so p.sv-so-total { margin: 0.25rem 0 0; font: 700 0.86rem/1.35 var(--sans); color: #111; text-align: left; }
+body.art.sv-hbr .sv-so-axe { position: relative; height: 1.1rem; border-top: 1px solid rgba(0,0,0,.3); font: 0.72rem var(--sans); color: #555; }
+body.art.sv-hbr .sv-so-axe span { position: absolute; top: 0.2rem; transform: translateX(-50%); }
+body.art.sv-hbr .sv-so-axe span:first-child { transform: none; }
+body.art.sv-hbr .sv-so-axe span:last-child { transform: translateX(-100%); }
+body.art.sv-hbr .sv-so p.sv-so-unite { margin: 0; font: 0.72rem var(--sans); color: #555; text-align: right; }
+body.art.sv-hbr .sv-so-frais { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-top: 0.8rem; }
+body.art.sv-hbr .sv-so .sv-so-frais p { margin: 0; padding: 0.6rem 0.75rem; background: #fff; border-left: 4px solid #3f5a73; font: 0.84rem/1.4 var(--sans); color: #222; text-align: left; }
+body.art.sv-hbr .sv-so .sv-so-frais p + p { border-left-color: #a3262a; }
+body.art.sv-hbr .sv-so-frais b { display: block; margin-bottom: 0.15rem; font-size: 0.9rem; }
+
+/* Définitions sous une figure (frise) */
+body.art.sv-hbr .sv-fig-defs { margin: 0.3rem 0.5rem 0.2rem; font-family: var(--sans); text-align: left; }
+body.art.sv-hbr .sv-fig-defs div { margin: 0 0 0.3rem; font-size: 0.82rem; line-height: 1.4; color: #333; }
+body.art.sv-hbr .sv-fig-defs dt, body.art.sv-hbr .sv-fig-defs dd { display: inline; margin: 0; padding: 0; }
+body.art.sv-hbr .sv-fig-defs dt { font-weight: 700; color: #111; }
+body.art.sv-hbr .sv-fig-defs dt::after { content: "\00a0: "; }
+html[lang="en"] body.art.sv-hbr .sv-fig-defs dt::after { content: ": "; }
+
+/* Figure « textes » : qui agit sur qui, puis une fiche par texte, en trois familles */
+body.art.sv-hbr .sv-tx { padding: 0 0.4rem; font-family: var(--sans); text-align: left; }
+body.art.sv-hbr .sv-tx p, body.art.sv-hbr .sv-tx dd, body.art.sv-hbr .sv-tx dt { text-align: left; hyphens: manual; }
+body.art.sv-hbr .sv-tx-schema { display: grid; grid-template-columns: 1fr 0.85fr 1fr 0.85fr 1fr; gap: 0.35rem; align-items: stretch; margin: 0 0 1.2rem; }
+body.art.sv-hbr .sv-tx-acteur { display: flex; flex-direction: column; justify-content: center; gap: 0.15rem; padding: 0.55rem 0.5rem; background: #fff; border: 2px solid #111; text-align: center; font-size: 0.78rem; line-height: 1.3; color: #333; }
+body.art.sv-hbr .sv-tx-acteur b { font-size: 0.95rem; color: #111; }
+body.art.sv-hbr .sv-tx-lien { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.2rem; text-align: center; font-size: 0.78rem; line-height: 1.25; font-weight: 600; }
+body.art.sv-hbr .sv-tx-lien em { font-style: normal; font-size: 1.5rem; line-height: 1; font-weight: 700; }
+body.art.sv-hbr .sv-tx-lien--droit { color: #3f5a73; } body.art.sv-hbr .sv-tx-lien--etat { color: #a3262a; }
+body.art.sv-hbr .sv-tx-lien i, body.art.sv-hbr .sv-tx-titre i { display: inline-grid; place-items: center; flex: 0 0 1.4rem; width: 1.4rem; height: 1.4rem; border-radius: 50%; background: var(--tx, #3f5a73); color: #fff; font: 700 0.78rem var(--sans); }
+body.art.sv-hbr .sv-tx-lien--droit i { --tx: #3f5a73; } body.art.sv-hbr .sv-tx-lien--etat i { --tx: #a3262a; }
+body.art.sv-hbr .sv-tx-fam { --tx: #3f5a73; margin: 0 0 1.2rem; border-top: 4px solid var(--tx); }
+body.art.sv-hbr .sv-tx-fam--etat { --tx: #a3262a; } body.art.sv-hbr .sv-tx-fam--pas { --tx: #6b6b6b; }
+body.art.sv-hbr .sv-tx p.sv-tx-titre { display: flex; align-items: center; gap: 0.5rem; margin: 0.55rem 0 0.2rem; font: 700 1.05rem/1.25 var(--serif); color: #111; }
+body.art.sv-hbr .sv-tx p.sv-tx-intro { margin: 0 0 0.6rem; font: 0.84rem/1.4 var(--sans); color: #333; }
+body.art.sv-hbr .sv-tx-cartes { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(13.5rem, 100%), 1fr)); gap: 0.55rem; margin: 0; padding: 0; }
+body.art.sv-hbr .sv-tx-cartes > li.sv-tx-carte { margin: 0; padding: 0.55rem 0.65rem 0.6rem; background: #fff; border: 1px solid rgba(0,0,0,.16); text-align: left; }
+body.art.sv-hbr .sv-tx-cartes > li.sv-tx-carte::before { content: none; }
+body.art.sv-hbr .sv-tx p.sv-tx-statut { display: inline-block; margin: 0 0 0.35rem; padding: 0.1rem 0.4rem; border: 1.5px solid #3f5a73; background: #3f5a73; color: #fff; font: 600 0.72rem/1.35 var(--sans); }
+body.art.sv-hbr .sv-tx .sv-tx-st--fixe p.sv-tx-statut { background: #fff; color: #3f5a73; }
+body.art.sv-hbr .sv-tx .sv-tx-st--prop p.sv-tx-statut { border-color: #d9a441; background: #d9a441; color: #111; }
+body.art.sv-hbr .sv-tx .sv-tx-st--nl p.sv-tx-statut { border-color: #d8d2c4; background: #d8d2c4; color: #111; }
+body.art.sv-hbr .sv-tx .sv-tx-st--us p.sv-tx-statut { border-color: #a3262a; background: #a3262a; }
+body.art.sv-hbr .sv-tx p.sv-tx-nom { margin: 0; font: 700 0.92rem/1.25 var(--sans); color: #111; }
+body.art.sv-hbr .sv-tx p.sv-tx-def { margin: 0.1rem 0 0; font: 0.76rem/1.3 var(--sans); color: #555; }
+body.art.sv-hbr .sv-tx dl { margin: 0.4rem 0 0; }
+body.art.sv-hbr .sv-tx dl div { margin: 0.3rem 0 0; }
+body.art.sv-hbr .sv-tx dt { margin: 0; font: 700 0.66rem/1.3 var(--sans); letter-spacing: 0.08em; text-transform: uppercase; color: #555; }
+body.art.sv-hbr .sv-tx dd { margin: 0; padding: 0; font: 0.82rem/1.35 var(--sans); color: #1a1a1a; }
+@media (max-width: 640px) {
+  body.art.sv-hbr .sv-hs-seg { padding-left: 0.25rem; font-size: 0.78rem; }
+  body.art.sv-hbr .sv-hstack-leg { flex-wrap: wrap; gap: 0.2rem 0.9rem; }
+  body.art.sv-hbr .sv-hs-leg { flex: 0 0 auto; }
+  body.art.sv-hbr .sv-hs-leg::before { content: ""; display: inline-block; width: 0.65rem; height: 0.65rem; margin-right: 0.3rem; background: #d8d2c4; }
+  body.art.sv-hbr .sv-hs-leg.sv-c-brick::before { background: #a3262a; }
+  body.art.sv-hbr .sv-hs-leg.sv-c-slate::before { background: #3f5a73; }
+  body.art.sv-hbr .sv-so-frais { grid-template-columns: 1fr; }
+  body.art.sv-hbr .sv-tx-schema { grid-template-columns: 1fr; }
+  body.art.sv-hbr .sv-tx-lien { flex-direction: row; justify-content: center; gap: 0.5rem; }
+  body.art.sv-hbr .sv-tx-lien em { transform: rotate(90deg); }
 }
+@media print {
+  body.art.sv-hbr #fig-textes, body.art.sv-hbr #fig-frise { break-inside: auto; }
+  body.art.sv-hbr .sv-tx-carte, body.art.sv-hbr .sv-so-ligne { break-inside: avoid; }
+  body.art.sv-hbr .sv-tx *, body.art.sv-hbr .sv-so * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* Renvois de sources dans le texte (écran) : petit rectangle avec le nom et la date de la source ; un clic ouvre la référence complète. */
+@media screen {
+  body.art.sv-hbr .article-main :is(p, li) .sv-ref { text-indent: 0; text-align: left; margin: 0 0.1rem 0 0.3rem; font-size: 0.68rem; line-height: 1.5; padding: 0 0.4em 0 0.32em; vertical-align: 0.12em; white-space: nowrap; cursor: pointer; }
 .sv-pop { position: absolute; z-index: 60; padding: 0.4rem 0.7rem 0.45rem; background: #fff; border: 1px solid rgba(0,0,0,.22); border-top: 3px solid var(--pt, #111); box-shadow: 0 6px 20px rgba(0,0,0,.16); font: 0.84rem/1.35 var(--sans, sans-serif); color: #222; white-space: nowrap; }
 .sv-pop b { display: block; font-size: 0.92rem; }
 .sv-pop small { display: block; margin-top: 0.1rem; font-size: 0.72rem; color: #777; }
+}
 @media print { .sv-pop { display: none !important; } }
 
 /* Alinéa : première ligne des paragraphes de texte */
@@ -535,5 +610,159 @@ body.art.sv-hbr .sv-signature a:hover, body.art.sv-hbr .sv-signature a:focus-vis
 /* Écrans tactiles : zone de toucher agrandie autour des pastilles de référence (visuellement inchangées). */
 @media (pointer: coarse) {
   body.art.sv-hbr .article-main :is(p, li) .sv-ref { position: relative; }
-  body.art.sv-hbr .article-main :is(p, li) .sv-ref::after { content: ""; position: absolute; inset: -0.55rem -0.35rem; }
+  body.art.sv-hbr .article-main :is(p, li) .sv-ref::after { content: ""; position: absolute; inset: -0.35rem -0.1rem; }
 }
+
+/* tableau des épisodes de rupture : la voie sous l'épisode, le fait établi en plus large */
+body.art.sv-hbr .sv-episodes .sv-voie { display: block; margin-top: 0.4rem; font-family: var(--sans); font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--sv-accent, #9b2c2c); }
+@media (min-width: 761px) {
+  body.art.sv-hbr table.sv-episodes { table-layout: fixed; width: 100%; min-width: 0; }
+  body.art.sv-hbr .sv-episodes thead th { white-space: normal; }
+  body.art.sv-hbr .sv-episodes td, body.art.sv-hbr .sv-episodes th[scope="row"] { min-width: 0; overflow-wrap: break-word; }
+  body.art.sv-hbr .sv-episodes thead th:nth-child(1) { width: 20%; }
+  body.art.sv-hbr .sv-episodes thead th:nth-child(2) { width: 36%; }
+  body.art.sv-hbr .sv-episodes thead th:nth-child(3) { width: 26%; }
+  body.art.sv-hbr .sv-episodes thead th:nth-child(4) { width: 18%; }
+}
+
+/* Précision sous le nom d’une ligne de tableau : texte normal, pas en gras. */
+body.art.sv-hbr .sv-table th small { display: block; margin-top: 0.25rem; font-weight: 400; font-size: 0.78rem; line-height: 1.4; }
+
+/* Le cas illustratif : une couleur à part, pour le distinguer de la méthode */
+body.art.sv-hbr .sv-exemple { margin: 1.6rem 0 1.8rem; padding: 1rem 1.2rem 0.4rem; background: #fbf3e4; border-left: 5px solid #b7791f; border-radius: 2px; }
+body.art.sv-hbr .sv-exemple p, body.art.sv-hbr .sv-exemple li { text-align: left; hyphens: manual; }
+body.art.sv-hbr .sv-exemple-titre { font-family: var(--sans); font-size: 0.8rem !important; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #8a5a0f; margin: 0 0 0.7rem !important; }
+body.art.sv-hbr .sv-exemple-detail { margin: 0.4rem 0 0.9rem; }
+body.art.sv-hbr .sv-exemple-detail > summary { cursor: pointer; font-family: var(--sans); font-size: 0.88rem; font-weight: 700; color: #8a5a0f; padding: 0.3rem 0; }
+body.art.sv-hbr .sv-exemple .table-defile { background: #fff; }
+/* Ce que le lecteur fait */
+body.art.sv-hbr .sv-gestes { margin: 1.6rem 0 1.2rem; padding: 0.9rem 1.2rem 0.4rem; border: 2px solid #111; }
+body.art.sv-hbr .sv-gestes p, body.art.sv-hbr .sv-gestes li { text-align: left; hyphens: manual; }
+body.art.sv-hbr .sv-gestes-titre { font-family: var(--sans); font-size: 0.8rem !important; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin: 0 0 0.6rem !important; }
+/* La question qui mène à la section suivante */
+body.art.sv-hbr .sv-suite { margin: 1.4rem 0 0.4rem; padding-top: 0.8rem; border-top: 1px solid rgba(0,0,0,.25); font-family: var(--serif); font-style: italic; font-size: 1.05rem; text-align: left; }
+body.art.sv-hbr .sv-annexe-q { display: block; font-size: 0.9em; color: #555; }
+body.art.sv-hbr .sv-annexes-liste li { margin-bottom: 0.5rem; }
+body.art.sv-hbr .sv-suite { text-indent: 0; }
+body.art.sv-hbr .sv-outils { margin: 1.1rem 0 1.4rem; padding: 0.1rem 0 0.1rem 0.9rem; border-left: 2px solid #111; font-size: 0.93rem; text-align: left; text-indent: 0 !important; hyphens: manual; }
+body.art.sv-hbr .sv-outils a { overflow-wrap: anywhere; }
+body.art.sv-hbr .toc-list li.toc-sub a { padding-left: 1.3rem; font-size: 0.92em; }
+body.art.sv-hbr .sv-toc-corps li.toc-sub a { padding-left: 1.6rem; font-size: 0.88rem; }
+body.art.sv-hbr .toc-mobile li.toc-sub { margin-left: 1rem; font-size: 0.92em; }
+.sv-toc-print { display: none; }
+body.art.sv-hbr .sv-textes { margin: 1rem 0 1.6rem; }
+body.art.sv-hbr .sv-texte { border-top: 1px solid #d8d8d8; padding: .8rem 0 .2rem; }
+body.art.sv-hbr .sv-texte p { text-indent: 0; margin: 0 0 .45rem; text-align: left; }
+body.art.sv-hbr .sv-texte-nom { font-family: var(--sans, sans-serif); }
+
+/* Mise en page à l'écran : ordinateur. Les tableaux tiennent dans la colonne, sans défilement latéral. */
+@media screen and (min-width: 641px) {
+  body.art.sv-hbr .sv-table thead th { white-space: normal; letter-spacing: 0.03em; vertical-align: bottom; }
+  body.art.sv-hbr .sv-table td, body.art.sv-hbr .sv-table th[scope="row"] { min-width: 4.5rem; padding-left: 0.45rem; padding-right: 0.45rem; overflow-wrap: break-word; hyphens: auto; }
+  body.art.sv-hbr .sv-table td.num { min-width: 0; white-space: nowrap; }
+  body.art.sv-hbr .sv-table--large { font-size: 0.66rem; }
+  body.art.sv-hbr .sv-table--large td, body.art.sv-hbr .sv-table--large th { min-width: 0; padding-left: 0.2rem; padding-right: 0.2rem; }
+  body.art.sv-hbr .sv-table--large thead th { font-size: 0.62rem; letter-spacing: 0; text-transform: none; white-space: nowrap; }
+  body.art.sv-hbr .sv-table--large thead th:nth-child(n+3):nth-child(-n+13) { writing-mode: vertical-rl; transform: rotate(180deg); text-align: left; padding: 0.4rem 0.2rem; }
+}
+/* Mise en page à l'écran : téléphone. Texte moins gros, en-tête sur une ligne, pied de page non fixe. */
+@media screen and (max-width: 640px) {
+  body.art.sv-hbr .article-main p, body.art.sv-hbr .article-main li { font-size: 1.0625rem; line-height: 1.6; }
+  body.art.sv-hbr .article-main p.sv-lead { font-size: 1.12rem; }
+  body.art.sv-hbr .site-header { flex-direction: row; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 0.5rem; padding-top: 0.45rem; padding-bottom: 0.45rem; }
+  body.art.sv-hbr .site-header .nav { width: auto; flex: none; margin: 0; }
+  body.art.sv-hbr .site-header .nav-page, body.art.sv-hbr .site-header .nav-sep { display: none; }
+  body.art.sv-hbr .gx-footer { position: static; }
+  body.art.sv-hbr { padding-bottom: 0; }
+  body.art.sv-hbr .sv-sim { padding-left: 0.5rem; padding-right: 0.5rem; }
+  body.art.sv-hbr #simulateur-finops svg text { font-size: 15px; }
+}
+
+/* ===== Charte : typographie, justification, couleurs, encadrés et pictos ===== */
+/* L'espace insécable de Charter est deux fois trop large (avant « ? » ou « : ») : on la prend dans Georgia. */
+@font-face { font-family: "Espace juste"; src: local("Georgia"); unicode-range: U+00A0; }
+@font-face { font-family: "Espace juste"; font-weight: 700; src: local("Georgia Bold"), local("Georgia-Bold"); unicode-range: U+00A0; }
+@font-face { font-family: "Espace juste"; font-style: italic; src: local("Georgia Italic"), local("Georgia-Italic"); unicode-range: U+00A0; }
+body.art.sv-hbr {
+  --serif: "Espace juste", Charter, "Bitstream Charter", "Sitka Text", "Iowan Old Style", Cambria, Georgia, serif;
+  --encre: #16202c; --ardoise: #2f4d6e; --ardoise-fond: #f0f3f7; --ocre: #8a5a0f; --ocre-trait: #c08a2b; --ocre-fond: #fbf5ea;
+  --sauge: #2c6650; --sauge-fond: #eef5f1; --pierre: #5f6368; --filet: #e2e0da;
+  font-kerning: normal; text-rendering: optimizeLegibility;
+}
+body.art.sv-hbr {
+  --ic-liste: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M9%206h11M9%2012h11M9%2018h11%27/%3E%3Cpath%20d%3D%27M3.5%206h1M3.5%2012h1M3.5%2018h1%27/%3E%3C/svg%3E");
+  --ic-bref: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M13%203%205%2013.5h6L10%2021l8-10.5h-6z%27/%3E%3C/svg%3E");
+  --ic-cas: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M3%2021h18M5%2021V10l5%203.5V10l5%203.5V5h4v16%27/%3E%3C/svg%3E");
+  --ic-faire: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Crect%20x%3D%273.5%27%20y%3D%273.5%27%20width%3D%2717%27%20height%3D%2717%27%20rx%3D%273%27/%3E%3Cpath%20d%3D%27m8%2012.5%203%203%205.5-6.5%27/%3E%3C/svg%3E");
+  --ic-textes: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M12%206c-2-1.6-5-2-8-1.5v14c3-.5%206-.1%208%201.5%202-1.6%205-2%208-1.5v-14c-3-.5-6-.1-8%201.5zM12%206v14%27/%3E%3C/svg%3E");
+  --ic-outil: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M4%207h9M17%207h3M4%2017h3M11%2017h9%27/%3E%3Ccircle%20cx%3D%2715%27%20cy%3D%277%27%20r%3D%272%27/%3E%3Ccircle%20cx%3D%279%27%20cy%3D%2717%27%20r%3D%272%27/%3E%3C/svg%3E");
+}
+
+/* Titres : encre, lignes équilibrées */
+body.art.sv-hbr .hero-wrap h1, body.art.sv-hbr .article-main h2, body.art.sv-hbr .article-main h3, body.art.sv-hbr .article-main h4 { color: var(--encre); text-wrap: balance; }
+body.art.sv-hbr .article-main h2 { border-top-color: var(--encre); }
+
+/* Texte courant (serif) justifié et coupé proprement ; tout le reste au fer à gauche */
+body.art.sv-hbr .article-main section :is(p, li) { hyphenate-limit-chars: 7 3 3; text-wrap: pretty; }
+body.art.sv-hbr .article-main section :is(.sv-exemple, .sv-gestes) :is(p, li) { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+body.art.sv-hbr .article-main section :is(.sv-resume, .sv-outils, .sv-sim) :is(p, li), body.art.sv-hbr .article-main section :is(.sv-outils, .sv-suite, .sv-lead) { text-align: left; hyphens: manual; -webkit-hyphens: manual; }
+
+/* Paragraphes : l'alinéa marque la suite, jamais le premier paragraphe d'un bloc */
+body.art.sv-hbr .article-main section > p { margin-bottom: 0.6rem; }
+body.art.sv-hbr .article-main section > :is(h2, h3, h4, div, figure, aside, ul, ol, details, table) + p:not(.sv-lead) { text-indent: 0; }
+body.art.sv-hbr .article-main section > p.sv-lead + p, body.art.sv-hbr .article-main section > p.sv-etiq { text-indent: 0; }
+body.art.sv-hbr .article-main section > p.sv-etiq { margin-top: 0.9rem; }
+/* Intertitres de paragraphe : gras du texte, en ardoise (plus de capitales espacées) */
+body.art.sv-hbr .article-main section > p.sv-etiq > strong:first-child { font-family: var(--serif); font-size: 1em; letter-spacing: 0; text-transform: none; color: var(--ardoise); margin-right: 0.25em; }
+body.art.sv-hbr .article-main p.sv-lead { border-left-color: var(--accent); color: var(--encre); }
+
+/* Renvois de sources : discrets */
+body.art.sv-hbr .article-main .sv-ref { border-color: var(--filet); background: transparent; color: var(--pierre); font-size: 0.64em; }
+body.art.sv-hbr .article-main .sv-ref:hover, body.art.sv-hbr .article-main .sv-ref:focus-visible { border-color: var(--encre); color: var(--encre); }
+body.art.sv-hbr .article-main a { text-decoration-color: rgba(163, 38, 42, 0.4); text-underline-offset: 3px; }
+
+/* Encadrés : une seule forme, une couleur et un picto par rôle */
+body.art.sv-hbr .sv-resume, body.art.sv-hbr .sv-exemple, body.art.sv-hbr .sv-gestes, body.art.sv-hbr aside.sv-cas { border: 0; border-left: 4px solid var(--role); border-radius: 0 6px 6px 0; background: var(--fond); padding: 1.1rem 1.4rem 0.6rem; }
+body.art.sv-hbr .sv-resume { --role: var(--ardoise); --fond: var(--ardoise-fond); --ic: var(--ic-liste); }
+body.art.sv-hbr .sv-enbref { --ic: var(--ic-bref); }
+body.art.sv-hbr .sv-exemple, body.art.sv-hbr aside.sv-cas { --role: var(--ocre-trait); --fond: var(--ocre-fond); --ic: var(--ic-cas); }
+body.art.sv-hbr .sv-gestes { --role: var(--sauge); --fond: var(--sauge-fond); --ic: var(--ic-faire); }
+body.art.sv-hbr .sv-resume-titre { color: var(--ardoise); }
+body.art.sv-hbr .sv-exemple-titre, body.art.sv-hbr .sv-cas-kicker { color: var(--ocre); }
+body.art.sv-hbr .sv-gestes-titre { color: var(--sauge); }
+body.art.sv-hbr .sv-sim { --ic: var(--ic-outil); }
+body.art.sv-hbr .sv-outils { --ic: var(--ic-textes); border-left: 0; border-top: 1px solid var(--filet); border-bottom: 1px solid var(--filet); padding: 0.6rem 0; color: #333; }
+body.art.sv-hbr .sv-resume-titre::before, body.art.sv-hbr .sv-exemple-titre::before, body.art.sv-hbr .sv-gestes-titre::before,
+body.art.sv-hbr .sv-cas-kicker::before, body.art.sv-hbr .sv-sim-kicker::before, body.art.sv-hbr .sv-outils > strong:first-child::before {
+  content: ""; display: inline-block; width: 1.35em; height: 1.35em; margin-right: 0.5em; vertical-align: -0.32em; background: currentColor;
+  -webkit-mask: var(--ic) center / contain no-repeat; mask: var(--ic) center / contain no-repeat; -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+body.art.sv-hbr .sv-exemple-detail > summary { color: var(--ocre); }
+body.art.sv-hbr .article-main :is(.sv-resume, .sv-gestes) li::marker { color: var(--role); }
+body.art.sv-hbr .article-main .sv-exemple li::marker { color: var(--ocre); }
+body.art.sv-hbr .sv-suite { border-top-color: var(--filet); color: var(--ardoise); }
+body.art.sv-hbr .sv-suite::before { content: "→\00a0"; font-style: normal; color: var(--accent); }
+
+/* Sept textes : la couleur dit de quel droit il s'agit */
+body.art.sv-hbr .sv-texte { --role: var(--ardoise); --pays: "UE"; border-top: 0; border-left: 4px solid var(--role); padding: 0.1rem 0 0.15rem 1.1rem; margin: 0 0 1.3rem; }
+body.art.sv-hbr .sv-texte--us { --role: var(--accent); --pays: "États-Unis"; }
+body.art.sv-hbr:lang(en) .sv-texte { --pays: "EU"; }
+body.art.sv-hbr:lang(en) .sv-texte--us { --pays: "United States"; }
+body.art.sv-hbr .sv-texte-nom::after { content: var(--pays); float: right; font: 700 0.66rem/1.6 var(--sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--role); border: 1px solid currentColor; border-radius: 3px; padding: 0 0.45em; }
+body.art.sv-hbr .article-main .sv-texte p { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+body.art.sv-hbr .article-main .sv-texte p.sv-texte-nom { text-align: left; color: var(--encre); }
+body.art.sv-hbr .sv-texte em { font-style: normal; font-weight: 700; color: var(--role); }
+
+/* Tableaux : en-tête teinté, filets légers */
+body.art.sv-hbr .sv-table { border-top: 2px solid var(--ardoise); border-bottom-color: var(--ardoise); }
+body.art.sv-hbr .sv-table thead th { background: var(--ardoise-fond); color: var(--ardoise); border-bottom-color: var(--ardoise); }
+body.art.sv-hbr .sv-exemple .sv-table { border-top-color: var(--ocre-trait); border-bottom-color: var(--ocre-trait); }
+body.art.sv-hbr .sv-exemple .sv-table thead th { background: #f6ead2; color: var(--ocre); border-bottom-color: var(--ocre-trait); }
+
+/* Téléphone : colonne étroite, texte au fer à gauche */
+@media screen and (max-width: 640px) {
+  body.art.sv-hbr .article-main section :is(p, li), body.art.sv-hbr .article-main section :is(.sv-exemple, .sv-gestes, .sv-texte) :is(p, li) { text-align: left; }
+  body.art.sv-hbr .sv-resume, body.art.sv-hbr .sv-exemple, body.art.sv-hbr .sv-gestes, body.art.sv-hbr aside.sv-cas { padding-left: 0.9rem; padding-right: 0.8rem; }
+}
+/* Ordinateur : ligne de lecture un peu plus courte */
+@media screen and (min-width: 1041px) { body.art.sv-hbr .page-shell { grid-template-columns: minmax(0, 49rem) 250px; justify-content: center; gap: 4rem; } }
