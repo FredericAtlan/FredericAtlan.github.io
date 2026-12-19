@@ -29,9 +29,9 @@
   /* ============ 1. Simulateur de diagnostic (6 dimensions, règle du maillon faible) ============ */
   var DIMS = [t("Juridiction", "Jurisdiction"), t("Localisation", "Location"), t("Opérations", "Operations"), t("Cryptographie", "Cryptography"), t("Technologie", "Technology"), t("Résilience", "Resilience")];
   var PRESETS = {
-    sante: { nom: t("Entrepôt de données de santé", "Health data warehouse"), biz: 3, reg: 3, rep: 2, s: [4, 4, 3, 3, 3, 2], c: [3, 3, 3, 3, 3, 3] },
+    sante: { nom: t("Entrepôt de données de santé", "Health data warehouse"), biz: 3, reg: 3, rep: 2, s: [3, 3, 3, 3, 2, 2], c: [3, 3, 3, 3, 3, 3] },
     rd: { nom: t("Assistant d’IA de R&D", "R&D AI assistant"), biz: 3, reg: 2, rep: 2, s: [1, 3, 2, 2, 1, 1], c: [3, 3, 3, 3, 3, 3] },
-    compta: { nom: t("Comptabilité et finance", "Accounting and finance"), biz: 3, reg: 3, rep: 3, s: [2, 3, 2, 2, 3, 3], c: [2, 2, 2, 2, 2, 2] },
+    compta: { nom: t("Comptabilité et finance", "Accounting and finance"), biz: 3, reg: 3, rep: 3, s: [2, 3, 2, 2, 2, 2], c: [2, 2, 2, 2, 2, 2] },
     mail: { nom: t("Messagerie et bureautique", "Email and office tools"), biz: 3, reg: 2, rep: 3, s: [2, 2, 2, 1, 2, 2], c: [2, 2, 2, 2, 2, 2] },
     usine: { nom: t("Supervision des usines", "Plant supervision"), biz: 3, reg: 1, rep: 3, s: [3, 3, 3, 2, 1, 2], c: [3, 3, 3, 3, 3, 3] },
     X: { nom: t("Votre cas", "Your case"), biz: 2, reg: 2, rep: 2, s: [2, 2, 2, 2, 2, 2], c: [3, 3, 3, 3, 3, 3] }
@@ -75,10 +75,6 @@
       return { cur: cur, tgt: tgt, crit: crit, bc: bc, bt: bt };
     });
 
-    var vetoBox = el("input", { type: "checkbox", id: "sv-veto" });
-    gauche.appendChild(el("label", { "class": "sv-veto", "for": "sv-veto" }, [vetoBox, document.createTextNode(t("Veto extraterritorial actif : un composant essentiel peut être suspendu sur décision d’un État étranger, sans repli éprouvé", "Extraterritorial veto active: an essential component can be suspended by a foreign state’s decision, with no proven fallback"))]));
-    vetoBox.addEventListener("change", maj);
-
     var radar = svg("svg", { viewBox: "0 0 340 250", role: "img", "aria-label": t("Radar des six dimensions : niveau actuel et niveau cible", "Radar of the six dimensions: current level and target level") });
     var verdict = el("div", { "class": "sv-verdict", "aria-live": "polite" });
     var mesures = el("ul", { "class": "sv-mesures" });
@@ -101,13 +97,11 @@
       st.s = lignes.map(function (l) { return +l.cur.value; });
       st.c = lignes.map(function (l) { return +l.tgt.value; });
       st.k = lignes.map(function (l) { return l.crit.checked; });
-      st.veto = vetoBox.checked;
     }
     function charger(k) {
       var p = PRESETS[k];
       a1[1].value = String(p.biz); a2[1].value = String(p.reg); a3[1].value = String(p.rep);
       lignes.forEach(function (l, i) { l.cur.value = String(p.s[i]); l.tgt.value = String(p.c[i]); l.crit.checked = true; });
-      vetoBox.checked = false;
       Object.keys(boutons).forEach(function (b) { boutons[b].classList.toggle("is-active", b === k); });
       maj();
     }
@@ -143,23 +137,18 @@
       ok: t("Garder le socle actuel, avec une revue régulière.", "Keep the current platform, with a regular review."),
       stab: t("Désactiver par défaut le routage de l’inférence hors de l’UE et faire écrire le périmètre du zéro rétention.", "Disable by default the routing of inference outside the EU and have the scope of zero retention written down."),
       all: t("Mettre en place une passerelle entre les applications et les modèles, qui interdit tout identifiant de modèle codé en dur et garde un repli testé ; passer aux formats ouverts (Apache Iceberg, Parquet) ; faire un test d’export chaque année.", "Set up a gateway between applications and models that forbids any hard-coded model identifier and keeps a tested fallback; move to open formats (Apache Iceberg, Parquet); run an export test every year."),
-      rec: t("Isoler le noyau qui doit être souverain, puis migrer par vagues.", "Isolate the core that must be sovereign, then migrate in waves."),
-      nd: t("La décision revient au responsable métier : rassembler les preuves avant de trancher.", "The decision rests with the business owner: gather the evidence before deciding.")
+      rec: t("Isoler le noyau qui doit être souverain, puis migrer par vagues.", "Isolate the core that must be sovereign, then migrate in waves.")
     };
     function trajectoireDe(sc, k, c, biz, rep) {
-      // Règle indicative de la section 08 : stabiliser si l’écart est faible ou si le prestataire n’est pas substituable ;
-      // reconfigurer si un écart d’au moins 2 touche une dimension critique d’une application très exposée ;
-      // alléger si les écarts portent sur la technologie et la résilience. Le quatrième élément est la clé de la trajectoire.
+      // Règle de la section 08, qui tranche dans tous les cas : sans écart, rien ; sans écart d’au moins 2 en technologie
+      // ou en résilience, stabiliser ; sinon, exposition 3 et repli noté 1 ou 2, reconfigurer ; sinon, alléger.
+      // Le quatrième élément est la clé de la trajectoire.
       var ecarts = sc.map(function (v, i) { return Math.max(0, c[i] - v); });
       var gap = Math.max.apply(null, ecarts);
-      var tr = [4, 5]; // indices de Technologie et de Résilience
-      var seulementTechRes = ecarts.every(function (e, i) { return e === 0 || tr.indexOf(i) >= 0; });
-      var ecartCritique = ecarts.some(function (e, i) { return e >= 2 && k[i]; });
       if (gap === 0) return ["is-ok", t("Écart nul : maintenir et surveiller", "No gap: maintain and monitor"), t("La cible est atteinte sur les six dimensions : rien à renforcer. Garder le socle actuel, avec une revue régulière.", "The target is met on all six dimensions: nothing to strengthen. Keep the current platform, with a regular review."), "ok"];
-      if (gap <= 1 || rep === 3) return ["", t("Stabiliser", "Stabilise"), t("L’écart est faible ou aucun substitut n’existe à court terme : garder le fournisseur actuel et réduire le risque par l’audit, la transparence sur la localisation et les sous-traitants, et la notification des changements.", "The gap is small or no substitute exists in the short term: keep the current provider and reduce risk through audit, transparency on location and subprocessors, and notification of changes."), "stab"];
-      if (biz === 3 && ecartCritique) return ["is-bad", t("Reconfigurer", "Reconfigure"), t("Application très exposée et écart d’au moins deux niveaux sur une dimension critique : migrer par vagues vers une alternative souveraine, attendue à deux à quatre ans, en isolant d’abord le noyau critique.", "Highly exposed application and a gap of at least two levels on a critical dimension: migrate in waves to a sovereign alternative, expected in two to four years, isolating the critical core first."), "rec"];
-      if (seulementTechRes) return ["is-warn", t("Alléger", "Lighten"), t("Les écarts portent sur la technologie et la résilience : redonner une liberté de sortie sans encore sortir, avec des formats standard, des couches séparées et une portabilité testée.", "The gaps concern technology and resilience: restore freedom of exit without yet leaving, with standard formats, separated layers and tested portability."), "all"];
-      return ["", t("La règle ne tranche pas", "The rule does not decide"), t("Écart d’au moins deux niveaux, mais application peu exposée et écarts qui ne se limitent pas à la technologie et à la résilience : la règle indicative ne conclut pas, la décision revient au responsable métier.", "A gap of at least two levels, but a less exposed application and gaps that go beyond technology and resilience: the indicative rule does not conclude, and the decision rests with the business owner."), "nd"];
+      if (ecarts[4] < 2 && ecarts[5] < 2) return ["", t("Stabiliser", "Stabilize"), t("Aucun écart d’au moins deux niveaux en technologie ou en résilience : garder le fournisseur actuel et traiter les retards par le contrat, les réglages et des tests.", "No gap of two levels or more in technology or resilience: keep the current provider and address the shortfalls through the contract, the settings and tests."), "stab"];
+      if (biz === 3 && rep < 3) return ["is-bad", t("Reconfigurer", "Reconfigure"), t("Application très exposée, écart d’au moins deux niveaux en technologie ou en résilience et solution européenne existante ou émergente : migrer par vagues, en isolant d’abord le noyau critique.", "Highly exposed application, a gap of at least two levels in technology or resilience, and a European solution that exists or is emerging: migrate in waves, isolating the critical core first."), "rec"];
+      return ["is-warn", t("Alléger", "Lighten"), t("Écart d’au moins deux niveaux en technologie ou en résilience, sans les conditions d’une reconfiguration : redonner une liberté de sortie sans encore sortir, avec des formats standard, des couches séparées et une portabilité testée.", "A gap of at least two levels in technology or resilience, without the conditions for reconfiguring: restore freedom of exit without yet leaving, with standard formats, separated layers and tested portability."), "all"];
     }
     // Cas frontière : une seule note qui bouge d’un point change-t-elle la trajectoire ? (passer de « maintenir » à « stabiliser » n’est pas signalé)
     function frontiere(traj) {
@@ -182,7 +171,7 @@
       L.push(t("# Fiche d’arbitrage · diagnostic de souveraineté", "# Arbitration sheet · sovereignty diagnostic"));
       L.push("");
       L.push("- **" + t("Application", "Application") + t(" :** ", ":** ") + (actif ? actif.textContent : t("cas libre", "free case")));
-      L.push("- **" + t("Niveau effectif", "Effective level") + t(" :** ", ":** ") + i.eff + " / 4" + (i.plafonne ? t(" (plafonné par le veto extraterritorial)", " (capped by the extraterritorial veto)") : "") + " · **" + t("Écart maximal", "Maximum gap") + t(" :** ", ":** ") + i.gap + " · **" + t("Moyenne", "Mean") + t(" :** ", ":** ") + fr(i.moy, 2) + " / 4 " + t("(indicative)", "(indicative)"));
+      L.push("- **" + t("Niveau effectif", "Effective level") + t(" :** ", ":** ") + i.eff + " / 4" + " · **" + t("Écart maximal", "Maximum gap") + t(" :** ", ":** ") + i.gap + " · **" + t("Moyenne", "Mean") + t(" :** ", ":** ") + fr(i.moy, 2) + " / 4 " + t("(indicative)", "(indicative)"));
       L.push("- **" + t("Trajectoire indicative", "Indicative trajectory") + t(" :** ", ":** ") + i.traj[1]);
       L.push("");
       L.push(i.traj[2]);
@@ -192,12 +181,10 @@
       DIMS.forEach(function (nom, j) { L.push("| " + nom + " | " + st.s[j] + " | " + st.c[j] + " | " + i.ecarts[j] + " | " + (st.k[j] ? t("oui", "yes") : t("non", "no")) + " |"); });
       L.push("");
       L.push("- **" + t("Triage (1 à 3)", "Triage (1 to 3)") + t(" :** exposition ", ":** business exposure ") + st.biz + t(", réglementation ", ", regulatory pressure ") + st.reg + t(", repli ", ", fallback difficulty ") + st.rep);
-      if (st.veto) L.push("- **" + t("Veto extraterritorial actif", "Extraterritorial veto active") + t(" :** niveau effectif plafonné à 1 tant qu’un composant essentiel peut être suspendu par un État étranger sans repli éprouvé.", ":** effective level capped at 1 as long as an essential component can be suspended by a foreign state with no proven fallback."));
       if (i.front.length) L.push("- **" + t("Cas frontière", "Borderline case") + t(" :** ", ":** ") + i.frontTxt);
       L.push("");
       L.push("## " + t("Premiers pas indicatifs", "Indicative first steps"));
       L.push("- " + PAS[i.traj[3]]);
-      if (st.veto) L.push("- " + t("Lever ou contourner le veto en priorité : aucune autre amélioration ne relève un niveau plafonné.", "Lift or work around the veto first: no other improvement raises a capped level."));
       L.push("");
       L.push("## " + t("Réserves", "Caveats"));
       L.push(t("Règle indicative proposée par les auteurs (section 08), non éprouvée sur des cas réels. Les notes sont à faire valider par deux évaluations indépendantes. Ne remplace ni l’analyse juridique ni la décision du responsable métier.", "Indicative rule proposed by the authors (section 08), not tested on real cases. The scores should be validated by two independent assessments. It replaces neither legal analysis nor the business owner’s decision."));
@@ -209,15 +196,14 @@
       lignes.forEach(function (l, i) { l.bc.textContent = st.s[i]; l.bt.textContent = st.c[i]; });
       var crit = st.s.filter(function (_, i) { return st.k[i]; });
       var effBase = crit.length ? Math.min.apply(null, crit) : Math.min.apply(null, st.s);
-      var eff = st.veto ? Math.min(effBase, 1) : effBase;
-      var plafonne = st.veto && effBase > 1;
+      var eff = effBase;
       var moy = st.s.reduce(function (a, b) { return a + b; }, 0) / 6;
       var ecarts = st.s.map(function (v, i) { return Math.max(0, st.c[i] - v); });
       var gap = Math.max.apply(null, ecarts);
       var bloq = DIMS.filter(function (_, i) { return st.k[i] && st.s[i] === effBase; });
       var gapDims = DIMS.filter(function (_, i) { return gap > 0 && ecarts[i] === gap; }).map(function (n, _) { return n; });
       mesures.innerHTML = "";
-      [[t("Niveau effectif", "Effective level"), eff + " / 4" + (plafonne ? t(" (plafonné par le veto)", " (capped by the veto)") : "")], [t("Moyenne", "Mean"), fr(moy, 2) + " / 4"], [t("Écart maximal", "Maximum gap"), gap === 0 ? "0" : String(gap)]].forEach(function (m) {
+      [[t("Niveau effectif", "Effective level"), eff + " / 4"], [t("Moyenne", "Mean"), fr(moy, 2) + " / 4"], [t("Écart maximal", "Maximum gap"), gap === 0 ? "0" : String(gap)]].forEach(function (m) {
         mesures.appendChild(el("li", {}, [document.createTextNode(m[0] + t(" : ", ": ")), el("strong", { text: m[1] })]));
       });
       var traj = trajectoireDe(st.s, st.k, st.c, st.biz, st.rep);
@@ -226,14 +212,13 @@
       verdict.appendChild(el("p", { "class": "sv-verdict-titre", text: traj[1] }));
       verdict.appendChild(el("p", { text: traj[2] }));
       verdict.appendChild(el("p", { text: t("Dimension(s) qui fixent le niveau effectif : ", "Dimension(s) setting the effective level: ") + (bloq.join(", ") || t("aucune", "none")) + (gap > 0 ? t(". Plus grand écart à la cible : ", ". Largest gap to target: ") + gapDims.join(", ") + "." : ".") }));
-      if (st.veto) verdict.appendChild(el("p", { "class": "sv-alerte", text: t("Veto extraterritorial actif : tant qu’un composant essentiel peut être suspendu sur décision d’un État étranger sans repli éprouvé, nous plafonnons le niveau effectif à 1, quelles que soient les autres notes (épisode de la directive américaine sur deux modèles d’IA, section 04). Lever ou contourner le veto passe avant toute autre amélioration.", "Extraterritorial veto active: as long as an essential component can be suspended by a foreign state’s decision with no proven fallback, we cap the effective level at 1, whatever the other scores (episode of the US directive on two AI models, section 04). Lifting or working around the veto comes before any other improvement.") }));
       var front = frontiere(traj);
       var frontTxt = "";
       if (front.length) {
         frontTxt = front.slice(0, 2).map(function (f) { return t("si « " + f.nom + " » " + (f.d < 0 ? "baisse" : "monte") + " d’un point, la règle indique « " + f.vers + " »", "if “" + f.nom + "” " + (f.d < 0 ? "drops" : "rises") + " by one point, the rule indicates “" + f.vers + "”"); }).join(t(" ; ", "; ")) + t(". Deux évaluateurs indépendants peuvent différer d’un point : arbitrer sur les preuves, non sur le calcul.", ". Two independent assessors can differ by one point: decide on the evidence, not on the calculation.");
         verdict.appendChild(el("p", { "class": "sv-alerte", text: t("Cas frontière : ", "Borderline case: ") + frontTxt }));
       }
-      zoneFiche.value = fiche({ eff: eff, plafonne: plafonne, gap: gap, moy: moy, traj: traj, ecarts: ecarts, front: front, frontTxt: frontTxt });
+      zoneFiche.value = fiche({ eff: eff, gap: gap, moy: moy, traj: traj, ecarts: ecarts, front: front, frontTxt: frontTxt });
       verdict.appendChild(el("p", { "class": "sv-champ-t", style: "color:var(--faint);font-size:.78rem", text: t("Règle indicative de la section 08, que nous proposons : elle oriente la discussion, elle ne la remplace pas.", "Indicative rule of section 08, which we propose: it guides the discussion, it does not replace it.") }));
       dessin();
     }
@@ -271,15 +256,14 @@
     var iPrem = champNombre("sv-f-prem", t("Surcoût du socle qualifié sur cette part", "Extra cost of the qualified platform on that share"), 20, 0, 50, 5, PCT, gauche, maj);
     gauche.appendChild(el("p", { "class": "sv-champ-t", style: "margin-top:.9rem", text: t("Hypothèses du modèle (à remplacer par les vôtres)", "Model assumptions (replace with your own)") }));
     var iImpA = champNombre("sv-f-ia", t("Impact d’un choc, statu quo", "Shock impact, status quo"), 4.8, 0, 12, 0.1, t(" M€", " €M"), gauche, maj, 2);
-    var iImpB = champNombre("sv-f-ib", t("Impact d’un choc, après allègement", "Shock impact, after lightening"), 0.85, 0, 6, 0.05, t(" M€", " €M"), gauche, maj, 2);
-    var iImpC = champNombre("sv-f-ic", t("Impact d’un choc, après reconfiguration (pour 35 %)", "Shock impact, after reconfiguration (for 35%)"), 0.25, 0, 6, 0.05, t(" M€", " €M"), gauche, maj, 2);
+    var iImpC = champNombre("sv-f-ic", t("Impact d’un choc, reconfiguration évitant 95 % (pour 35 %)", "Shock impact, reconfiguration avoiding 95% (for 35%)"), 0.25, 0, 6, 0.05, t(" M€", " €M"), gauche, maj, 2);
     gauche.appendChild(el("div", {}, [reset]));
-    var barres = svg("svg", { viewBox: "0 0 460 190", role: "img", "aria-label": t("Coût de base et coût espéré sur trois ans pour trois stratégies", "Base cost and expected cost over three years for three strategies") });
+    var barres = svg("svg", { viewBox: "0 0 460 190", role: "img", "aria-label": t("Coût de base et coût espéré sur trois ans : statu quo et reconfiguration", "Base cost and expected cost over three years: status quo and reconfiguration") });
     var seuils = el("div", { "class": "sv-verdict", "aria-live": "polite" });
     droite.appendChild(barres); droite.appendChild(seuils);
 
     reset.addEventListener("click", function () {
-      [[iSpend, 2], [iProb, 15], [iCrit, 35], [iPrem, 20], [iImpA, 4.8], [iImpB, 0.85], [iImpC, 0.25]].forEach(function (p) {
+      [[iSpend, 2], [iProb, 15], [iCrit, 35], [iPrem, 20], [iImpA, 4.8], [iImpC, 0.25]].forEach(function (p) {
         p[0].value = String(p[1]); p[0].dispatchEvent(new Event("input"));
       });
     });
@@ -288,14 +272,15 @@
       var spend = +iSpend.value, crit = +iCrit.value / 100, prem = +iPrem.value / 100;
       var sc = spend / 2;
       var baseA = spend * 3, impA = +iImpA.value * sc;
-      var baseB = 0.45 * sc + spend * 1.075 * 3, impB = +iImpB.value * sc;
       var capexC = 0.65 * sc * (crit / 0.35);
-      var runC = spend * (crit * (1 + prem) + (1 - crit) * 0.95);
+      var runC = spend * (crit * (1 + prem) + (1 - crit));
       var baseC = capexC + runC * 3, impC = +iImpC.value * sc * ((1 - crit) / 0.65);
+      var impL = impA - crit * Math.max(0, impA - impC);
+      var nomC = t("Reconfigurer ", "Reconfigure ") + fr(crit * 100) + PCT;
       return [
-        { nom: t("A · Statu quo couplé", "A · Coupled status quo"), base: baseA, imp: impA, exp: baseA + p3 * impA, pire: baseA + impA, cls: "sv-c-grey" },
-        { nom: t("B · Alléger (découplage)", "B · Lighten (decoupling)"), base: baseB, imp: impB, exp: baseB + p3 * impB, pire: baseB + impB, cls: "sv-c-accent" },
-        { nom: t("C · Reconfigurer ", "C · Reconfigure ") + fr(crit * 100) + PCT, base: baseC, imp: impC, exp: baseC + p3 * impC, pire: baseC + impC, cls: "sv-c-emerald" }
+        { nom: t("Statu quo couplé", "Coupled status quo"), base: baseA, imp: impA, exp: baseA + p3 * impA, pire: baseA + impA, cls: "sv-c-grey" },
+        { nom: nomC + t(", 95 % évités", ", 95% avoided"), base: baseC, imp: impC, exp: baseC + p3 * impC, pire: baseC + impC, cls: "sv-c-emerald" },
+        { nom: nomC + t(", gain limité", ", limited gain"), base: baseC, imp: impL, exp: baseC + p3 * impL, pire: baseC + impL, cls: "sv-c-accent" }
       ];
     }
     function bascule(a, b) {
@@ -325,7 +310,7 @@
       var tbl = el("table", { "class": "sv-table" });
       tbl.appendChild(el("caption", { text: t("Trois ans, en M€ : coût de base, impact si choc, coût espéré (P(3 ans) = " + fr(p3 * 100, 1) + " %)", "Three years, in €M: base cost, impact if shock, expected cost (P(3 years) = " + fr(p3 * 100, 1) + "%)") }));
       var thead = el("thead"), tr = el("tr");
-      [t("Stratégie", "Strategy"), t("Base", "Base"), t("Impact si choc", "Impact if shock"), t("Espéré", "Expected"), t("Pire cas", "Worst case"), t("Écart espéré vs A", "Expected gap vs A")].forEach(function (h, i) { tr.appendChild(el("th", { scope: "col", "class": i ? "num" : "", text: h })); });
+      [t("Stratégie", "Strategy"), t("Base", "Base"), t("Impact si choc", "Impact if shock"), t("Espéré", "Expected"), t("Pire cas", "Worst case"), t("Écart espéré au statu quo", "Expected gap vs status quo")].forEach(function (h, i) { tr.appendChild(el("th", { scope: "col", "class": i ? "num" : "", text: h })); });
       thead.appendChild(tr); tbl.appendChild(thead);
       var tb = el("tbody");
       m.forEach(function (x, i) {
@@ -336,16 +321,16 @@
         tb.appendChild(row);
       });
       tbl.appendChild(tb); tab.appendChild(tbl);
-      var sB = bascule(m[0], m[1]), sC = bascule(m[0], m[2]);
+      var s95 = bascule(m[0], m[1]), sLim = bascule(m[0], m[2]);
       function fmt(s) {
         if (EN) return s === null ? "not applicable" : (s === 0 ? "from 0% annual shock probability" : (s === Infinity ? "never, in this model" : "above roughly " + fr(s * 100, 1) + "% annual shock probability"));
-        return s === null ? "sans objet" : (s === 0 ? "dès 0 %" : (s === Infinity ? "jamais (dans ce modèle)" : "au-dessus d’environ " + fr(s * 100, 1) + " % par an"));
+        return s === null ? "sans objet" : (s === 0 ? "dès 0 %" : (s === Infinity ? "jamais (dans ce modèle)" : "au-dessus d’environ " + fr(s * 100, 1) + " % de probabilité annuelle de choc"));
       }
       seuils.innerHTML = "";
       seuils.appendChild(el("p", { "class": "sv-verdict-titre", text: t("Seuil de bascule, avec ces hypothèses", "Break-even threshold, with these assumptions") }));
-      seuils.appendChild(el("p", { text: t("Alléger (B) coûte moins cher en espérance que le statu quo " + fmt(sB) + " de probabilité de choc.", "Lightening (B) costs less in expectation than the status quo: " + fmt(sB) + ".") }));
-      seuils.appendChild(el("p", { text: t("Reconfigurer (C) coûte moins cher en espérance que le statu quo " + fmt(sC) + " de probabilité de choc.", "Reconfiguring (C) costs less in expectation than the status quo: " + fmt(sC) + ".") }));
-      seuils.appendChild(el("p", { style: "color:var(--faint);font-size:.78rem", text: t("Les impacts, CapEx (0,45 et 0,65 M€ pour 2 M€/an), +7,5 % d’exploitation et −5 % d’optimisation sont nos hypothèses d’exemple, pas des mesures. Le résultat utile est le seuil, pas le point.", "The impacts, CapEx (€0.45M and €0.65M for €2M/yr), +7.5% operating cost and −5% optimisation are our example assumptions, not measurements. The useful result is the threshold, not the point estimate.") }));
+      seuils.appendChild(el("p", { text: t("Si la reconfiguration évite 95 % de l’impact, elle coûte moins cher en espérance que le statu quo " + fmt(s95) + ".", "If reconfiguration avoids 95% of the impact, it costs less in expectation than the status quo: " + fmt(s95) + ".") }));
+      seuils.appendChild(el("p", { text: t("Si ce gain se limite à la part reconfigurée, elle coûte moins " + fmt(sLim) + ".", "If the gain is limited to the reconfigured share: " + fmt(sLim) + ".") }));
+      seuils.appendChild(el("p", { style: "color:var(--faint);font-size:.78rem", text: t("Les impacts, l’investissement (0,65 M€ pour 2 M€/an) et la prime sont nos hypothèses d’exemple, pas des mesures. La stabilisation et l’allègement ne sont pas chiffrés. Le résultat utile est le seuil, pas le point.", "The impacts, the investment (€0.65M for €2M/yr) and the premium are our example assumptions, not measurements. Stabilizing and lightening are not costed. The useful result is the threshold, not the point estimate.") }));
     }
     maj();
   }

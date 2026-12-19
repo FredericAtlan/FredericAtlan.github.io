@@ -499,7 +499,6 @@ body.art.sv-hbr .article-main section > p.sv-surcas { border-left: 3px solid var
 body.art.sv-hbr .article-main section > p.sv-surcas > strong:first-child { color: var(--accent, #a3262a); }
 
 /* Simulateur de diagnostic (clair) : veto, cas frontière, fiche */
-body.art.sv-hbr .sv-veto { color: #333; font-size: 0.85rem; }
 body.art.sv-hbr .sv-verdict .sv-alerte { border-left-color: #a3262a; color: #222; }
 body.art.sv-hbr .sv-fiche summary { color: #555; }
 body.art.sv-hbr .sv-fiche textarea { background: #fff; color: #222; border: 1px solid var(--line-strong); border-radius: 2px; }

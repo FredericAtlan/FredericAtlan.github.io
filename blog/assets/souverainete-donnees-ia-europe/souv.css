@@ -220,8 +220,6 @@ li > .sv-renvoi::before { display: none; }
 a.sv-figref { text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
 
 /* Simulateur de diagnostic : veto extraterritorial, cas frontière, fiche pour le comité exécutif */
-.sv-veto { display: flex; align-items: flex-start; gap: 0.5rem; margin-top: 0.8rem; font-size: 0.84rem; line-height: 1.4; color: var(--fog); cursor: pointer; }
-.sv-veto input { margin-top: 0.2rem; }
 .sv-verdict .sv-alerte { padding-left: 0.6rem; border-left: 3px solid var(--amber); }
 .sv-fiche { margin-top: 0.7rem; font-size: 0.84rem; }
 .sv-fiche summary { cursor: pointer; color: var(--muted); }
