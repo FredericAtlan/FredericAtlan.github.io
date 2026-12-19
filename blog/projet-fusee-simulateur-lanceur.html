@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Décoller, retourner, se poser : un Falcon 9 complet dans votre navigateur | Blog Frédéric Atlan</title>
-  <meta name="description" content="Un Falcon 9 et un micro-lanceur, du décollage à la pose du premier étage, calculés en direct dans un onglet : 31 physiques couplées, un banc pour régler le pilote automatique, plus de 120 épreuves recalculables, aucun serveur." />
+  <meta name="description" content="Un Falcon 9 et un micro-lanceur, du décollage à la pose du premier étage, calculés en direct dans un onglet : 31 physiques couplées, un banc pour régler le pilote automatique, 130 épreuves recalculables, aucun serveur." />
   <meta name="robots" content="index, follow" />
   <meta name="author" content="Frédéric Atlan" />
   <link rel="canonical" href="https://fredericatlan.github.io/blog/projet-fusee-simulateur-lanceur.html" />
@@ -16,7 +16,7 @@
   <meta property="og:site_name" content="FredericAtlan Lab" />
   <meta property="og:locale" content="fr_FR" />
   <meta property="og:title" content="Décoller, retourner, se poser : un Falcon 9 complet dans votre navigateur" />
-  <meta property="og:description" content="31 physiques couplées, deux lanceurs, un banc de réglage et plus de 120 épreuves recalculables, le tout dans un onglet de navigateur." />
+  <meta property="og:description" content="31 physiques couplées, deux lanceurs, un banc de réglage et 130 épreuves recalculables, le tout dans un onglet de navigateur." />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://fredericatlan.github.io/blog/projet-fusee-simulateur-lanceur.html" />
   <meta property="og:image" content="https://fredericatlan.github.io/blog/assets/projet-fusee-simulateur-lanceur/img/og-fusee.jpg" />
@@ -36,7 +36,7 @@
   <meta name="twitter:image" content="https://fredericatlan.github.io/blog/assets/projet-fusee-simulateur-lanceur/img/og-fusee.jpg" />
   <meta name="twitter:image:alt" content="Un Falcon 9 Block 5 sur son pas de tir au coucher du soleil, scène 3D de Projet Fusée." />
   <meta name="twitter:title" content="Décoller, retourner, se poser : un Falcon 9 complet dans votre navigateur" />
-  <meta name="twitter:description" content="31 physiques couplées, deux lanceurs, un banc de réglage et plus de 120 épreuves recalculables, le tout dans un onglet de navigateur." />
+  <meta name="twitter:description" content="31 physiques couplées, deux lanceurs, un banc de réglage et 130 épreuves recalculables, le tout dans un onglet de navigateur." />
 
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="../styles.css?v=20261115a" />
@@ -51,7 +51,7 @@
     "@type": "BlogPosting",
     "headline": "Décoller, retourner, se poser : un Falcon 9 complet dans votre navigateur",
     "datePublished": "2026-12-14",
-    "dateModified": "2026-12-14",
+    "dateModified": "2026-12-19",
     "author": {
       "@type": "Person",
       "name": "Frédéric Atlan",
@@ -63,7 +63,7 @@
     },
     "image": "https://fredericatlan.github.io/blog/assets/projet-fusee-simulateur-lanceur/img/og-fusee.jpg",
     "mainEntityOfPage": "https://fredericatlan.github.io/blog/projet-fusee-simulateur-lanceur.html",
-    "description": "31 physiques couplées, deux lanceurs, un banc de réglage et plus de 120 épreuves recalculables, le tout dans un onglet de navigateur.",
+    "description": "31 physiques couplées, deux lanceurs, un banc de réglage et 130 épreuves recalculables, le tout dans un onglet de navigateur.",
     "keywords": ["simulateur de lanceur", "Falcon 9", "6-DOF", "retour propulsif", "TypeScript", "navigateur"],
     "articleSection": "Modélisation"
   }
@@ -91,7 +91,7 @@
     <div class="meta-row">
       <a class="meta-kicker" href="/?t=physics">Modélisation</a>
       <a class="meta-kicker" href="/?t=architecture">Architecture</a>
-      <span class="meta-date">14 décembre 2026</span>
+      <span class="meta-date">14 décembre 2026 · mis à jour le 19</span>
       <span class="fz-en-cours">En cours</span>
     </div>
 
@@ -102,14 +102,16 @@
         premier étage</strong>, calculés en direct dans un onglet de navigateur. Pas de serveur, pas d’installation, pas de
         compte. Projet Fusée est un simulateur pédagogique&nbsp;: on regarde un vol de tous les côtés, on règle le pilote
         automatique du décollage et du retour propulsif, et un banc dit, critère par critère, si le réglage tient. Derrière
-        l’écran&nbsp;: <strong>31 physiques couplées</strong>, un noyau de calcul unique et plus de 120 épreuves que
+        l’écran&nbsp;: <strong>31 physiques couplées</strong>, un noyau de calcul unique et 130 épreuves que
         l’on peut recalculer soi-même.</p>
     </div>
 
     <ul class="tags" aria-label="Technologies"><li>TypeScript</li><li>6-DOF</li><li>Three.js</li><li>KaTeX</li><li>Vite</li><li>Vitest</li><li>GitHub Pages</li></ul>
 
     <div class="actions">
-      <a class="btn btn-primary" href="#vol">Voir le vol ↓</a>
+      <a class="btn btn-primary" href="https://youtu.be/matKofRKRHw" target="_blank" rel="noopener noreferrer">Voir la vidéo (1&nbsp;min&nbsp;53) ▶</a>
+      <a class="btn" href="#vol">Voir le vol ↓</a>
+      <a class="btn" href="#reseau">PID contre réseau ↓</a>
       <a class="btn" href="#physiques">Les 31 physiques ↓</a>
       <a class="btn" href="https://fredericatlan.github.io/projet-fusee-public/" target="_blank" rel="noopener noreferrer">Essayer la démo ↗</a>
       <a class="btn" href="https://github.com/FredericAtlan/projet-fusee-public" target="_blank" rel="noopener noreferrer">Le code sur GitHub ↗</a>
@@ -126,7 +128,7 @@
       </div>
       <div class="spot-card brief-card span-4">
         <span class="brief-label">03 · Tout dans l’onglet</span>
-        <p>31 physiques, plus de 120 épreuves recalculables, une démo publique sous licence MIT. Aucun serveur.</p>
+        <p>31 physiques, 130 épreuves recalculables, une démo publique sous licence MIT. Aucun serveur.</p>
       </div>
     </div>
   </section>
@@ -134,17 +136,20 @@
   <div class="page-shell">
     <main class="article-main page-projects article">
       <details class="toc-mobile">
-        <summary>Sommaire (10)</summary>
+        <summary>Sommaire (13)</summary>
         <ol>
           <li><a href="#projet">Le projet en bref</a></li>
           <li><a href="#vol">Un vol, vu de partout</a></li>
           <li><a href="#physiques">31 physiques, 8 familles</a></li>
           <li><a href="#banc">Le banc de réglage</a></li>
           <li><a href="#retour">Le retour propulsif</a></li>
+          <li><a href="#reseau">PID contre réseau de neurones</a></li>
           <li><a href="#noyau">Un noyau, aucune physique dans l’interface</a></li>
+          <li><a href="#agents">Construit comme un bureau d’études</a></li>
           <li><a href="#verifier">Vérifier : ce qui se recalcule</a></li>
           <li><a href="#trouve">Ce que la vérification a corrigé</a></li>
           <li><a href="#non-valide">Ce que le projet ne prétend pas</a></li>
+          <li><a href="#mobile">Sur téléphone</a></li>
           <li><a href="#essayer">L’essayer, et la suite</a></li>
         </ol>
       </details>
@@ -152,6 +157,11 @@
       <section id="projet" data-spy="true" class="visible">
         <div class="sec-kicker">Section 01</div>
         <h2>Le projet en bref</h2>
+
+        <figure class="fz-photo">
+          <a href="https://youtu.be/matKofRKRHw" target="_blank" rel="noopener noreferrer" title="YouTube"><img src="/blog/assets/projet-fusee-simulateur-lanceur/img/video-miniature.webp" width="1280" height="720" alt="Miniature de la vidéo&nbsp;: la fusée en vol et la question «&nbsp;Can AI fly it?&nbsp;»" /></a>
+          <figcaption><strong><a href="https://youtu.be/matKofRKRHw" target="_blank" rel="noopener noreferrer">La vidéo (1&nbsp;min&nbsp;53, en anglais) ▶</a></strong> Le modèle système, le vol, la comparaison et le bureau d’études d’agents. Narration avec ma voix, clonée par IA.</figcaption>
+        </figure>
 
         <p>
           Le point de départ est simple&nbsp;: comprendre, et faire comprendre, ce qui se passe quand on pilote un
@@ -175,13 +185,13 @@
         <p>
           Le public visé est double&nbsp;: quelqu’un qui veut <em>voir</em> pourquoi un réglage tient ou casse, et
           quelqu’un qui veut juger la rigueur du travail. D’où deux partis pris&nbsp;: tout ce qui est affiché doit pouvoir
-          être recalculé, et ce qui n’est pas sourcé doit être dit (section&nbsp;09).
+          être recalculé, et ce qui n’est pas sourcé doit être dit (section&nbsp;11).
         </p>
 
 
         <div class="callout">
-          <strong>Ce qui est affirmé dans cet article, et comment.</strong> Ce qui est dit « relancé le 14&nbsp;décembre »
-          a été exécuté par moi sur le dernier commit du projet&nbsp;: les tests, la vérification des types, la démo
+          <strong>Ce qui est affirmé dans cet article, et comment.</strong> Ce qui est dit « relancé » ou « relevé », avec sa date,
+          a été exécuté par moi sur le projet à cette date&nbsp;: les tests, la vérification des types, la démo
           publique. Ce qui est dit « annoncé par le projet » vient de sa documentation et de son journal, que je n’ai
           pas pu rejouer en entier. Les deux sont signalés à chaque fois.
         </div>
@@ -432,8 +442,65 @@
         </figure>
       </section>
 
-      <section id="noyau" data-spy="true">
+      <section id="reseau" data-spy="true">
         <div class="sec-kicker">Section 06</div>
+        <h2>PID contre réseau de neurones</h2>
+
+        <p>
+          C’est la question pour laquelle ce modèle système sert&nbsp;: un réseau de neurones peut-il piloter le lanceur
+          aussi bien que les lois classiques&nbsp;? Pour répondre sans se raconter d’histoires, les deux passent par
+          <strong>les mêmes scénarios et les mêmes critères</strong>&nbsp;: même physique, même noyau, mêmes seuils. L’étape
+          ⑥ du parcours 2c affiche la comparaison, calculée dans la page.
+        </p>
+        <p>
+          Le réseau a deux états. <strong>Amorcé</strong>&nbsp;: ses poids sont écrits à la main pour reproduire la loi
+          classique, il n’a rien appris. <strong>Entraîné</strong>&nbsp;: ses poids sont ajustés sur les scénarios.
+        </p>
+
+        <div class="table-defile">
+          <table class="eq-table">
+            <caption>Montée du Falcon&nbsp;9, 5 scénarios (relevé le 19 décembre)</caption>
+            <thead><tr><th>Critère</th><th>PID classique</th><th>Réseau amorcé</th><th>Réseau entraîné</th></tr></thead>
+            <tbody>
+              <tr><th>Scénarios conformes</th><td>5 / 5</td><td>5 / 5</td><td>5 / 5</td></tr>
+              <tr><th>Marge de gain basse / haute</th><td>10,3 / 24,5&nbsp;dB</td><td>10,4 / 24,4&nbsp;dB</td><td>14,4 / 20,4&nbsp;dB</td></tr>
+              <tr><th>Marge de phase</th><td>34°</td><td>34°</td><td>42°</td></tr>
+              <tr><th>Marge de retard</th><td>693&nbsp;ms</td><td>690&nbsp;ms</td><td>561&nbsp;ms</td></tr>
+              <tr><th>Braquage maximal de la tuyère</th><td>0,7°</td><td>0,7°</td><td>1,1°</td></tr>
+              <tr><th>Paramètres</th><td>3 gains</td><td>416 poids</td><td>416 poids</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          À la montée, le réseau amorcé est une copie du PID. Entraîné, il <strong>gagne 8° de marge de phase et perd
+          132&nbsp;ms de marge de retard</strong>, en braquant davantage la tuyère. C’est un compromis, pas une victoire.
+        </p>
+
+        <div class="table-defile">
+          <table class="eq-table">
+            <caption>Pose du premier étage sur la barge, 4 scénarios (relevé le 19 décembre)</caption>
+            <thead><tr><th>Critère</th><th>Loi convexe</th><th>Réseau amorcé</th><th>Réseau entraîné</th></tr></thead>
+            <tbody>
+              <tr><th>Posés sur la barge</th><td>4 / 4</td><td>1 / 4</td><td>4 / 4</td></tr>
+              <tr><th>Pire écart latéral au contact</th><td>1,3&nbsp;m</td><td>28,3&nbsp;m</td><td>0,9&nbsp;m</td></tr>
+              <tr><th>Pire vitesse de contact</th><td>1,0&nbsp;m/s</td><td>2,5&nbsp;m/s</td><td>0,7&nbsp;m/s</td></tr>
+              <tr><th>Inclinaison maximale</th><td>19,8°</td><td>20,2°</td><td>24,2°</td></tr>
+              <tr><th>Ergols restants, en moyenne</th><td>3,78&nbsp;t</td><td>3,65&nbsp;t</td><td>3,76&nbsp;t</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          <strong>Ce que cela ne dit pas.</strong> Le réseau est évalué sur les scénarios mêmes qui l’ont entraîné&nbsp;: rien
+          n’est encore su de son comportement sur des cas qu’il n’a jamais vus. Les marges de montée sont linéaires, et le
+          verdict du vol 6-DOF n’est pas affiché à cette étape. La prochaine expérience est celle-là&nbsp;: des scénarios
+          tenus à l’écart de l’entraînement (vent, masse, panne moteur).
+        </p>
+      </section>
+
+      <section id="noyau" data-spy="true">
+        <div class="sec-kicker">Section 07</div>
         <h2>Un noyau, aucune physique dans l’interface</h2>
 
         <p>
@@ -511,12 +578,39 @@
         </p>
       </section>
 
+      <section id="agents" data-spy="true">
+        <div class="sec-kicker">Section 08</div>
+        <h2>Construit comme un bureau d’études</h2>
+
+        <p>
+          Le projet est développé avec des agents IA (Claude). Je ne leur demande pas «&nbsp;une fusée&nbsp;»&nbsp;: je les
+          organise comme un bureau d’études dont je suis l’ingénieur en chef. J’écris la spécification et les critères
+          d’acceptation&nbsp;; des agents travaillent en parallèle sur des périmètres distincts (physique, pilotage,
+          interface)&nbsp;; d’autres vérifient&nbsp;; l’intégration continue bloque ce qui échoue.
+        </p>
+
+        <ol class="eq-etapes">
+          <li><strong>Spécifier avant de coder</strong>&nbsp;: ce qui doit marcher, et le critère qui le prouve.</li>
+          <li><strong>Paralléliser sur des périmètres étanches</strong>&nbsp;: deux agents n’écrivent jamais dans le même fichier. Pour la version anglaise, treize ont travaillé en parallèle.</li>
+          <li><strong>Vérifier autrement</strong>&nbsp;: second calcul indépendant du code, mutants, physique gelée.</li>
+          <li><strong>Ne publier que ce qui passe</strong>&nbsp;: dépôt de développement privé, intégration continue (types, tests en trois tranches, ligne de commande, construction), puis dépôt public et démo.</li>
+        </ol>
+
+        <p>
+          <strong>Ce que la méthode n’a pas attrapé.</strong> En traduisant l’interface, une variable locale a masqué la
+          fonction de traduction&nbsp;: les modes Retour du cockpit plantaient sans qu’aucun test ne le voie, parce que
+          l’interface n’a pas de test automatique. Et l’étape «&nbsp;PID ou réseau&nbsp;» appelait deux fonctions jamais
+          écrites. Les deux ont été trouvés en faisant tourner l’application, puis corrigés. Des agents qui vérifient
+          d’autres agents ne remplacent ni un test, ni une revue indépendante.
+        </p>
+      </section>
+
       <section id="verifier" data-spy="true">
-        <div class="sec-kicker">Section 07</div>
+        <div class="sec-kicker">Section 09</div>
         <h2>Vérifier&nbsp;: ce qui se recalcule</h2>
 
         <p>
-          L’ampleur du travail se mesure en peu de chiffres. Le dépôt a reçu <strong>près de 170 commits en neuf jours</strong>
+          L’ampleur du travail se mesure en peu de chiffres. Le dépôt a reçu <strong>185 commits du 6 au 19 décembre</strong>
           (du 6 au 14&nbsp;décembre, comptés dans l’historique git), et sa base de connaissance compte
           <strong>93 fiches numérotées</strong>&nbsp;: une par vérification, décision ou audit. Chaque physique a été reprise
           une à une, avec la même méthode&nbsp;: lire le code et les sources, vérifier indépendamment, poser un interrupteur
@@ -547,22 +641,22 @@
 
         <div class="table-defile">
           <table class="eq-table">
-            <caption>Ce que j’ai relancé le 14 décembre, sur le dernier commit du projet (clone propre)</caption>
+            <caption>Ce que j’ai relancé le 19 décembre, sur le dernier commit du projet</caption>
             <thead><tr><th>Contrôle</th><th>Résultat</th></tr></thead>
             <tbody>
               <tr class="is-ok"><th>Vérification des types (<code class="eq-inline">npm run typecheck</code>)</th><td>Aucune erreur</td></tr>
-              <tr class="is-ok"><th>Tests automatiques (<code class="eq-inline">vitest</code>)</th><td>257 tests passent, 19 fichiers (environ 4 min 30 s sur un portable)</td></tr>
+              <tr class="is-ok"><th>Tests automatiques (<code class="eq-inline">vitest</code>)</th><td>290 tests passent, 20 fichiers (environ 2 min 40 s sur un portable&nbsp;; l’outil signale aussi 3 erreurs de délai entre ses processus, sans test en échec)</td></tr>
               <tr class="is-ok"><th>Épreuves enregistrées</th><td>132 dans le dernier commit (la démo en ligne en affiche 130, le README en annonce 120&nbsp;: les chiffres du projet ne sont pas encore alignés)</td></tr>
-              <tr class="is-ok"><th>Recalcul complet dans la démo en ligne</th><td>128 épreuves réussies, 2 défauts connus (épreuves qui exposent un défaut déjà documenté), 0 échec, sur 130</td></tr>
-              <tr class="is-ok"><th>Démo publique</th><td>Le banc se charge et calcule (décollage, carte, classement des hypothèses) sans erreur</td></tr>
-              <tr class="is-ok"><th>Test de bout en bout du CLI (<code class="eq-inline">e2e-batch</code>)</th><td>6 scénarios sur 6 réussis (décollage et retour des deux appareils, 3,3 s)</td></tr>
+              <tr class="is-ok"><th>Recalcul complet dans la démo en ligne</th><td>Relancé le 18 décembre&nbsp;: 128 épreuves réussies, 2 défauts connus (épreuves qui exposent un défaut déjà documenté), 0 échec, sur 130</td></tr>
+              <tr class="is-ok"><th>Démo publique</th><td>Le 19 décembre&nbsp;: le banc calcule un décollage conforme (26,3&nbsp;km) et la version téléphone lance sa simulation, sans erreur</td></tr>
+              <tr class="is-ok"><th>Test de bout en bout du CLI (<code class="eq-inline">e2e-batch</code>)</th><td>6 scénarios sur 6 réussis (décollage et retour des deux appareils, 3,5 s)</td></tr>
             </tbody>
           </table>
         </div>
       </section>
 
       <section id="trouve" data-spy="true">
-        <div class="sec-kicker">Section 08</div>
+        <div class="sec-kicker">Section 10</div>
         <h2>Ce que la vérification a corrigé</h2>
 
         <p>
@@ -579,7 +673,7 @@
               <tr><th>Atmosphère au-dessus de 84,852&nbsp;km</th><td>Le noyau était faux&nbsp;: masse volumique +29&nbsp;% à 100&nbsp;km et −89&nbsp;% à 150&nbsp;km. Il reprend maintenant le tableau d’un document NASA de 86 à 200&nbsp;km.</td><td>Corrigé. <strong>Recontrôlé</strong>&nbsp;: 5,604·10⁻⁷ à 100&nbsp;km, 2,076·10⁻⁹ à 150&nbsp;km, 2,541·10⁻¹⁰ à 200&nbsp;km kg/m³, valeurs de l’atmosphère standard 1976.</td></tr>
               <tr><th>Aérodynamique au-delà de 90° d’incidence</th><td>Formule de Jorgensen (éq. 2.14 du rapport NASA TR R-474) fausse pour 90°&nbsp;&lt;&nbsp;α&nbsp;≤&nbsp;180°.</td><td>Corrigé, revérifié par statique pure (annoncé)</td></tr>
               <tr><th>Loi d’atterrissage « convexe »</th><td>Audit indépendant&nbsp;: son plan n’apporte rien de mesurable (mêmes poses sans lui). Le gain vient d’une porte terminale. Elle devait être renommée.</td><td>Annoncé</td></tr>
-              <tr><th>Réseau de neurones de pilotage</th><td>Il généralise, mais c’est une loi classique encodée à la main dans les poids, sans gain sur le régulateur classique.</td><td>Annoncé</td></tr>
+              <tr><th>Réseau de neurones de pilotage</th><td>Amorcé, c’est une loi classique encodée à la main dans les poids, sans gain sur le régulateur classique. Entraîné, il se mesure.</td><td>Mesuré depuis (<a href="#reseau">section 06</a>)</td></tr>
               <tr><th>Coupe-bande du régulateur</th><td>Inefficace sur la moitié des poids de l’intégrateur RK4, détecté par une revue indépendante.</td><td>Corrigé (annoncé)</td></tr>
               <tr><th>Marges au pas de tir</th><td>Un « PASS » du CLI masquait des marges quasi nulles (gain haut 1,21&nbsp;dB, phase 4,8°).</td><td>Relevé par l’audit (annoncé)</td></tr>
               <tr><th>Retour du micro-lanceur au vent</th><td>Résultat négatif&nbsp;: au-delà de ±2&nbsp;m/s de vent, le freinage final ne peut pas rattraper la dérive d’une chute de 80&nbsp;s. Ce n’est pas un défaut de réglage mais une limite d’autorité&nbsp;; la limite est maintenue et déclarée.</td><td>Mesuré par le projet (annoncé)</td></tr>
@@ -595,7 +689,7 @@
       </section>
 
       <section id="non-valide" data-spy="true">
-        <div class="sec-kicker">Section 09</div>
+        <div class="sec-kicker">Section 11</div>
         <h2>Ce que le projet ne prétend pas</h2>
 
         <p class="fz-demo-avertissement">
@@ -635,8 +729,26 @@
         </ul>
       </section>
 
+      <section id="mobile" data-spy="true">
+        <div class="sec-kicker">Section 12</div>
+        <h2>Sur téléphone</h2>
+
+        <p>
+          Le cockpit complet est pensé pour un grand écran. Sur téléphone, le site ouvre une version réduite&nbsp;: on
+          <strong>regarde les vraies simulations 3D, sans les régler</strong>. Falcon&nbsp;9&nbsp;: montée, vol complet avec
+          retour, atterrissage&nbsp;; micro-lanceur&nbsp;: montée. Trois autres onglets donnent le mixeur des actionneurs (le
+          même que sur ordinateur), la liste des 31 physiques et le passage en mode ordinateur pour régler. Après quatre
+          secondes sans toucher, les affichages se retirent. Français et anglais, son coupé par défaut.
+        </p>
+
+        <figure class="fz-photo">
+          <a class="fz-zoom" href="/blog/assets/projet-fusee-simulateur-lanceur/img/mobile-trio.webp" target="_blank" rel="noopener" title="Agrandir l’image (s’ouvre dans un nouvel onglet)"><img src="/blog/assets/projet-fusee-simulateur-lanceur/img/mobile-trio.webp" width="1600" height="1000" loading="lazy" alt="Trois écrans de téléphone&nbsp;: choix du lanceur, simulation 3D du Falcon 9 au décollage, mixeur des actionneurs." /></a>
+          <figcaption><strong>La version téléphone.</strong> Choisir, regarder voler, comprendre les actionneurs. Vérifiée en émulation de téléphone, pas sur un parc d’appareils.</figcaption>
+        </figure>
+      </section>
+
       <section id="essayer" data-spy="true">
-        <div class="sec-kicker">Section 10</div>
+        <div class="sec-kicker">Section 13</div>
         <h2>L’essayer, et la suite</h2>
 
         <p class="fz-demo-avertissement">
@@ -665,6 +777,7 @@
               <tr><th>Vérification</th><td>Épreuves recalculables, physique par physique</td></tr>
               <tr><th>Catalogue des physiques</th><td>31 phénomènes, leurs équations et le code qui les porte</td></tr>
               <tr><th>Traçabilité</th><td>Graphe des études, réglages et simulations</td></tr>
+              <tr><th>Version téléphone</th><td>Simulations en lecture seule, actionneurs, physiques</td></tr>
             </tbody>
           </table>
         </div>
@@ -692,9 +805,10 @@
         </p>
         <ol class="roadmap">
           <li class="spot-card"><span class="road-rank">P1</span><div class="road-body"><strong>Confronter à des mesures.</strong><span>Sourcer d’abord les trois hypothèses qui comptent&nbsp;: bande passante du servo, retard du capteur, fréquence de flexion.</span></div></li>
-          <li class="spot-card"><span class="road-rank">P2</span><div class="road-body"><strong>Aligner les chiffres du projet.</strong><span>Le nombre d’épreuves (120, 123, 130 ou 132 selon l’endroit) doit être le même partout.</span></div></li>
-          <li class="spot-card"><span class="road-rank">P3</span><div class="road-body"><strong>Un retour 3D complet.</strong><span>Le retour actuel est plan&nbsp;; l’étendre au noyau 6-DOF avec séparation d’étage et boostback.</span></div></li>
-          <li class="spot-card"><span class="road-rank">P4</span><div class="road-body"><strong>Les pinces du pas de tir dans le noyau 6-DOF.</strong><span>Elles existent dans un module dédié, pas encore dans le noyau complet.</span></div></li>
+          <li class="spot-card"><span class="road-rank">P2</span><div class="road-body"><strong>Tester le réseau sur des cas jamais vus.</strong><span>Garder des scénarios à l’écart de l’entraînement (vent, masse, panne moteur) et comparer à nouveau avec les lois classiques.</span></div></li>
+          <li class="spot-card"><span class="road-rank">P3</span><div class="road-body"><strong>Aligner les chiffres du projet.</strong><span>Le nombre d’épreuves (120, 123, 130 ou 132 selon l’endroit) doit être le même partout.</span></div></li>
+          <li class="spot-card"><span class="road-rank">P4</span><div class="road-body"><strong>Un retour 3D complet.</strong><span>Le retour actuel est plan&nbsp;; l’étendre au noyau 6-DOF avec séparation d’étage et boostback.</span></div></li>
+          <li class="spot-card"><span class="road-rank">P5</span><div class="road-body"><strong>Les pinces du pas de tir dans le noyau 6-DOF.</strong><span>Elles existent dans un module dédié, pas encore dans le noyau complet.</span></div></li>
         </ol>
         <p class="cta-row">
           <a class="btn btn-primary" href="#vol">Revoir le vol ↑</a>
@@ -712,11 +826,14 @@
         <li><a href="#physiques"><span class="toc-num">03</span> 31 physiques</a></li>
         <li><a href="#banc"><span class="toc-num">04</span> Le banc de réglage</a></li>
         <li><a href="#retour"><span class="toc-num">05</span> Le retour propulsif</a></li>
-        <li><a href="#noyau"><span class="toc-num">06</span> Un noyau unique</a></li>
-        <li><a href="#verifier"><span class="toc-num">07</span> Vérifier</a></li>
-        <li><a href="#trouve"><span class="toc-num">08</span> Ce qui a été corrigé</a></li>
-        <li><a href="#non-valide"><span class="toc-num">09</span> Ce qui n’est pas prétendu</a></li>
-        <li><a href="#essayer"><span class="toc-num">10</span> L’essayer</a></li>
+        <li><a href="#reseau"><span class="toc-num">06</span> PID ou réseau</a></li>
+        <li><a href="#noyau"><span class="toc-num">07</span> Un noyau unique</a></li>
+        <li><a href="#agents"><span class="toc-num">08</span> Le bureau d’études</a></li>
+        <li><a href="#verifier"><span class="toc-num">09</span> Vérifier</a></li>
+        <li><a href="#trouve"><span class="toc-num">10</span> Ce qui a été corrigé</a></li>
+        <li><a href="#non-valide"><span class="toc-num">11</span> Ce qui n’est pas prétendu</a></li>
+        <li><a href="#mobile"><span class="toc-num">12</span> Sur téléphone</a></li>
+        <li><a href="#essayer"><span class="toc-num">13</span> L’essayer</a></li>
       </ul>
       <div class="spot-card sidebar-box">
         <strong>Accès rapides</strong>

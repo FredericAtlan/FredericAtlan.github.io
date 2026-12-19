@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Lift off, fly back, land: a full Falcon 9 in your browser | Blog Frédéric Atlan</title>
-  <meta name="description" content="A Falcon 9 and a micro-launcher, from liftoff to first-stage touchdown, computed live in a browser tab: 31 coupled physics, a tuning bench for the autopilot, over 120 recomputable checks, no server." />
+  <meta name="description" content="A Falcon 9 and a micro-launcher, from liftoff to first-stage touchdown, computed live in a browser tab: 31 coupled physics, a tuning bench for the autopilot, 130 recomputable checks, no server." />
   <meta name="robots" content="index, follow" />
   <meta name="author" content="Frédéric Atlan" />
   <link rel="canonical" href="https://fredericatlan.github.io/en/blog/projet-fusee-simulateur-lanceur.html" />
@@ -16,7 +16,7 @@
   <meta property="og:site_name" content="FredericAtlan Lab" />
   <meta property="og:locale" content="en_US" />
   <meta property="og:title" content="Lift off, fly back, land: a full Falcon 9 in your browser" />
-  <meta property="og:description" content="31 coupled physics, two launchers, a tuning bench and over 120 recomputable checks, all in a browser tab." />
+  <meta property="og:description" content="31 coupled physics, two launchers, a tuning bench and 130 recomputable checks, all in a browser tab." />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://fredericatlan.github.io/en/blog/projet-fusee-simulateur-lanceur.html" />
   <meta property="og:image" content="https://fredericatlan.github.io/blog/assets/projet-fusee-simulateur-lanceur/img/og-fusee.jpg" />
@@ -36,7 +36,7 @@
   <meta name="twitter:image" content="https://fredericatlan.github.io/blog/assets/projet-fusee-simulateur-lanceur/img/og-fusee.jpg" />
   <meta name="twitter:image:alt" content="A Falcon 9 Block 5 on its launch pad at sunset, 3D scene from Projet Fusée." />
   <meta name="twitter:title" content="Lift off, fly back, land: a full Falcon 9 in your browser" />
-  <meta name="twitter:description" content="31 coupled physics, two launchers, a tuning bench and over 120 recomputable checks, all in a browser tab." />
+  <meta name="twitter:description" content="31 coupled physics, two launchers, a tuning bench and 130 recomputable checks, all in a browser tab." />
 
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="/styles.css?v=20261115a" />
@@ -51,7 +51,7 @@
     "@type": "BlogPosting",
     "headline": "Lift off, fly back, land: a full Falcon 9 in your browser",
     "datePublished": "2026-12-14",
-    "dateModified": "2026-12-14",
+    "dateModified": "2026-12-19",
     "author": {
       "@type": "Person",
       "name": "Frédéric Atlan",
@@ -63,7 +63,7 @@
     },
     "image": "https://fredericatlan.github.io/blog/assets/projet-fusee-simulateur-lanceur/img/og-fusee.jpg",
     "mainEntityOfPage": "https://fredericatlan.github.io/en/blog/projet-fusee-simulateur-lanceur.html",
-    "description": "31 coupled physics, two launchers, a tuning bench and over 120 recomputable checks, all in a browser tab.",
+    "description": "31 coupled physics, two launchers, a tuning bench and 130 recomputable checks, all in a browser tab.",
     "keywords": ["launch vehicle simulator", "Falcon 9", "6-DOF", "propulsive landing", "TypeScript", "browser"],
     "articleSection": "Modeling"
   }
@@ -91,7 +91,7 @@
     <div class="meta-row">
       <a class="meta-kicker" href="/en/?t=physics">Modeling</a>
       <a class="meta-kicker" href="/en/?t=architecture">Architecture</a>
-      <span class="meta-date">December 14, 2026</span>
+      <span class="meta-date">December 14, 2026 · updated December 19</span>
       <span class="fz-en-cours">In progress</span>
     </div>
 
@@ -102,13 +102,15 @@
         stage</strong>, computed live in a browser tab. No server, no install, no account. Projet Fusée (“Project Rocket”) is an
         educational simulator: you watch a flight from every side, tune the autopilot for the liftoff and the propulsive
         landing, and a bench tells you, criterion by criterion, whether the tuning holds. Behind the screen:
-        <strong>31 coupled physics</strong>, a single computation kernel and over 120 checks you can recompute yourself.</p>
+        <strong>31 coupled physics</strong>, a single computation kernel and 130 checks you can recompute yourself.</p>
     </div>
 
     <ul class="tags" aria-label="Technologies"><li>TypeScript</li><li>6-DOF</li><li>Three.js</li><li>KaTeX</li><li>Vite</li><li>Vitest</li><li>GitHub Pages</li></ul>
 
     <div class="actions">
-      <a class="btn btn-primary" href="#vol">See the flight ↓</a>
+      <a class="btn btn-primary" href="https://youtu.be/matKofRKRHw" target="_blank" rel="noopener noreferrer">Watch the video (1&nbsp;min&nbsp;53) ▶</a>
+      <a class="btn" href="#vol">See the flight ↓</a>
+      <a class="btn" href="#reseau">PID vs network ↓</a>
       <a class="btn" href="#physiques">The 31 physics ↓</a>
       <a class="btn" href="https://fredericatlan.github.io/projet-fusee-public/" target="_blank" rel="noopener noreferrer">Try the demo ↗</a>
       <a class="btn" href="https://github.com/FredericAtlan/projet-fusee-public" target="_blank" rel="noopener noreferrer">Code on GitHub ↗</a>
@@ -125,7 +127,7 @@
       </div>
       <div class="spot-card brief-card span-4">
         <span class="brief-label">03 · All in the tab</span>
-        <p>31 physics, over 120 recomputable checks, a public MIT-licensed demo. No server.</p>
+        <p>31 physics, 130 recomputable checks, a public MIT-licensed demo. No server.</p>
       </div>
     </div>
   </section>
@@ -133,17 +135,20 @@
   <div class="page-shell">
     <main class="article-main page-projects article">
       <details class="toc-mobile">
-        <summary>Contents (10)</summary>
+        <summary>Contents (13)</summary>
         <ol>
           <li><a href="#projet">The project at a glance</a></li>
           <li><a href="#vol">A flight, seen from everywhere</a></li>
           <li><a href="#physiques">31 physics, 8 families</a></li>
           <li><a href="#banc">The tuning bench</a></li>
           <li><a href="#retour">The propulsive landing</a></li>
+          <li><a href="#reseau">PID versus neural network</a></li>
           <li><a href="#noyau">One kernel, no physics in the interface</a></li>
+          <li><a href="#agents">Built like an engineering office</a></li>
           <li><a href="#verifier">Verifying: what can be recomputed</a></li>
           <li><a href="#trouve">What the verification fixed</a></li>
           <li><a href="#non-valide">What the project does not claim</a></li>
+          <li><a href="#mobile">On a phone</a></li>
           <li><a href="#essayer">Try it, and what’s next</a></li>
         </ol>
       </details>
@@ -151,6 +156,11 @@
       <section id="projet" data-spy="true" class="visible">
         <div class="sec-kicker">Section 01</div>
         <h2>The project at a glance</h2>
+
+        <figure class="fz-photo">
+          <a href="https://youtu.be/matKofRKRHw" target="_blank" rel="noopener noreferrer" title="YouTube"><img src="/blog/assets/projet-fusee-simulateur-lanceur/img/video-miniature.webp" width="1280" height="720" alt="Video thumbnail: the rocket in flight and the question “Can AI fly it?”" /></a>
+          <figcaption><strong><a href="https://youtu.be/matKofRKRHw" target="_blank" rel="noopener noreferrer">Watch the video (1&nbsp;min&nbsp;53) ▶</a></strong> The system model, the flight, the comparison and the engineering office of agents. Narrated in my own voice, cloned with AI.</figcaption>
+        </figure>
 
         <p>
           The starting point is simple: understand, and help others understand, what happens when you fly a launch
@@ -174,16 +184,15 @@
         <p>
           The audience is twofold: someone who wants to <em>see</em> why a tuning holds or breaks, and someone who wants to
           judge the rigour of the work. Hence two stances: everything displayed must be recomputable, and whatever has no
-          source must be said (section&nbsp;09).
+          source must be said (section&nbsp;11).
         </p>
 
 
         <div class="callout">
-          <strong>What this article asserts, and how.</strong> What is described as “rerun on December&nbsp;14” was executed
+          <strong>What this article asserts, and how.</strong> What is described as “rerun” or “read”, with its date, was executed
           by me on the project’s latest commit: the tests, the type check, the public demo. What is described as
           “reported by the project” comes from its documentation and log, which I could not replay in full. Both are
-          flagged each time. The demo interface shown in the screenshots is partly in French: the English translation is
-          still in progress.
+          flagged each time. Some screenshots predate the English translation of the demo and are partly in French.
         </div>
       </section>
 
@@ -430,8 +439,64 @@
         </figure>
       </section>
 
-      <section id="noyau" data-spy="true">
+      <section id="reseau" data-spy="true">
         <div class="sec-kicker">Section 06</div>
+        <h2>PID versus neural network</h2>
+
+        <p>
+          This is the question the system model is for: can a neural network fly the launcher as well as classical laws?
+          To answer without fooling oneself, both go through <strong>the same scenarios and the same criteria</strong>: same
+          physics, same kernel, same thresholds. Step ⑥ of the 2c walkthrough shows the comparison, computed in the page.
+        </p>
+        <p>
+          The network has two states. <strong>Seeded</strong>: its weights are written by hand to reproduce the classical
+          law; it has learned nothing. <strong>Trained</strong>: its weights are adjusted on the scenarios.
+        </p>
+
+        <div class="table-defile">
+          <table class="eq-table">
+            <caption>Falcon&nbsp;9 ascent, 5 scenarios (read on December 19)</caption>
+            <thead><tr><th>Criterion</th><th>Classical PID</th><th>Seeded network</th><th>Trained network</th></tr></thead>
+            <tbody>
+              <tr><th>Compliant scenarios</th><td>5 / 5</td><td>5 / 5</td><td>5 / 5</td></tr>
+              <tr><th>Low / high gain margin</th><td>10.3 / 24.5&nbsp;dB</td><td>10.4 / 24.4&nbsp;dB</td><td>14.4 / 20.4&nbsp;dB</td></tr>
+              <tr><th>Phase margin</th><td>34°</td><td>34°</td><td>42°</td></tr>
+              <tr><th>Delay margin</th><td>693&nbsp;ms</td><td>690&nbsp;ms</td><td>561&nbsp;ms</td></tr>
+              <tr><th>Maximum nozzle deflection</th><td>0.7°</td><td>0.7°</td><td>1.1°</td></tr>
+              <tr><th>Parameters</th><td>3 gains</td><td>416 weights</td><td>416 weights</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          On ascent, the seeded network is a copy of the PID. Once trained, it <strong>gains 8° of phase margin and loses
+          132&nbsp;ms of delay margin</strong>, deflecting the nozzle more. That is a trade-off, not a win.
+        </p>
+
+        <div class="table-defile">
+          <table class="eq-table">
+            <caption>First-stage landing on the drone ship, 4 scenarios (read on December 19)</caption>
+            <thead><tr><th>Criterion</th><th>Convex law</th><th>Seeded network</th><th>Trained network</th></tr></thead>
+            <tbody>
+              <tr><th>Landed on the drone ship</th><td>4 / 4</td><td>1 / 4</td><td>4 / 4</td></tr>
+              <tr><th>Worst lateral miss at contact</th><td>1.3&nbsp;m</td><td>28.3&nbsp;m</td><td>0.9&nbsp;m</td></tr>
+              <tr><th>Worst contact speed</th><td>1.0&nbsp;m/s</td><td>2.5&nbsp;m/s</td><td>0.7&nbsp;m/s</td></tr>
+              <tr><th>Maximum tilt</th><td>19.8°</td><td>20.2°</td><td>24.2°</td></tr>
+              <tr><th>Mean propellant left</th><td>3.78&nbsp;t</td><td>3.65&nbsp;t</td><td>3.76&nbsp;t</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          <strong>What this does not say.</strong> The network is assessed on the very scenarios that trained it: nothing is
+          known yet about its behaviour on cases it has never seen. Ascent margins are linear, and the 6-DOF flight verdict
+          is not shown at this step. That is the next experiment: scenarios held out from training (wind, mass, engine
+          failure).
+        </p>
+      </section>
+
+      <section id="noyau" data-spy="true">
+        <div class="sec-kicker">Section 07</div>
         <h2>One kernel, no physics in the interface</h2>
 
         <p>
@@ -508,12 +573,39 @@
         </p>
       </section>
 
+      <section id="agents" data-spy="true">
+        <div class="sec-kicker">Section 08</div>
+        <h2>Built like an engineering office</h2>
+
+        <p>
+          The project is developed with AI agents (Claude). I do not ask them for “a rocket”: I organise them as an
+          engineering office where I am the chief engineer. I write the specification and the acceptance criteria; agents
+          work in parallel on separate scopes (physics, control, interface); others check; continuous integration blocks
+          what fails.
+        </p>
+
+        <ol class="eq-etapes">
+          <li><strong>Specify before coding</strong>: what must work, and the criterion that proves it.</li>
+          <li><strong>Parallelise on watertight scopes</strong>: two agents never write to the same file. For the English version, thirteen worked in parallel.</li>
+          <li><strong>Check another way</strong>: a second computation independent of the code, mutants, frozen physics.</li>
+          <li><strong>Publish only what passes</strong>: a private development repository, continuous integration (types, tests in three shards, command line, build), then the public repository and demo.</li>
+        </ol>
+
+        <p>
+          <strong>What the method did not catch.</strong> While translating the interface, a local variable shadowed the
+          translation function: the cockpit’s return modes crashed and no test saw it, because the interface has no
+          automated test. And the “PID or network” step called two functions that had never been written. Both were found
+          by running the application, then fixed. Agents checking other agents replace neither a test nor an independent
+          review.
+        </p>
+      </section>
+
       <section id="verifier" data-spy="true">
-        <div class="sec-kicker">Section 07</div>
+        <div class="sec-kicker">Section 09</div>
         <h2>Verifying: what can be recomputed</h2>
 
         <p>
-          The scale of the work comes down to a few figures. The repository received <strong>nearly 170 commits in nine
+          The scale of the work comes down to a few figures. The repository received <strong>185 commits from December 6 to 19
           days</strong> (from December 6 to 14, counted in the git history), and its knowledge base holds
           <strong>93 numbered notes</strong>: one per verification, decision or audit. Each physics was taken up one by one,
           with the same method: read the code and the sources, verify independently, add an ON/OFF switch, give an honest status.
@@ -542,22 +634,22 @@
 
         <div class="table-defile">
           <table class="eq-table">
-            <caption>What I reran on December 14, on the project’s latest commit (clean clone)</caption>
+            <caption>What I reran on December 19, on the project’s latest commit</caption>
             <thead><tr><th>Check</th><th>Result</th></tr></thead>
             <tbody>
               <tr class="is-ok"><th>Type check (<code class="eq-inline">npm run typecheck</code>)</th><td>No errors</td></tr>
-              <tr class="is-ok"><th>Automated tests (<code class="eq-inline">vitest</code>)</th><td>257 tests pass, 19 files (about 4 min 30 s on a laptop)</td></tr>
+              <tr class="is-ok"><th>Automated tests (<code class="eq-inline">vitest</code>)</th><td>290 tests pass, 20 files (about 2 min 40 s on a laptop; the tool also reports 3 timeouts between its processes, with no failing test)</td></tr>
               <tr class="is-ok"><th>Registered checks</th><td>132 in the latest commit (the online demo shows 130, the README announces 120: the project’s figures are not yet aligned)</td></tr>
-              <tr class="is-ok"><th>Full recompute on the online demo</th><td>128 checks passed, 2 known defects (checks that expose an already documented defect), 0 failures, out of 130</td></tr>
-              <tr class="is-ok"><th>Public demo</th><td>The bench loads and computes (liftoff, map, hypothesis ranking) without errors</td></tr>
-              <tr class="is-ok"><th>End-to-end CLI test (<code class="eq-inline">e2e-batch</code>)</th><td>6 scenarios out of 6 passed (liftoff and landing of both vehicles, 3.3 s)</td></tr>
+              <tr class="is-ok"><th>Full recompute on the online demo</th><td>Rerun on December 18: 128 checks passed, 2 known defects (checks exposing an already documented defect), 0 failure, out of 130</td></tr>
+              <tr class="is-ok"><th>Public demo</th><td>December 19: the bench computes a compliant liftoff (26.3&nbsp;km) and the phone version runs its simulation, with no error</td></tr>
+              <tr class="is-ok"><th>End-to-end CLI test (<code class="eq-inline">e2e-batch</code>)</th><td>6 scenarios out of 6 pass (liftoff and return of both vehicles, 3.5 s)</td></tr>
             </tbody>
           </table>
         </div>
       </section>
 
       <section id="trouve" data-spy="true">
-        <div class="sec-kicker">Section 08</div>
+        <div class="sec-kicker">Section 10</div>
         <h2>What the verification fixed</h2>
 
         <p>
@@ -574,7 +666,7 @@
               <tr><th>Atmosphere above 84.852&nbsp;km</th><td>The kernel was wrong: density +29&nbsp;% at 100&nbsp;km and −89&nbsp;% at 150&nbsp;km. It now uses the table of a NASA document from 86 to 200&nbsp;km.</td><td>Fixed. <strong>Re-checked</strong>: 5.604·10⁻⁷ at 100&nbsp;km, 2.076·10⁻⁹ at 150&nbsp;km, 2.541·10⁻¹⁰ at 200&nbsp;km kg/m³, the 1976 standard atmosphere values.</td></tr>
               <tr><th>Aerodynamics beyond 90° angle of attack</th><td>The Jorgensen formula (eq. 2.14 of NASA report TR R-474) was wrong for 90°&nbsp;&lt;&nbsp;α&nbsp;≤&nbsp;180°.</td><td>Fixed, re-verified by pure statics (reported)</td></tr>
               <tr><th>“Convex” landing law</th><td>Independent audit: its plane brings nothing measurable (same touchdowns without it). The gain comes from a terminal gate. It was to be renamed.</td><td>Reported</td></tr>
-              <tr><th>Neural-network controller</th><td>It generalises, but it is a classical law encoded by hand in the weights, with no gain over the classical controller.</td><td>Reported</td></tr>
+              <tr><th>Neural-network controller</th><td>Seeded, it is a classical law encoded by hand in the weights, with no gain over the classical controller. Trained, it can be measured.</td><td>Measured since (<a href="#reseau">section 06</a>)</td></tr>
               <tr><th>Controller notch filter</th><td>Ineffective on half of the RK4 integrator weights, caught by an independent review.</td><td>Fixed (reported)</td></tr>
               <tr><th>Margins on the launch pad</th><td>A CLI “PASS” was hiding near-zero margins (high gain 1.21&nbsp;dB, phase 4.8°).</td><td>Flagged by the audit (reported)</td></tr>
               <tr><th>Micro-launcher landing in wind</th><td>Negative result: beyond ±2&nbsp;m/s of wind, the final braking cannot make up the drift of an 80&nbsp;s fall. It is not a tuning defect but an authority limit; the limit is kept and declared.</td><td>Measured by the project (reported)</td></tr>
@@ -590,7 +682,7 @@
       </section>
 
       <section id="non-valide" data-spy="true">
-        <div class="sec-kicker">Section 09</div>
+        <div class="sec-kicker">Section 11</div>
         <h2>What the project does not claim</h2>
 
         <p class="fz-demo-avertissement">
@@ -629,8 +721,26 @@
         </ul>
       </section>
 
+      <section id="mobile" data-spy="true">
+        <div class="sec-kicker">Section 12</div>
+        <h2>On a phone</h2>
+
+        <p>
+          The full cockpit is designed for a large screen. On a phone, the site opens a reduced version: you
+          <strong>watch the real 3D simulations without tuning them</strong>. Falcon&nbsp;9: ascent, full flight with return,
+          landing; micro-launcher: ascent. Three more tabs give the actuator mixer (the same as on desktop), the list of 31
+          physics and the switch to desktop mode for tuning. After four seconds without a touch, the overlays step back.
+          French and English, sound off by default.
+        </p>
+
+        <figure class="fz-photo">
+          <a class="fz-zoom" href="/blog/assets/projet-fusee-simulateur-lanceur/img/en-mobile-trio.webp" target="_blank" rel="noopener" title="Enlarge the image (opens in a new tab)"><img src="/blog/assets/projet-fusee-simulateur-lanceur/img/en-mobile-trio.webp" width="1600" height="1000" loading="lazy" alt="Three phone screens: launcher choice, 3D simulation of the Falcon 9 at liftoff, actuator mixer." /></a>
+          <figcaption><strong>The phone version.</strong> Choose, watch it fly, understand the actuators. Checked in phone emulation, not on a range of devices.</figcaption>
+        </figure>
+      </section>
+
       <section id="essayer" data-spy="true">
-        <div class="sec-kicker">Section 10</div>
+        <div class="sec-kicker">Section 13</div>
         <h2>Try it, and what’s next</h2>
 
         <p class="fz-demo-avertissement">
@@ -659,6 +769,7 @@
               <tr><th>Verification</th><td>Recomputable checks, physics by physics</td></tr>
               <tr><th>Physics catalogue</th><td>31 phenomena, their equations and the code that carries them</td></tr>
               <tr><th>Traceability</th><td>Graph of studies, tunings and simulations</td></tr>
+              <tr><th>Phone version</th><td>Read-only simulations, actuators, physics</td></tr>
             </tbody>
           </table>
         </div>
@@ -686,9 +797,10 @@
         </p>
         <ol class="roadmap">
           <li class="spot-card"><span class="road-rank">P1</span><div class="road-body"><strong>Confront with measurements.</strong><span>Source first the three hypotheses that matter: servo bandwidth, sensor delay, bending frequency.</span></div></li>
-          <li class="spot-card"><span class="road-rank">P2</span><div class="road-body"><strong>Align the project’s figures.</strong><span>The number of checks (120, 123, 130 or 132 depending on where you look) must be the same everywhere.</span></div></li>
-          <li class="spot-card"><span class="road-rank">P3</span><div class="road-body"><strong>A full 3D landing.</strong><span>The current landing is planar; extend it to the 6-DOF kernel with stage separation and boostback.</span></div></li>
-          <li class="spot-card"><span class="road-rank">P4</span><div class="road-body"><strong>Launch-pad clamps in the 6-DOF kernel.</strong><span>They exist in a dedicated module, not yet in the full kernel.</span></div></li>
+          <li class="spot-card"><span class="road-rank">P2</span><div class="road-body"><strong>Test the network on unseen cases.</strong><span>Hold scenarios out from training (wind, mass, engine failure) and compare again with the classical laws.</span></div></li>
+          <li class="spot-card"><span class="road-rank">P3</span><div class="road-body"><strong>Align the project’s figures.</strong><span>The number of checks (120, 123, 130 or 132 depending on where you look) must be the same everywhere.</span></div></li>
+          <li class="spot-card"><span class="road-rank">P4</span><div class="road-body"><strong>A full 3D landing.</strong><span>The current landing is planar; extend it to the 6-DOF kernel with stage separation and boostback.</span></div></li>
+          <li class="spot-card"><span class="road-rank">P5</span><div class="road-body"><strong>Launch-pad clamps in the 6-DOF kernel.</strong><span>They exist in a dedicated module, not yet in the full kernel.</span></div></li>
         </ol>
         <p class="cta-row">
           <a class="btn btn-primary" href="#vol">Back to the flight ↑</a>
@@ -706,11 +818,14 @@
         <li><a href="#physiques"><span class="toc-num">03</span> 31 physics</a></li>
         <li><a href="#banc"><span class="toc-num">04</span> The tuning bench</a></li>
         <li><a href="#retour"><span class="toc-num">05</span> The landing</a></li>
-        <li><a href="#noyau"><span class="toc-num">06</span> One kernel</a></li>
-        <li><a href="#verifier"><span class="toc-num">07</span> Verifying</a></li>
-        <li><a href="#trouve"><span class="toc-num">08</span> What was fixed</a></li>
-        <li><a href="#non-valide"><span class="toc-num">09</span> What is not claimed</a></li>
-        <li><a href="#essayer"><span class="toc-num">10</span> Try it</a></li>
+        <li><a href="#reseau"><span class="toc-num">06</span> PID or network</a></li>
+        <li><a href="#noyau"><span class="toc-num">07</span> One kernel</a></li>
+        <li><a href="#agents"><span class="toc-num">08</span> The engineering office</a></li>
+        <li><a href="#verifier"><span class="toc-num">09</span> Verifying</a></li>
+        <li><a href="#trouve"><span class="toc-num">10</span> What was fixed</a></li>
+        <li><a href="#non-valide"><span class="toc-num">11</span> What is not claimed</a></li>
+        <li><a href="#mobile"><span class="toc-num">12</span> On a phone</a></li>
+        <li><a href="#essayer"><span class="toc-num">13</span> Try it</a></li>
       </ul>
       <div class="spot-card sidebar-box">
         <strong>Quick links</strong>
