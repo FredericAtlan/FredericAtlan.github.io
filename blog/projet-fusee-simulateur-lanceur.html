@@ -492,10 +492,11 @@
         </div>
 
         <p>
-          <strong>Ce que cela ne dit pas.</strong> Le réseau est évalué sur les scénarios mêmes qui l’ont entraîné&nbsp;: rien
-          n’est encore su de son comportement sur des cas qu’il n’a jamais vus. Les marges de montée sont linéaires, et le
-          verdict du vol 6-DOF n’est pas affiché à cette étape. La prochaine expérience est celle-là&nbsp;: des scénarios
-          tenus à l’écart de l’entraînement (vent, masse, panne moteur).
+          <strong>Ce que cela ne dit pas.</strong> Ce tableau porte sur les 4 scénarios qui ont entraîné le réseau. Sur 40 cas
+          tenus à l’écart (position de départ, vent, masse et poussée dispersés), le réseau pose 35&nbsp;fois, contre 37
+          pour la loi «&nbsp;convexe&nbsp;». Les marges de montée sont linéaires, et le verdict du vol 6-DOF n’est pas affiché
+          à cette étape. La prochaine expérience&nbsp;: des pannes moteur, et la montée sur des scénarios tenus à l’écart de
+          l’entraînement.
         </p>
       </section>
 
@@ -805,7 +806,7 @@
         </p>
         <ol class="roadmap">
           <li class="spot-card"><span class="road-rank">P1</span><div class="road-body"><strong>Confronter à des mesures.</strong><span>Sourcer d’abord les trois hypothèses qui comptent&nbsp;: bande passante du servo, retard du capteur, fréquence de flexion.</span></div></li>
-          <li class="spot-card"><span class="road-rank">P2</span><div class="road-body"><strong>Tester le réseau sur des cas jamais vus.</strong><span>Garder des scénarios à l’écart de l’entraînement (vent, masse, panne moteur) et comparer à nouveau avec les lois classiques.</span></div></li>
+          <li class="spot-card"><span class="road-rank">P2</span><div class="road-body"><strong>Tester le réseau sur des cas jamais vus.</strong><span>L’atterrissage l’a été sur 40 cas&nbsp;; restent les pannes moteur et la montée, à comparer avec les lois classiques.</span></div></li>
           <li class="spot-card"><span class="road-rank">P3</span><div class="road-body"><strong>Aligner les chiffres du projet.</strong><span>Le nombre d’épreuves (120, 123, 130 ou 132 selon l’endroit) doit être le même partout.</span></div></li>
           <li class="spot-card"><span class="road-rank">P4</span><div class="road-body"><strong>Un retour 3D complet.</strong><span>Le retour actuel est plan&nbsp;; l’étendre au noyau 6-DOF avec séparation d’étage et boostback.</span></div></li>
           <li class="spot-card"><span class="road-rank">P5</span><div class="road-body"><strong>Les pinces du pas de tir dans le noyau 6-DOF.</strong><span>Elles existent dans un module dédié, pas encore dans le noyau complet.</span></div></li>

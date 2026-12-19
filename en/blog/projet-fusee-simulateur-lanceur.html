@@ -488,10 +488,10 @@
         </div>
 
         <p>
-          <strong>What this does not say.</strong> The network is assessed on the very scenarios that trained it: nothing is
-          known yet about its behaviour on cases it has never seen. Ascent margins are linear, and the 6-DOF flight verdict
-          is not shown at this step. That is the next experiment: scenarios held out from training (wind, mass, engine
-          failure).
+          <strong>What this does not say.</strong> This table covers the 4 scenarios that trained the network. On 40 held-out
+          cases (scattered starting position, wind, mass and thrust), the network lands 35&nbsp;times, against 37 for the
+          “convex” law. Ascent margins are linear, and the 6-DOF flight verdict is not shown at this step. The next
+          experiment: engine failures, and ascent on scenarios held out from training.
         </p>
       </section>
 
@@ -797,7 +797,7 @@
         </p>
         <ol class="roadmap">
           <li class="spot-card"><span class="road-rank">P1</span><div class="road-body"><strong>Confront with measurements.</strong><span>Source first the three hypotheses that matter: servo bandwidth, sensor delay, bending frequency.</span></div></li>
-          <li class="spot-card"><span class="road-rank">P2</span><div class="road-body"><strong>Test the network on unseen cases.</strong><span>Hold scenarios out from training (wind, mass, engine failure) and compare again with the classical laws.</span></div></li>
+          <li class="spot-card"><span class="road-rank">P2</span><div class="road-body"><strong>Test the network on unseen cases.</strong><span>Landing has been tested on 40 of them; engine failures and ascent remain, to be compared with the classical laws.</span></div></li>
           <li class="spot-card"><span class="road-rank">P3</span><div class="road-body"><strong>Align the project’s figures.</strong><span>The number of checks (120, 123, 130 or 132 depending on where you look) must be the same everywhere.</span></div></li>
           <li class="spot-card"><span class="road-rank">P4</span><div class="road-body"><strong>A full 3D landing.</strong><span>The current landing is planar; extend it to the 6-DOF kernel with stage separation and boostback.</span></div></li>
           <li class="spot-card"><span class="road-rank">P5</span><div class="road-body"><strong>Launch-pad clamps in the 6-DOF kernel.</strong><span>They exist in a dedicated module, not yet in the full kernel.</span></div></li>
