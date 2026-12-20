@@ -73,6 +73,9 @@ h1 { font-weight: 700; line-height: 1.14; overflow: visible; }
   box-shadow: 0 0 10px var(--emerald);
 }
 .brand-tilde, .brand-lab, .brand-dot { color: inherit; font-weight: inherit; }
+/* Portrait rond : en-tête de l'accueil */
+.brand-photo { width: 44px; height: 44px; margin-right: 0.65rem; flex: none; border-radius: 50%; object-fit: cover; border: 1px solid var(--line-strong); }
+.brand:has(.brand-photo)::before { display: none; }
 .brand-cursor { display: none; }
 .nav { font-size: 0.86rem; gap: 0.4rem 0.65rem; }
 .nav a {

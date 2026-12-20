@@ -799,8 +799,15 @@ body.art .page-shell > .article-main.page-projects.article { width: 100%; max-wi
 body.art a.meta-kicker { text-decoration: none; transition: border-color 0.15s, color 0.15s; }
 body.art a.meta-kicker:hover { border-color: var(--accent); color: var(--text); }
 
+/* Signature de l'auteur avec portrait rond, en tête de chaque article */
+body.art .hero-wrap p.auteur { display: flex; align-items: center; gap: 0.85rem; margin: 0 0 1.15rem; grid-column: 1 / -1; }
+body.art .hero-wrap p.auteur .auteur-photo { width: 64px; height: 64px; flex: none; margin: 0; border-radius: 50%; object-fit: cover; }
+body.art .hero-wrap p.auteur span { display: flex; flex-direction: column; gap: 0.1rem; min-width: 0; line-height: 1.35; font-size: 0.95rem; }
+body.art .hero-wrap p.auteur a { overflow-wrap: anywhere; }
+body.art:not(.sv-hbr) .hero-wrap p.auteur a { color: var(--muted); }
+@media print { body.art .hero-wrap p.auteur .auteur-photo { width: 15mm; height: 15mm; } }
+
 /* Impression des articles (hors étude « souveraineté », qui a sa propre feuille) : l'adresse de contact de l'auteur sur la première page et en pied de page. */
 @media print {
   @page { @bottom-center { content: "Frédéric Atlan · frederic.atlan@datarefiners.com"; font: 600 7pt "Helvetica Neue", Arial, sans-serif; color: #555; } }
-  body.art:not(.sv-hbr) .hero-wrap::after { content: "Frédéric Atlan · frederic.atlan@datarefiners.com"; display: block; grid-column: 1 / -1; margin-top: 0.6rem; font: 600 10pt "Helvetica Neue", Arial, sans-serif; color: #7b8799; }
 }
