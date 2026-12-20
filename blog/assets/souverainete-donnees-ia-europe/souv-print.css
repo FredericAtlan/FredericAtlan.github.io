@@ -174,3 +174,15 @@ body.art.sv-hbr .sv-bulle[open] > summary { font-size: 11pt; color: #111; break-
 body.art.sv-hbr .table-defile:has(+ .sv-suite) .sv-table th, body.art.sv-hbr .table-defile:has(+ .sv-suite) .sv-table td { padding-top: 0.14rem; padding-bottom: 0.14rem; }
 /* Sur papier, les renvois de sources doivent rester lisibles */
 body.art.sv-hbr .article-main .sv-ref { font-size: 7pt; color: #3f4348; border-color: #b9b7b0; }
+
+/* ----- Version courte (bouton « PDF version courte ») : texte principal, glossaire et sources les plus citées ----- */
+html.sv-court body.art.sv-hbr #annexes, html.sv-court body.art.sv-hbr #annexe, html.sv-court body.art.sv-hbr section[id^="compagne-"],
+html.sv-court body.art.sv-hbr .sv-exemple-detail, html.sv-court body.art.sv-hbr .sv-sim, html.sv-court body.art.sv-hbr #bibliographie,
+html.sv-court body.art.sv-hbr .sv-toc-print li.sv-toc-print-sous, html.sv-court body.art.sv-hbr .sv-toc-print li:has(a[href="#annexes"]) { display: none !important; }
+html.sv-court body.art.sv-hbr .sv-court-note { font: 9pt/1.4 -apple-system, "Helvetica Neue", Arial, sans-serif; color: #444; margin: 0 0 1rem; text-align: left; text-indent: 0; }
+html.sv-court body.art.sv-hbr .sv-refs-courtes ol { margin: 0; padding-left: 1.3rem; }
+html.sv-court body.art.sv-hbr .sv-refs-courtes li { margin: 0 0 0.55rem; font-size: 8.5pt; line-height: 1.35; break-inside: avoid; }
+html.sv-court body.art.sv-hbr .sv-refs-courtes li p { margin: 0.1rem 0 0; text-align: left; text-indent: 0; overflow-wrap: anywhere; }
+/* Sans objet dans la version courte : légende des pastilles de la bibliographie, mode d'emploi d'un simulateur non reproduit */
+html.sv-court body.art.sv-hbr .sv-legende-preuve,
+html.sv-court body.art.sv-hbr p:has(+ ol + #simulateur-finops), html.sv-court body.art.sv-hbr ol:has(+ #simulateur-finops) { display: none !important; }

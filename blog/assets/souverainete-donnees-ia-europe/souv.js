@@ -426,12 +426,70 @@
       document.querySelectorAll("details").forEach(function (d) { if (!d.open) { d.open = true; ouverts.push(d); } });
       document.querySelectorAll("img[loading=lazy]").forEach(function (i) { i.loading = "eager"; });
     }
-    function restaurer() { ouverts.forEach(function (d) { d.open = false; }); ouverts = []; }
+    function restaurer() { ouverts.forEach(function (d) { d.open = false; }); ouverts = []; versionLongue(); }
+    /* Version courte : texte principal, glossaire et sources les plus citées ; sans annexes, détails repliés ni bibliographie complète.
+       Les masquages sont dans souv-print.css (html.sv-court) ; ici, on ajoute ce qui n'existe que dans cette version. */
+    function versionLongue() {
+      document.documentElement.classList.remove("sv-court");
+      document.querySelectorAll(".sv-court-ajout").forEach(function (n) { n.remove(); });
+    }
+    function versionCourte() {
+      document.documentElement.classList.add("sv-court");
+      var canon = document.querySelector('link[rel="canonical"]');
+      var avis = el("p", { class: "sv-court-ajout sv-court-note", text: t("Version courte. Les annexes, les fiches de lecture et la bibliographie complète sont dans la version en ligne : ", "Short version. The appendices, reading notes and full bibliography are in the online version: ") + (canon ? canon.href : location.href) });
+      var sommaire = document.querySelector(".sv-toc-print-titre");
+      if (sommaire) sommaire.parentNode.insertBefore(avis, sommaire.nextSibling);
+      var piliers = document.querySelector(".sv-bib-piliers"), biblio = document.getElementById("bibliographie");
+      if (!piliers || !biblio) return;
+      var liste = el("ol");
+      piliers.querySelectorAll('a[href^="#ref-"]').forEach(function (a) {
+        var fiche = document.getElementById(a.getAttribute("href").slice(1));
+        if (!fiche) return;
+        var item = el("li", {}, [el("strong", { text: a.querySelector("strong").textContent })]);
+        // référence complète et adresse, pour la retrouver en ligne
+        fiche.querySelectorAll(".sv-src-corps > p:not([class])").forEach(function (p) { item.appendChild(p.cloneNode(true)); });
+        liste.appendChild(item);
+      });
+      biblio.parentNode.insertBefore(el("div", { class: "sv-court-ajout sv-refs-courtes" }, [el("h3", { text: piliers.querySelector("h3").textContent }), liste]), biblio);
+    }
     window.addEventListener("beforeprint", preparer);
     window.addEventListener("afterprint", restaurer);
-    boutons.forEach(function (b) {
+    /* window.print() photographie la page sans attendre : au clic, on charge d'abord les images différées (15 s au plus). */
+    var enAttente = false;
+    var tous = [];
+    function signaler(oui) {
+      enAttente = oui;
+      tous.forEach(function (b) { b.style.opacity = oui ? "0.5" : ""; b.style.cursor = oui ? "progress" : ""; b.setAttribute("aria-busy", oui); });
+    }
+    function imprimer(courte) {
+      if (enAttente) return;
+      versionLongue();
+      if (courte) versionCourte();
+      var attentes = [];
+      Array.prototype.forEach.call(document.images, function (i) {
+        i.loading = "eager";
+        if (!i.complete) attentes.push(new Promise(function (fini) {
+          i.addEventListener("load", fini, { once: true });
+          i.addEventListener("error", fini, { once: true });
+        }));
+      });
+      if (!attentes.length) { window.print(); return; }
+      signaler(true);
+      Promise.race([Promise.all(attentes), new Promise(function (fini) { setTimeout(fini, 15000); })])
+        .then(function () { signaler(false); window.print(); });
+    }
+    function brancher(b, courte) {
+      tous.push(b);
       b.hidden = false;
-      b.addEventListener("click", function (e) { e.preventDefault(); window.print(); });
+      b.addEventListener("click", function (e) { e.preventDefault(); imprimer(courte); });
+    }
+    // à côté de chaque bouton d'export, son jumeau « version courte »
+    boutons.forEach(function (b) {
+      var court = b.cloneNode(true), libelle = court.querySelector("span") || court;
+      libelle.textContent = t("PDF version courte", "Short PDF");
+      b.parentNode.insertBefore(court, b.nextSibling);
+      brancher(b, false);
+      brancher(court, true);
     });
   })();
 
