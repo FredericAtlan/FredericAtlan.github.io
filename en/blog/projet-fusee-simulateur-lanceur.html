@@ -51,7 +51,7 @@
     "@type": "BlogPosting",
     "headline": "Lift off, fly back, land: a full Falcon 9 in your browser",
     "datePublished": "2026-12-14",
-    "dateModified": "2026-12-19",
+    "dateModified": "2026-12-20",
     "author": {
       "@type": "Person",
       "name": "Frédéric Atlan",
@@ -92,7 +92,7 @@
     <div class="meta-row">
       <a class="meta-kicker" href="/en/?t=physics">Modeling</a>
       <a class="meta-kicker" href="/en/?t=architecture">Architecture</a>
-      <span class="meta-date">December 14, 2026 · updated December 19</span>
+      <span class="meta-date">December 14, 2026 · updated December 20</span>
       <span class="fz-en-cours">In progress</span>
     </div>
 
@@ -379,7 +379,7 @@
         <figure class="fz-shot">
           <div class="fz-frame">
             <div class="fz-bar"><i></i><i></i><i></i><span>tuning bench · kp × kd gain map</span></div>
-            <a class="fz-zoom" href="/blog/assets/projet-fusee-simulateur-lanceur/img/en-banc-carte.webp" target="_blank" rel="noopener" title="Enlarge the image (opens in a new tab)"><img src="/blog/assets/projet-fusee-simulateur-lanceur/img/en-banc-carte.webp" width="2200" height="501" alt="kp by kd gain map for the micro-launcher: out of 49 tunings, 4 compliant in green, 40 fragile in amber, 5 that tumble in red." loading="lazy" decoding="async" /></a>
+            <a class="fz-zoom" href="/blog/assets/projet-fusee-simulateur-lanceur/img/en-banc-carte.webp" target="_blank" rel="noopener" title="Enlarge the image (opens in a new tab)"><img src="/blog/assets/projet-fusee-simulateur-lanceur/img/en-banc-carte.webp" width="2088" height="713" alt="kp by kd gain map for the micro-launcher: out of 49 tunings, 4 compliant in green, 40 fragile in amber, 5 that tumble in red." loading="lazy" decoding="async" /></a>
           </div>
           <figcaption><strong>The gain map.</strong> The liftoff is replayed for 49 (kp, kd) pairs. Measured result: <strong>4 compliant, 40 fragile, 5 that tumble</strong>. The all-compliant zone is narrow; the rest flies with no margin.</figcaption>
         </figure>
@@ -503,7 +503,7 @@
         <p>
           The project starts from a lesson learned with its first prototypes (reported): a 3D cockpit that embeds its own equations ends up drifting away
           from the computation bench. The current architecture does the opposite. The <strong>packages</strong>
-          (<code class="eq-inline">packages/</code>, about 26,000 lines of TypeScript, counted on December&nbsp;14) carry all the physics,
+          (<code class="eq-inline">packages/</code>, about 26,000 lines of TypeScript, counted on December&nbsp;20) carry all the physics,
           control and analysis. The <strong>views</strong> (<code class="eq-inline">apps/</code>) only call those packages and display.
         </p>
 
@@ -539,14 +539,14 @@
 
         <div class="table-defile">
           <table class="eq-table">
-            <caption>The five packages (TypeScript source lines counted on December 14, tests excluded)</caption>
+            <caption>The five packages (TypeScript source lines counted on December 20, tests excluded)</caption>
             <thead><tr><th>Package</th><th>Role</th><th class="num">Lines</th></tr></thead>
             <tbody>
-              <tr><th><code class="eq-inline">specs</code></th><td>Typed contracts in SI units, data validation</td><td class="num">1,107</td></tr>
-              <tr><th><code class="eq-inline">kernel</code></th><td>6-DOF kernel: atmosphere, aerodynamics, bending, propellant slosh, actuator, wind, Earth rotation, landing</td><td class="num">5,774</td></tr>
-              <tr><th><code class="eq-inline">gnc</code></th><td>Control and guidance laws, interchangeable</td><td class="num">2,696</td></tr>
-              <tr><th><code class="eq-inline">analysis</code></th><td>Stability margins, tuning bench, verification checks, campaigns</td><td class="num">15,641</td></tr>
-              <tr><th><code class="eq-inline">cli</code></th><td>Verification and campaigns on the command line</td><td class="num">836</td></tr>
+              <tr><th><code class="eq-inline">specs</code></th><td>Typed contracts in SI units, data validation</td><td class="num">1,113</td></tr>
+              <tr><th><code class="eq-inline">kernel</code></th><td>6-DOF kernel: atmosphere, aerodynamics, bending, propellant slosh, actuator, wind, Earth rotation, landing</td><td class="num">5,778</td></tr>
+              <tr><th><code class="eq-inline">gnc</code></th><td>Control and guidance laws, interchangeable</td><td class="num">2,701</td></tr>
+              <tr><th><code class="eq-inline">analysis</code></th><td>Stability margins, tuning bench, verification checks, campaigns</td><td class="num">15,678</td></tr>
+              <tr><th><code class="eq-inline">cli</code></th><td>Verification and campaigns on the command line</td><td class="num">893</td></tr>
             </tbody>
           </table>
         </div>
@@ -594,8 +594,7 @@
 
         <p>
           <strong>What the method did not catch.</strong> While translating the interface, a local variable shadowed the
-          translation function: the cockpit’s return modes crashed and no test saw it, because the interface has no
-          automated test. And the “PID or network” step called two functions that had never been written. Both were found
+          translation function: the cockpit’s return modes crashed and no test saw it, because the interface had no automated test at the time (since version 0.3.3, a test opens every page in French and English and blocks publication on error). And the “PID or network” step called two functions that had never been written. Both were found
           by running the application, then fixed. Agents checking other agents replace neither a test nor an independent
           review.
         </p>
@@ -606,9 +605,8 @@
         <h2>Verifying: what can be recomputed</h2>
 
         <p>
-          The scale of the work comes down to a few figures. The repository received <strong>185 commits from December 6 to 19
-          days</strong> (from December 6 to 14, counted in the git history), and its knowledge base holds
-          <strong>93 numbered notes</strong>: one per verification, decision or audit. Each physics was taken up one by one,
+          The scale of the work comes down to a few figures. The repository received <strong>193 commits from December 6 to 19</strong> (counted in the git history), and its knowledge base holds
+          <strong>95 numbered notes</strong>: one per verification, decision or audit. Each physics was taken up one by one,
           with the same method: read the code and the sources, verify independently, add an ON/OFF switch, give an honest status.
         </p>
         <p>
@@ -635,15 +633,15 @@
 
         <div class="table-defile">
           <table class="eq-table">
-            <caption>What I reran on December 19, on the project’s latest commit</caption>
+            <caption>What I reran on December 20, on the project’s latest commit (version 0.3.4)</caption>
             <thead><tr><th>Check</th><th>Result</th></tr></thead>
             <tbody>
               <tr class="is-ok"><th>Type check (<code class="eq-inline">npm run typecheck</code>)</th><td>No errors</td></tr>
-              <tr class="is-ok"><th>Automated tests (<code class="eq-inline">vitest</code>)</th><td>290 tests pass, 20 files (about 2 min 40 s on a laptop; the tool also reports 3 timeouts between its processes, with no failing test)</td></tr>
-              <tr class="is-ok"><th>Registered checks</th><td>132 in the latest commit (the online demo shows 130, the README announces 120: the project’s figures are not yet aligned)</td></tr>
-              <tr class="is-ok"><th>Full recompute on the online demo</th><td>Rerun on December 18: 128 checks passed, 2 known defects (checks exposing an already documented defect), 0 failure, out of 130</td></tr>
+              <tr class="is-ok"><th>Automated tests (<code class="eq-inline">vitest</code>)</th><td>292 tests pass, 21 files (about 2 min 20 s on a laptop; the tool also reports 3 timeouts between its processes, with no failing test)</td></tr>
+              <tr class="is-ok"><th>Checks shown</th><td>130 on the online demo, the same figure as in the README and the guide</td></tr>
+              <tr class="is-ok"><th>Full recompute on the online demo</th><td>Rerun on December 20: 128 checks passed, 2 known defects (checks exposing an already documented defect), 0 failure, out of 130</td></tr>
               <tr class="is-ok"><th>Public demo</th><td>December 19: the bench computes a compliant liftoff (26.3&nbsp;km) and the phone version runs its simulation, with no error</td></tr>
-              <tr class="is-ok"><th>End-to-end CLI test (<code class="eq-inline">e2e-batch</code>)</th><td>6 scenarios out of 6 pass (liftoff and return of both vehicles, 3.5 s)</td></tr>
+              <tr class="is-ok"><th>End-to-end CLI test (<code class="eq-inline">e2e-batch</code>)</th><td>6 scenarios out of 6 pass (liftoff and return of both vehicles, 3.4 s)</td></tr>
             </tbody>
           </table>
         </div>
@@ -669,7 +667,7 @@
               <tr><th>“Convex” landing law</th><td>Independent audit: its plan brings nothing measurable (same touchdowns without it). The gain comes from a terminal gate. It was to be renamed.</td><td>Reported</td></tr>
               <tr><th>Neural-network controller</th><td>Seeded, it is a classical law encoded by hand in the weights, with no gain over the classical controller. Trained, it can be measured.</td><td>Measured since (<a href="#reseau">section 06</a>)</td></tr>
               <tr><th>Controller notch filter</th><td>Ineffective on half of the RK4 integrator weights, caught by an independent review.</td><td>Fixed (reported)</td></tr>
-              <tr><th>Margins on the launch pad</th><td>A CLI “PASS” was hiding near-zero margins (high gain 1.21&nbsp;dB, phase 4.8°).</td><td>Flagged by the audit (reported)</td></tr>
+              <tr><th>Margins on the launch pad</th><td>A CLI “PASS” was hiding near-zero margins (high gain 1.21&nbsp;dB, phase 4.8°).</td><td>Flagged by the audit. Since 0.3.1 the command line shows it as “stable, margins below criteria”; the margins are still below the criteria (reported)</td></tr>
               <tr><th>Micro-launcher landing in wind</th><td>Negative result: beyond ±2&nbsp;m/s of wind, the final braking cannot make up the drift of an 80&nbsp;s fall. It is not a tuning defect but an authority limit; the limit is kept and declared.</td><td>Measured by the project (reported)</td></tr>
             </tbody>
           </table>
@@ -799,9 +797,8 @@
         <ol class="roadmap">
           <li class="spot-card"><span class="road-rank">P1</span><div class="road-body"><strong>Confront with measurements.</strong><span>Source first the three hypotheses that matter: servo bandwidth, sensor delay, bending frequency.</span></div></li>
           <li class="spot-card"><span class="road-rank">P2</span><div class="road-body"><strong>Test the network on unseen cases.</strong><span>Landing has been tested on 40 of them; engine failures and ascent remain, to be compared with the classical laws.</span></div></li>
-          <li class="spot-card"><span class="road-rank">P3</span><div class="road-body"><strong>Align the project’s figures.</strong><span>The number of checks (120, 123, 130 or 132 depending on where you look) must be the same everywhere.</span></div></li>
-          <li class="spot-card"><span class="road-rank">P4</span><div class="road-body"><strong>A full 3D landing.</strong><span>The current landing is planar; extend it to the 6-DOF kernel with stage separation and boostback.</span></div></li>
-          <li class="spot-card"><span class="road-rank">P5</span><div class="road-body"><strong>Launch-pad clamps in the 6-DOF kernel.</strong><span>They exist in a dedicated module, not yet in the full kernel.</span></div></li>
+          <li class="spot-card"><span class="road-rank">P3</span><div class="road-body"><strong>A full 3D landing.</strong><span>The current landing is planar; extend it to the 6-DOF kernel with stage separation and boostback.</span></div></li>
+          <li class="spot-card"><span class="road-rank">P4</span><div class="road-body"><strong>Launch-pad clamps in the 6-DOF kernel.</strong><span>They exist in a dedicated module, not yet in the full kernel.</span></div></li>
         </ol>
         <p class="cta-row">
           <a class="btn btn-primary" href="#vol">Back to the flight ↑</a>

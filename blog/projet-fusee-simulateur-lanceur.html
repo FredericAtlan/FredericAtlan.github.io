@@ -51,7 +51,7 @@
     "@type": "BlogPosting",
     "headline": "Décoller, retourner, se poser : un Falcon 9 complet dans votre navigateur",
     "datePublished": "2026-12-14",
-    "dateModified": "2026-12-19",
+    "dateModified": "2026-12-20",
     "author": {
       "@type": "Person",
       "name": "Frédéric Atlan",
@@ -92,7 +92,7 @@
     <div class="meta-row">
       <a class="meta-kicker" href="/?t=physics">Modélisation</a>
       <a class="meta-kicker" href="/?t=architecture">Architecture</a>
-      <span class="meta-date">14 décembre 2026 · mis à jour le 19</span>
+      <span class="meta-date">14 décembre 2026 · mis à jour le 20</span>
       <span class="fz-en-cours">En cours</span>
     </div>
 
@@ -508,7 +508,7 @@
         <p>
           Le projet part d’une leçon tirée de ses premiers prototypes (annoncé)&nbsp;: un cockpit 3D qui embarque ses propres équations
           finit par diverger du banc de calcul. L’architecture actuelle fait l’inverse. Les <strong>paquets</strong>
-          (<code class="eq-inline">packages/</code>, environ 26&nbsp;000 lignes de TypeScript, comptées le 14&nbsp;décembre) portent toute la physique, le pilotage et l’analyse. Les <strong>vues</strong>
+          (<code class="eq-inline">packages/</code>, environ 26&nbsp;000 lignes de TypeScript, comptées le 20&nbsp;décembre) portent toute la physique, le pilotage et l’analyse. Les <strong>vues</strong>
           (<code class="eq-inline">apps/</code>) ne font qu’appeler ces paquets et afficher.
         </p>
 
@@ -544,14 +544,14 @@
 
         <div class="table-defile">
           <table class="eq-table">
-            <caption>Les cinq paquets (lignes de code source TypeScript comptées le 14 décembre, hors tests)</caption>
+            <caption>Les cinq paquets (lignes de code source TypeScript comptées le 20 décembre, hors tests)</caption>
             <thead><tr><th>Paquet</th><th>Rôle</th><th class="num">Lignes</th></tr></thead>
             <tbody>
-              <tr><th><code class="eq-inline">specs</code></th><td>Contrats typés en unités SI, validation des données</td><td class="num">1&nbsp;107</td></tr>
-              <tr><th><code class="eq-inline">kernel</code></th><td>Noyau 6-DOF&nbsp;: atmosphère, aérodynamique, flexion, ballottement, actionneur, vent, rotation de la Terre, retour</td><td class="num">5&nbsp;774</td></tr>
-              <tr><th><code class="eq-inline">gnc</code></th><td>Lois de pilotage et de guidage, interchangeables</td><td class="num">2&nbsp;696</td></tr>
-              <tr><th><code class="eq-inline">analysis</code></th><td>Marges de stabilité, banc de réglage, épreuves de vérification, campagnes</td><td class="num">15&nbsp;641</td></tr>
-              <tr><th><code class="eq-inline">cli</code></th><td>Vérification et campagnes en ligne de commande</td><td class="num">836</td></tr>
+              <tr><th><code class="eq-inline">specs</code></th><td>Contrats typés en unités SI, validation des données</td><td class="num">1&nbsp;113</td></tr>
+              <tr><th><code class="eq-inline">kernel</code></th><td>Noyau 6-DOF&nbsp;: atmosphère, aérodynamique, flexion, ballottement, actionneur, vent, rotation de la Terre, retour</td><td class="num">5&nbsp;778</td></tr>
+              <tr><th><code class="eq-inline">gnc</code></th><td>Lois de pilotage et de guidage, interchangeables</td><td class="num">2&nbsp;701</td></tr>
+              <tr><th><code class="eq-inline">analysis</code></th><td>Marges de stabilité, banc de réglage, épreuves de vérification, campagnes</td><td class="num">15&nbsp;678</td></tr>
+              <tr><th><code class="eq-inline">cli</code></th><td>Vérification et campagnes en ligne de commande</td><td class="num">893</td></tr>
             </tbody>
           </table>
         </div>
@@ -601,7 +601,7 @@
         <p>
           <strong>Ce que la méthode n’a pas attrapé.</strong> En traduisant l’interface, une variable locale a masqué la
           fonction de traduction&nbsp;: les modes Retour du cockpit plantaient sans qu’aucun test ne le voie, parce que
-          l’interface n’a pas de test automatique. Et l’étape «&nbsp;PID ou réseau&nbsp;» appelait deux fonctions jamais
+          l’interface n’avait alors aucun test automatique (depuis la version 0.3.3, un test ouvre chaque page en français et en anglais et bloque la publication en cas d’erreur). Et l’étape «&nbsp;PID ou réseau&nbsp;» appelait deux fonctions jamais
           écrites. Les deux ont été trouvés en faisant tourner l’application, puis corrigés. Des agents qui vérifient
           d’autres agents ne remplacent ni un test, ni une revue indépendante.
         </p>
@@ -612,9 +612,8 @@
         <h2>Vérifier&nbsp;: ce qui se recalcule</h2>
 
         <p>
-          L’ampleur du travail se mesure en peu de chiffres. Le dépôt a reçu <strong>185 commits du 6 au 19 décembre</strong>
-          (du 6 au 14&nbsp;décembre, comptés dans l’historique git), et sa base de connaissance compte
-          <strong>93 fiches numérotées</strong>&nbsp;: une par vérification, décision ou audit. Chaque physique a été reprise
+          L’ampleur du travail se mesure en peu de chiffres. Le dépôt a reçu <strong>193 commits du 6 au 19 décembre</strong> (comptés dans l’historique git), et sa base de connaissance compte
+          <strong>95 fiches numérotées</strong>&nbsp;: une par vérification, décision ou audit. Chaque physique a été reprise
           une à une, avec la même méthode&nbsp;: lire le code et les sources, vérifier indépendamment, poser un interrupteur
           ON/OFF, donner un statut honnête.
         </p>
@@ -643,15 +642,15 @@
 
         <div class="table-defile">
           <table class="eq-table">
-            <caption>Ce que j’ai relancé le 19 décembre, sur le dernier commit du projet</caption>
+            <caption>Ce que j’ai relancé le 20 décembre, sur le dernier commit du projet (version 0.3.4)</caption>
             <thead><tr><th>Contrôle</th><th>Résultat</th></tr></thead>
             <tbody>
               <tr class="is-ok"><th>Vérification des types (<code class="eq-inline">npm run typecheck</code>)</th><td>Aucune erreur</td></tr>
-              <tr class="is-ok"><th>Tests automatiques (<code class="eq-inline">vitest</code>)</th><td>290 tests passent, 20 fichiers (environ 2 min 40 s sur un portable&nbsp;; l’outil signale aussi 3 erreurs de délai entre ses processus, sans test en échec)</td></tr>
-              <tr class="is-ok"><th>Épreuves enregistrées</th><td>132 dans le dernier commit (la démo en ligne en affiche 130, le README en annonce 120&nbsp;: les chiffres du projet ne sont pas encore alignés)</td></tr>
-              <tr class="is-ok"><th>Recalcul complet dans la démo en ligne</th><td>Relancé le 18 décembre&nbsp;: 128 épreuves réussies, 2 défauts connus (épreuves qui exposent un défaut déjà documenté), 0 échec, sur 130</td></tr>
+              <tr class="is-ok"><th>Tests automatiques (<code class="eq-inline">vitest</code>)</th><td>292 tests passent, 21 fichiers (environ 2 min 20 s sur un portable&nbsp;; l’outil signale aussi 3 erreurs de délai entre ses processus, sans test en échec)</td></tr>
+              <tr class="is-ok"><th>Épreuves affichées</th><td>130 sur la démo en ligne, le même chiffre que dans le README et le guide</td></tr>
+              <tr class="is-ok"><th>Recalcul complet dans la démo en ligne</th><td>Relancé le 20 décembre&nbsp;: 128 épreuves réussies, 2 défauts connus (épreuves qui exposent un défaut déjà documenté), 0 échec, sur 130</td></tr>
               <tr class="is-ok"><th>Démo publique</th><td>Le 19 décembre&nbsp;: le banc calcule un décollage conforme (26,3&nbsp;km) et la version téléphone lance sa simulation, sans erreur</td></tr>
-              <tr class="is-ok"><th>Test de bout en bout du CLI (<code class="eq-inline">e2e-batch</code>)</th><td>6 scénarios sur 6 réussis (décollage et retour des deux appareils, 3,5 s)</td></tr>
+              <tr class="is-ok"><th>Test de bout en bout du CLI (<code class="eq-inline">e2e-batch</code>)</th><td>6 scénarios sur 6 réussis (décollage et retour des deux appareils, 3,4 s)</td></tr>
             </tbody>
           </table>
         </div>
@@ -677,7 +676,7 @@
               <tr><th>Loi d’atterrissage « convexe »</th><td>Audit indépendant&nbsp;: son plan n’apporte rien de mesurable (mêmes poses sans lui). Le gain vient d’une porte terminale. Elle devait être renommée.</td><td>Annoncé</td></tr>
               <tr><th>Réseau de neurones de pilotage</th><td>Amorcé, c’est une loi classique encodée à la main dans les poids, sans gain sur le régulateur classique. Entraîné, il se mesure.</td><td>Mesuré depuis (<a href="#reseau">section 06</a>)</td></tr>
               <tr><th>Coupe-bande du régulateur</th><td>Inefficace sur la moitié des poids de l’intégrateur RK4, détecté par une revue indépendante.</td><td>Corrigé (annoncé)</td></tr>
-              <tr><th>Marges au pas de tir</th><td>Un « PASS » du CLI masquait des marges quasi nulles (gain haut 1,21&nbsp;dB, phase 4,8°).</td><td>Relevé par l’audit (annoncé)</td></tr>
+              <tr><th>Marges au pas de tir</th><td>Un « PASS » du CLI masquait des marges quasi nulles (gain haut 1,21&nbsp;dB, phase 4,8°).</td><td>Relevé par l’audit. Depuis la 0.3.1, la ligne de commande l’affiche «&nbsp;stable, marges sous critères&nbsp;»&nbsp;; les marges restent sous les critères (annoncé)</td></tr>
               <tr><th>Retour du micro-lanceur au vent</th><td>Résultat négatif&nbsp;: au-delà de ±2&nbsp;m/s de vent, le freinage final ne peut pas rattraper la dérive d’une chute de 80&nbsp;s. Ce n’est pas un défaut de réglage mais une limite d’autorité&nbsp;; la limite est maintenue et déclarée.</td><td>Mesuré par le projet (annoncé)</td></tr>
             </tbody>
           </table>
@@ -808,9 +807,8 @@
         <ol class="roadmap">
           <li class="spot-card"><span class="road-rank">P1</span><div class="road-body"><strong>Confronter à des mesures.</strong><span>Sourcer d’abord les trois hypothèses qui comptent&nbsp;: bande passante du servo, retard du capteur, fréquence de flexion.</span></div></li>
           <li class="spot-card"><span class="road-rank">P2</span><div class="road-body"><strong>Tester le réseau sur des cas jamais vus.</strong><span>L’atterrissage l’a été sur 40 cas&nbsp;; restent les pannes moteur et la montée, à comparer avec les lois classiques.</span></div></li>
-          <li class="spot-card"><span class="road-rank">P3</span><div class="road-body"><strong>Aligner les chiffres du projet.</strong><span>Le nombre d’épreuves (120, 123, 130 ou 132 selon l’endroit) doit être le même partout.</span></div></li>
-          <li class="spot-card"><span class="road-rank">P4</span><div class="road-body"><strong>Un retour 3D complet.</strong><span>Le retour actuel est plan&nbsp;; l’étendre au noyau 6-DOF avec séparation d’étage et boostback.</span></div></li>
-          <li class="spot-card"><span class="road-rank">P5</span><div class="road-body"><strong>Les pinces du pas de tir dans le noyau 6-DOF.</strong><span>Elles existent dans un module dédié, pas encore dans le noyau complet.</span></div></li>
+          <li class="spot-card"><span class="road-rank">P3</span><div class="road-body"><strong>Un retour 3D complet.</strong><span>Le retour actuel est plan&nbsp;; l’étendre au noyau 6-DOF avec séparation d’étage et boostback.</span></div></li>
+          <li class="spot-card"><span class="road-rank">P4</span><div class="road-body"><strong>Les pinces du pas de tir dans le noyau 6-DOF.</strong><span>Elles existent dans un module dédié, pas encore dans le noyau complet.</span></div></li>
         </ol>
         <p class="cta-row">
           <a class="btn btn-primary" href="#vol">Revoir le vol ↑</a>
