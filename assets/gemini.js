@@ -141,3 +141,81 @@
     else if (e.key === "Enter") { e.preventDefault(); lancer(actif); }
   });
 })();
+
+/* Changement de langue (FR ↔ EN) : rester à l'endroit où l'on lit.
+   Les deux versions ont la même structure : on retient la section (son id), le rang du bloc lu dans cette
+   section et la part déjà passée, plutôt qu'une hauteur en pixels (le texte n'a pas la même longueur). */
+(function () {
+  "use strict";
+  var CLE = "gx-langue";
+  var BLOCS = "h1,h2,h3,h4,p,li,figure,table,pre,blockquote,summary,.gx-card";
+  var principal = document.querySelector("main") || document.body;
+  function chemin(p) { return p.replace(/index\.html$/, ""); }
+  function bordHaut() {
+    var h = document.querySelector(".site-header");
+    return h ? Math.max(0, h.getBoundingClientRect().bottom) : 0;
+  }
+  function lire() {
+    if (window.scrollY < 40) return null;              // en haut de page : on y reste
+    var haut = bordHaut(), blocs = principal.querySelectorAll(BLOCS), bloc = null, i;
+    for (i = 0; i < blocs.length; i++) {
+      if (bloc && !bloc.contains(blocs[i])) break;
+      var r = blocs[i].getBoundingClientRect();
+      if (r.height > 0 && r.bottom > haut + 8 && window.getComputedStyle(blocs[i]).position !== "fixed") bloc = blocs[i];
+    }
+    if (!bloc) return null;
+    var section = bloc.parentElement.closest("[id]");
+    if (!section || !principal.contains(section)) section = principal;
+    var rect = bloc.getBoundingClientRect(), ouverts = [];
+    principal.querySelectorAll("details").forEach(function (d, n) { if (d.open) ouverts.push(n); });
+    return {
+      section: section === principal ? "" : section.id,
+      rang: Array.prototype.indexOf.call(section.querySelectorAll(BLOCS), bloc),
+      ecart: rect.top - haut,                          // > 0 : le bloc commence sous l'en-tête
+      part: (haut - rect.top) / rect.height,           // > 0 : part du bloc déjà passée
+      ouverts: ouverts
+    };
+  }
+  document.addEventListener("click", function (e) {
+    var lien = e.target.closest && e.target.closest(".nav-lang a");
+    if (!lien || lien.getAttribute("aria-current") === "true") return;
+    try {
+      var lieu = lire();
+      if (!lieu) return sessionStorage.removeItem(CLE);
+      lieu.vers = chemin(new URL(lien.href, window.location.href).pathname);
+      sessionStorage.setItem(CLE, JSON.stringify(lieu));
+    } catch (err) { /* stockage refusé : le lien fonctionne comme avant */ }
+  });
+
+  var lieu = null;
+  try {
+    lieu = JSON.parse(sessionStorage.getItem(CLE));
+    if (!lieu || lieu.vers !== chemin(window.location.pathname)) return;
+    sessionStorage.removeItem(CLE);
+  } catch (err) { return; }
+
+  /* sections affichées d'emblée : leur animation d'apparition décalerait le texte après le replacement */
+  principal.querySelectorAll('section[data-spy="true"]').forEach(function (s) {
+    s.style.transition = "none";
+    s.classList.add("visible");
+  });
+  var volets = principal.querySelectorAll("details");
+  lieu.ouverts.forEach(function (n) { if (volets[n]) volets[n].open = true; });
+  function placer() {
+    var section = (lieu.section && document.getElementById(lieu.section)) || principal;
+    var bloc = section.querySelectorAll(BLOCS)[lieu.rang] || section;
+    var rect = bloc.getBoundingClientRect();
+    var decalage = lieu.part > 0 ? -lieu.part * rect.height : lieu.ecart;
+    window.scrollTo({ top: window.scrollY + rect.top - bordHaut() - decalage, behavior: "instant" });
+  }
+  /* Les images et les polices arrivent après coup et déplacent le texte : on replace pendant le chargement,
+     jusqu'au premier geste du lecteur. */
+  var fini = false, veille = window.ResizeObserver ? new ResizeObserver(function () { if (!fini) placer(); }) : null;
+  function lacher() { fini = true; if (veille) veille.disconnect(); }
+  ["wheel", "touchstart", "keydown", "mousedown"].forEach(function (t) {
+    window.addEventListener(t, lacher, { once: true, passive: true });
+  });
+  placer();
+  if (veille) veille.observe(document.body);
+  window.addEventListener("load", function () { if (!fini) placer(); window.setTimeout(lacher, 1500); });
+})();
