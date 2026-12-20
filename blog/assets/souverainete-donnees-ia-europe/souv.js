@@ -421,24 +421,41 @@
     var boutons = document.querySelectorAll(".js-export-pdf");
     if (!boutons.length || !window.print) return;
     var ouverts = [];
+    var canon = document.querySelector('link[rel="canonical"]'), adresse = canon ? canon.href : location.href.split("#")[0];
+    function avecLien(balise, classe, texte) {
+      return el(balise, { class: classe }, [texte, el("a", { href: adresse, text: adresse })]);
+    }
+    function retirerLienEnLigne() { document.querySelectorAll(".sv-lien-enligne").forEach(function (n) { n.remove(); }); }
     function preparer() {
+      // en première page, complet comme court : où lire l'article en ligne
+      retirerLienEnLigne();
+      var tete = document.querySelector(".hero-wrap");
+      if (tete) tete.appendChild(avecLien("p", "sv-lien-enligne", (document.documentElement.classList.contains("sv-court") ? t("Version courte. ", "Short version. ") : "") + t("Article complet en ligne : ", "Full article online: ")));
       ouverts = [];
       document.querySelectorAll("details").forEach(function (d) { if (!d.open) { d.open = true; ouverts.push(d); } });
       document.querySelectorAll("img[loading=lazy]").forEach(function (i) { i.loading = "eager"; });
     }
-    function restaurer() { ouverts.forEach(function (d) { d.open = false; }); ouverts = []; versionLongue(); }
-    /* Version courte : texte principal, glossaire et sources les plus citées ; sans annexes, détails repliés ni bibliographie complète.
+    function restaurer() { ouverts.forEach(function (d) { d.open = false; }); ouverts = []; retirerLienEnLigne(); versionLongue(); }
+    /* Version courte : texte principal et sources les plus citées ; sans glossaire, annexes, détails repliés ni bibliographie complète.
        Les masquages sont dans souv-print.css (html.sv-court) ; ici, on ajoute ce qui n'existe que dans cette version. */
+    var renumerotes = [];
     function versionLongue() {
       document.documentElement.classList.remove("sv-court");
       document.querySelectorAll(".sv-court-ajout").forEach(function (n) { n.remove(); });
+      renumerotes.forEach(function (r) { r[0].textContent = r[1]; });
+      renumerotes = [];
     }
     function versionCourte() {
       document.documentElement.classList.add("sv-court");
-      var canon = document.querySelector('link[rel="canonical"]');
-      var avis = el("p", { class: "sv-court-ajout sv-court-note", text: t("Version courte. Les annexes, les fiches de lecture et la bibliographie complète sont dans la version en ligne : ", "Short version. The appendices, reading notes and full bibliography are in the online version: ") + (canon ? canon.href : location.href) });
+      var avis = avecLien("p", "sv-court-ajout sv-court-note", t("Version courte. Les annexes, les fiches de lecture, le glossaire et la bibliographie complète sont dans la version en ligne : ", "Short version. The appendices, reading notes, glossary and full bibliography are in the online version: "));
       var sommaire = document.querySelector(".sv-toc-print-titre");
       if (sommaire) sommaire.parentNode.insertBefore(avis, sommaire.nextSibling);
+      // le glossaire est retiré : les sources prennent son numéro, au sommaire comme en tête de section
+      var numero = numSec("abreviations");
+      if (numero) document.querySelectorAll('#sources .sec-kicker, .sv-toc-print a[href="#sources"] .sv-toc-print-n').forEach(function (n) {
+        renumerotes.push([n, n.textContent]);
+        n.textContent = n.textContent.replace(/\d+/, numero);
+      });
       var piliers = document.querySelector(".sv-bib-piliers"), biblio = document.getElementById("bibliographie");
       if (!piliers || !biblio) return;
       var liste = el("ol");

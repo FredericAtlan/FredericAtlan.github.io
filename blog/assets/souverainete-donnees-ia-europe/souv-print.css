@@ -175,8 +175,9 @@ body.art.sv-hbr .table-defile:has(+ .sv-suite) .sv-table th, body.art.sv-hbr .ta
 /* Sur papier, les renvois de sources doivent rester lisibles */
 body.art.sv-hbr .article-main .sv-ref { font-size: 7pt; color: #3f4348; border-color: #b9b7b0; }
 
-/* ----- Version courte (bouton « PDF version courte ») : texte principal, glossaire et sources les plus citées ----- */
+/* ----- Version courte (bouton « PDF version courte ») : texte principal et sources les plus citées ----- */
 html.sv-court body.art.sv-hbr #annexes, html.sv-court body.art.sv-hbr #annexe, html.sv-court body.art.sv-hbr section[id^="compagne-"],
+html.sv-court body.art.sv-hbr #abreviations, html.sv-court body.art.sv-hbr .sv-toc-print li:has(a[href="#abreviations"]),
 html.sv-court body.art.sv-hbr .sv-exemple-detail, html.sv-court body.art.sv-hbr .sv-sim, html.sv-court body.art.sv-hbr #bibliographie,
 html.sv-court body.art.sv-hbr .sv-toc-print li.sv-toc-print-sous, html.sv-court body.art.sv-hbr .sv-toc-print li:has(a[href="#annexes"]) { display: none !important; }
 html.sv-court body.art.sv-hbr .sv-court-note { font: 9pt/1.4 -apple-system, "Helvetica Neue", Arial, sans-serif; color: #444; margin: 0 0 1rem; text-align: left; text-indent: 0; }
@@ -186,3 +187,14 @@ html.sv-court body.art.sv-hbr .sv-refs-courtes li p { margin: 0.1rem 0 0; text-a
 /* Sans objet dans la version courte : légende des pastilles de la bibliographie, mode d'emploi d'un simulateur non reproduit */
 html.sv-court body.art.sv-hbr .sv-legende-preuve,
 html.sv-court body.art.sv-hbr p:has(+ ol + #simulateur-finops), html.sv-court body.art.sv-hbr ol:has(+ #simulateur-finops) { display: none !important; }
+/* Illustrations de section en vignettes, à côté du chapeau ; la légende se réduit à la signature. L'image de couverture garde sa taille. */
+html.sv-court body.art.sv-hbr .article-main .sv-illu:not(.sv-illu--hero) { float: right; width: 32mm; margin: 0 0 0.4rem 1rem; }
+html.sv-court body.art.sv-hbr .article-main .sv-illu:not(.sv-illu--hero) img { width: 100%; }
+html.sv-court body.art.sv-hbr .article-main .sv-illu:not(.sv-illu--hero) figcaption { margin-top: 0.15rem; text-align: right; }
+html.sv-court body.art.sv-hbr .article-main .sv-illu:not(.sv-illu--hero) .sv-illu-titre { display: none; }
+html.sv-court body.art.sv-hbr .article-main .sv-illu:not(.sv-illu--hero) .sv-illu-credit { font-size: 6pt; }
+html.sv-court body.art.sv-hbr .article-main .sv-resume { clear: both; }
+
+/* Lien vers l'article en ligne, ajouté en première page à l'impression (version complète et courte) */
+body.art.sv-hbr .sv-lien-enligne { font: 9.5pt/1.4 -apple-system, "Helvetica Neue", Arial, sans-serif; color: #111; margin: 0.6rem 0 0; text-align: left; text-indent: 0; overflow-wrap: anywhere; }
+body.art.sv-hbr .sv-lien-enligne a, body.art.sv-hbr .sv-court-note a { color: #a4161a; text-decoration: underline; }
