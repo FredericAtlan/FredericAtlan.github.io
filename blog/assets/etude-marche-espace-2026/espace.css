@@ -1238,3 +1238,8 @@ body.dossier-perso .dossier .chapitre > h2 { font-size: 1.62rem; line-height: 1.
 body.dossier-perso .dossier .chapitre > h3 { font-size: 1.14rem; line-height: 1.32; max-width: 720px; margin-top: 1.85rem; margin-bottom: .65rem; color: var(--text, #e8edf7); text-wrap: balance; }
 body.dossier-perso .dossier .chapitre > :not(figure):not(.large):not(.ouverture):not(div):not(.scene) { margin-left: auto; margin-right: auto; }
 body.dossier-perso .dossier .chapitre > div:not(.scene):not(.tableau):not(.graphe3d) { margin-left: auto; margin-right: auto; }
+
+/* « DRAFT » à côté de la marque, dans l'en-tête du site */
+body.dossier-perso .brand-bloc { display: inline-flex; align-items: center; gap: .75rem; min-width: 0; }
+body.dossier-perso .fz-draft-entete { margin-left: .1rem; letter-spacing: .03em; font-weight: 500; white-space: nowrap; }
+@media (max-width: 600px) { body.dossier-perso .brand-bloc { flex-wrap: wrap; row-gap: .35rem; } body.dossier-perso .fz-draft-entete { font-size: .62rem; padding: .08rem .45rem; } }
