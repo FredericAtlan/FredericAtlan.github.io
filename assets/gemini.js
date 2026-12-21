@@ -65,6 +65,7 @@
   }
   function commandes() {
     var liste = [
+      { g: T("Projets", "Projects"), l: T("Le marché de l’espace en décembre 2026", "The space market in December 2026"), m: "article", k: "espace space marche market new space lanceurs launchers satellites constellations europe ariane starlink etude study", a: aller(base + "blog/etude-marche-espace-2026.html") },
       { g: T("Projets", "Projects"), l: T("Souveraineté des données et de l’IA en Europe", "Data and AI sovereignty in Europe"), m: "article", k: "souverainete souveraineté sovereignty cloud data act dora ai act secnumcloud resilience europe ia données", a: aller(base + "blog/souverainete-donnees-ia-europe.html") },
       { g: T("Projets", "Projects"), l: T("Projet Fusée — un Falcon 9 complet dans votre navigateur", "Projet Fusée — a full Falcon 9 in your browser"), m: "article", k: "fusee fusée rocket falcon 9 lanceur launcher simulateur simulator 6-dof retour propulsif landing physique physics", a: aller(base + "blog/projet-fusee-simulateur-lanceur.html") },
       { g: T("Projets", "Projects"), l: T("Omni-Escrow — étude d’architecture", "Omni-Escrow — architecture study"), m: "article", k: "escrow web3 solidity reactive sepolia", a: aller(base + "blog/omni-escrow.html") },

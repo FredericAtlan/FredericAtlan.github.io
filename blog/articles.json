@@ -36,6 +36,14 @@
   },
   "articles": [
     {
+      "id": "etude-marche-espace-2026",
+      "title": "Le marché de l'espace en décembre 2026",
+      "path": "./etude-marche-espace-2026.html",
+      "date": "2026-12-20",
+      "summary": "Panorama mondial, New Space et place de l'Europe : combien pèse le marché spatial, qui achète, quels acteurs. Étude sourcée, avec des vues 3D.",
+      "tags": ["data", "physics"]
+    },
+    {
       "id": "projet-fusee-simulateur-lanceur",
       "title": "Décoller, retourner, se poser : un Falcon 9 complet dans votre navigateur",
       "path": "./projet-fusee-simulateur-lanceur.html",
