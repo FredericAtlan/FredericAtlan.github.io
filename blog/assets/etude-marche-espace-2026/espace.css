@@ -1220,8 +1220,9 @@ html { scroll-padding-top: calc(var(--entete) + 12px); scroll-behavior: smooth; 
 #perseides { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100lvh; z-index: -1; pointer-events: none; }
 
 /* perso.css */
-/* Page du site perso : l'en-tête du site défile, les trois menus de l'article restent collés en haut. */
-body.dossier-perso .site-header { position: relative; }
+/* Page du site perso : l'en-tête du site (avec la photo) reste collé en haut, comme dans les autres articles ; les trois menus se collent juste dessous. */
+body.dossier-perso .entete { top: var(--site-h, 4.25rem); }
+body.dossier-perso .site-header { position: sticky; top: 0; }
 .bandeau-brouillon { margin: 0; padding: .32rem .75rem; text-align: center; font-family: var(--mono); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--amber, #fbbf24); background: rgba(251, 191, 36, .1); border-bottom: 1px solid rgba(251, 191, 36, .35); }
 .dossier-perso .entete .progres { display: none; }
 .dossier-perso .gx-footer { margin-top: 0; }
